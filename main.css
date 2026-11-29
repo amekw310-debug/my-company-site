@@ -4130,3 +4130,25 @@ html.js .section-header.reveal.visible .section-title::after { transform: scaleX
 .footer__copy{ color:var(--text-sub); }
 
 @media (prefers-reduced-motion:reduce){ .footer__grid{filter:url(#wgrid-static)} }
+
+/* ============================================================
+   v=123  事業コンセプト刷新（第1弾）：FV文章の一新＋サービス3本柱
+   ・FVのキャッチ/ボタン/ステータスを新方針（Web制作・ツール制作・デジタル支援）に
+   ・SERVICESを3枚（01 Web Design / 02 Tool Development / 03 Digital Support）へ再編
+   ・ロゴ・ブランドカラー・格子背景・アニメーションは従来どおり維持
+   ============================================================ */
+/* サービス3本柱：PCは3カラム、番号バッジ付き（カード意匠は従来の白×淡ピンク枠を踏襲） */
+@media (min-width:901px){
+  .services-grid--3{ grid-template-columns:repeat(3,1fr); max-width:1000px; margin-left:auto; margin-right:auto; }
+}
+@media (max-width:900px){
+  /* 3本柱はモバイル/タブレットで1カラムに揃える（2+1の余りを防ぐ） */
+  .services-grid--3{ grid-template-columns:1fr; max-width:460px; margin-left:auto; margin-right:auto; }
+}
+.svc-pillar{ position:relative; }
+.svc-pillar__no{
+  position:absolute; top:16px; right:18px;
+  font-family:'Playfair Display',Georgia,serif; font-style:italic;
+  font-size:26px; line-height:1; color:var(--card-pink); font-weight:600;
+}
+.svc-pillar .svc-card__stage{ letter-spacing:.06em; }
