@@ -1,193 +1,130 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#4A4A4A">
-  <title>お問い合わせ｜A@Web Works</title>
-  <meta name="description" content="A@Web Worksへのお問い合わせページです。ホームページが必要か迷っている段階でもOK。ご相談・お見積りは無料。Googleフォームまたはインスタグラムのメッセージからお気軽にどうぞ。">
-  <meta name="robots" content="index, follow">
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PWDC3SLBV3"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PWDC3SLBV3');</script>
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234A4A4A'/%3E%3Cpolygon points='13,3 19,3 8,29 1,29' fill='white'/%3E%3Cpolygon points='13,3 19,3 31,29 24,29' fill='white'/%3E%3Ctext x='16' y='27' text-anchor='middle' font-size='10' font-style='italic' font-family='Georgia%2Cserif' fill='%23FF6F8F'%3Ea%3C%2Ftext%3E%3C%2Fsvg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;500&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="main.css?v=112">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ご相談｜田村の部屋</title>
+<meta name="description" content="田村の部屋へのご相談ページ。『こんなのがあったら便利』というアイデアや、オリジナルツール・ホームページ制作のご相談を受け付けています。初回30分無料・お見積り無料。">
+<link rel="canonical" href="https://a-webworks.jp/contact.html">
+<meta property="og:title" content="ご相談｜田村の部屋">
+<meta property="og:description" content="「こんなのがあったら便利」を教えてください。">
+<meta property="og:image" content="https://a-webworks.jp/images/room/logo.webp">
+<meta property="og:url" content="https://a-webworks.jp/contact.html">
+<link rel="stylesheet" href="room.css">
+<style>
+  .lead{max-width:540px}
+  .pill{display:inline-block;background:#a8b6a0;color:#332e29;font-weight:700;font-size:13px;border-radius:50px;padding:6px 16px;margin-bottom:12px}
+  .ok-card{background:#fffdf9;border:1px solid #e8c9bc;border-radius:20px;padding:26px 28px}
+  .ok-list{margin:14px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:10px 26px}
+  .ok-list li{position:relative;padding-left:24px;font-size:14px;line-height:1.7}
+  .ok-list li::before{content:"";position:absolute;left:4px;top:.6em;width:9px;height:9px;border-radius:50%;background:#c18c83}
+  .ok-note{font-size:13px;color:#85584f;margin:16px 0 0}
+  .methods{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:4px}
+  .method{background:#fff;border:1px solid #e8dcd2;border-radius:20px;padding:26px}
+  .method h3{font-size:17px;margin:0 0 8px}
+  .method p{font-size:14px;margin:0 0 16px}
+  .btn-outline{display:inline-flex;align-items:center;gap:14px;border:1.5px solid #a8b6a0;color:#4a6049;background:transparent;padding:11px 22px;border-radius:50px;font-weight:700}
+  .btn-outline:hover{background:#eef1ea}
+  .flow{counter-reset:s;display:grid;gap:14px;margin-top:8px;max-width:640px}
+  .flow li{list-style:none;display:flex;gap:16px;background:#fffdf9;border:1px solid #e8c9bc;border-radius:16px;padding:18px 20px}
+  .flow li::before{counter-increment:s;content:"0" counter(s);font-family:serif;font-style:italic;font-size:22px;color:#c18c83;line-height:1.2}
+  .flow strong{display:block;margin-bottom:4px}
+  .flow p{font-size:14px;margin:0}
+  .fine{font-size:12px}
+  .back{display:inline-block;margin-top:20px;font-size:14px;color:#85584f;text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:760px){.ok-list,.methods{grid-template-columns:1fr}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PWDC3SLBV3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PWDC3SLBV3');</script>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-  <defs>
-    <symbol id="logo-mark-shape" viewBox="0 0 90 100">
-      <polygon points="40,8 50,8 22,90 6,90" fill="#7A7570"/>
-      <polygon points="40,8 50,8 84,90 68,90" fill="#7A7570"/>
-      <text x="45" y="76" text-anchor="middle" font-size="46" font-style="italic" font-weight="700" font-family="Georgia,'Times New Roman',serif" fill="#FF6F8F">a</text>
-    </symbol>
-  </defs>
-</svg>
-
-<!-- 背景ウォーターマーク -->
-<div class="bg-watermark" aria-hidden="true" role="presentation">
-  <svg class="bg-watermark__img" viewBox="0 0 90 132" xmlns="http://www.w3.org/2000/svg">
-    <use href="#logo-mark-shape" width="90" height="100"/>
-    <text x="45" y="120" text-anchor="middle" font-size="11.5" font-family="'Noto Sans JP',Arial,sans-serif" font-weight="300" fill="#7A7570" letter-spacing="1">A@Web Works</text>
-  </svg>
-</div>
-
-<a href="#main" class="skip-link">本文へジャンプ</a>
-<header class="header" id="top">
-  <div class="container header__inner">
-    <a href="/" class="logo">
-      <svg class="logo__img" viewBox="0 0 90 100" aria-hidden="true"><use href="#logo-mark-shape"/></svg>
-      <span class="logo__name">
-        <span class="logo__text">A@Web Works</span>
-        <span class="logo__sub">事業につながる Web制作 / SNS運用 / 社外Web担当</span>
-      </span>
-    </a>
-    <nav class="nav" id="nav" aria-label="メインナビゲーション">
-      <a href="/about.html" class="nav__link"><span class="nav__en">ABOUT</span><span class="nav__ja">自己紹介</span></a>
-      <a href="/values.html" class="nav__link"><span class="nav__en">CONCEPT</span><span class="nav__ja">こだわり</span></a>
-      <a href="/services.html" class="nav__link"><span class="nav__en">SERVICE</span><span class="nav__ja">サービス</span></a>
-      <a href="/pricing.html" class="nav__link"><span class="nav__en">PRICE</span><span class="nav__ja">料金</span></a>
-      <a href="/works.html" class="nav__link"><span class="nav__en">WORKS</span><span class="nav__ja">制作実績</span></a>
-      <a href="/news.html" class="nav__link"><span class="nav__en">NEWS</span><span class="nav__ja">お知らせ</span></a>
-      <a href="/contact.html" class="nav__link nav__link--cta"><span class="nav__en">CONTACT</span><span class="nav__ja">お問い合わせ</span></a>
-    </nav>
-    <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-mobile">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <nav class="nav-mobile" id="nav-mobile" aria-label="モバイルナビゲーション">
-    <a href="/"><span class="nmenu__en">TOP</span><span class="nmenu__ja">トップ</span></a>
-    <a href="/about.html"><span class="nmenu__en">ABOUT</span><span class="nmenu__ja">自己紹介</span></a>
-    <a href="/values.html"><span class="nmenu__en">CONCEPT</span><span class="nmenu__ja">こだわり</span></a>
-    <a href="/services.html"><span class="nmenu__en">SERVICE</span><span class="nmenu__ja">サービス</span></a>
-    <a href="/pricing.html"><span class="nmenu__en">PRICING</span><span class="nmenu__ja">料金</span></a>
-    <a href="/works.html"><span class="nmenu__en">WORKS</span><span class="nmenu__ja">実績</span></a>
-    <a href="/news.html"><span class="nmenu__en">NEWS</span><span class="nmenu__ja">お知らせ</span></a>
-    <a href="/contact.html"><span class="nmenu__en">CONTACT</span><span class="nmenu__ja">お問い合わせ</span></a>
+<a class="skip" href="#main">本文へ</a>
+<header class="header"><div class="wrap nav">
+  <a href="index.html" class="brand"><img src="images/room/logo.webp" alt="田村の部屋"></a>
+  <nav aria-label="メインメニュー">
+    <a href="index.html#about">田村について</a>
+    <a href="index.html#journal">学びと日記</a>
+    <a href="index.html#works">作ったもの</a>
+    <a href="index.html#contact">ご相談</a>
   </nav>
-</header>
+</div></header>
+
 <main id="main">
-  <section class="section contact-page" style="padding-top: 140px;">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-label">CONTACT</p>
-        <h1 class="section-title">とりあえず、話だけでも。</h1>
-        <p class="section-title__free">初回30分無料</p>
-        <p class="section-desc">現在の状況やお悩みを伺い、必要なWeb施策を一緒に整理します。「そもそもホームページが必要か」という段階からお気軽にどうぞ。ホームページ制作が必要ない場合は、無理に制作をおすすめしません。ご相談・お見積りは無料です。</p>
-      </div>
+  <section class="hero"><div class="wrap split">
+    <div>
+      <p class="eyebrow">LET’S TALK</p>
+      <span class="pill">初回30分無料・お見積り無料</span>
+      <h1>「こんなのがあったら便利」<br>を教えてください。</h1>
+      <p class="lead">暮らしや仕事の小さな困りごと。オリジナルツールやホームページ制作について、気軽にご相談ください。「そもそも何から始めればいいか分からない」という段階でも大丈夫です。</p>
+    </div>
+    <div class="hero-art">
+      <img src="images/room/idea.webp" alt="ひらめいた表情の田村のちびキャラ">
+      <span class="art-label">まずは、お話だけでも。</span>
+    </div>
+  </div></section>
 
-      <!-- こんな相談でもOK -->
-      <div class="contact-ok">
-        <p class="contact-ok__title">こんなご相談でもOKです</p>
-        <ul class="contact-ok__list">
-          <li>ホームページが必要かどうかから相談したい</li>
-          <li>今あるホームページを直せば十分か、見てほしい</li>
-          <li>HPとSNS、どちらから始めるべきか相談したい</li>
-          <li>ホームページの更新だけお願いできるか知りたい</li>
-          <li>ホームページはまだ無いが、Instagram運用だけお願いしたい</li>
-          <li>SNS運用・Web更新・広報サポートなど、HP制作以外も相談したい</li>
-          <li>まずはだいたいの費用感を知りたい</li>
-          <li>やりたいことはあるが、何から始めればいいか分からない</li>
-        </ul>
-        <p class="contact-ok__note">上記に当てはまらない内容でも構いません。まずは今の状況をそのままお聞かせください。</p>
-      </div>
+  <section class="section white"><div class="wrap">
+    <p class="eyebrow">01 / ANYTHING OK</p>
+    <h2>こんなご相談でもOKです。</h2>
+    <div class="ok-card">
+      <ul class="ok-list">
+        <li>「こんなツールがあったら便利」を相談したい</li>
+        <li>毎回の計算や入力を、自動でラクにしたい</li>
+        <li>ホームページが必要かどうかから相談したい</li>
+        <li>今あるホームページを直せば十分か見てほしい</li>
+        <li>ホームページの更新だけお願いしたい</li>
+        <li>Instagram運用だけお願いしたい</li>
+        <li>まずはだいたいの費用感を知りたい</li>
+        <li>やりたいことはあるが、何から始めればいいか分からない</li>
+      </ul>
+      <p class="ok-note">上記に当てはまらない内容でも構いません。まずは今の状況を、そのままお聞かせください。</p>
+    </div>
+  </div></section>
 
-      <!-- 問い合わせ手段 -->
-      <div class="contact-methods">
-        <div class="contact-method">
-          <p class="contact-method__label">フォームから相談する</p>
-          <p class="contact-method__text">項目に沿って入力するだけ。24時間受付・返信は通常2〜3営業日以内を目安にしています。</p>
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSfqxCRDyFUUAFV_-FTJHDsc8H8MNnTvSnKbc-D-kbFqGs4n5Q/viewform" target="_blank" rel="noopener noreferrer" class="btn btn--primary">ちょっと話を聞いてみる</a>
-        </div>
-        <div class="contact-method">
-          <p class="contact-method__label">SNSのメッセージで相談する</p>
-          <p class="contact-method__text">フォームが手間な方は、InstagramのDM（ダイレクトメッセージ）からでもご連絡いただけます。</p>
-          <a href="https://www.instagram.com/a.at.webworks/" target="_blank" rel="noopener noreferrer" class="btn btn--outline">InstagramのDMで相談する</a>
-        </div>
+  <section class="section"><div class="wrap">
+    <p class="eyebrow">02 / HOW TO CONTACT</p>
+    <h2>ご連絡の方法。</h2>
+    <div class="methods">
+      <div class="method">
+        <h3>フォームから相談する</h3>
+        <p>項目に沿って入力するだけ。24時間受付・返信は通常2〜3営業日以内を目安にしています。</p>
+        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfqxCRDyFUUAFV_-FTJHDsc8H8MNnTvSnKbc-D-kbFqGs4n5Q/viewform" target="_blank" rel="noopener noreferrer" class="btn">フォームで相談する →</a>
       </div>
-
-      <!-- ご相談の流れ -->
-      <div class="contact__flow contact__flow--page">
-        <p class="contact__flow-title">ご相談の流れ</p>
-        <ol class="flow-steps">
-          <li class="flow-step">
-            <span class="flow-step__num">01</span>
-            <div>
-              <strong>お問い合わせ</strong>
-              <p>フォームまたはInstagramのDMからご連絡ください。どんな些細なことでもOKです。</p>
-            </div>
-          </li>
-          <li class="flow-step">
-            <span class="flow-step__num">02</span>
-            <div>
-              <strong>ヒアリング・お見積もり</strong>
-              <p>ご要望や現在の状況をお聞きし、無料でお見積もりをお出しします。</p>
-            </div>
-          </li>
-          <li class="flow-step">
-            <span class="flow-step__num">03</span>
-            <div>
-              <strong>制作・運用スタート</strong>
-              <p>内容にご納得いただいてから着手します。押し売りはいたしません。</p>
-            </div>
-          </li>
-        </ol>
-      </div>
-
-      <div style="text-align:center; margin-top:40px;">
-        <a href="/" style="font-size:13px; color:#aaa; text-decoration:none;">← トップページへ戻る</a>
+      <div class="method">
+        <h3>SNSのメッセージで相談する</h3>
+        <p>フォームが手間な方は、InstagramのDM（ダイレクトメッセージ）からでもご連絡いただけます。</p>
+        <a href="https://www.instagram.com/a.at.webworks/" target="_blank" rel="noopener noreferrer" class="btn-outline">InstagramのDMで相談する →</a>
       </div>
     </div>
-  </section>
+  </div></section>
+
+  <section class="section white"><div class="wrap">
+    <p class="eyebrow">03 / FLOW</p>
+    <h2>ご相談の流れ。</h2>
+    <ol class="flow">
+      <li><div><strong>お問い合わせ</strong><p>フォームまたはInstagramのDMからご連絡ください。どんな些細なことでもOKです。</p></div></li>
+      <li><div><strong>ヒアリング・お見積もり</strong><p>ご要望や現在の状況をお聞きし、無料でお見積もりをお出しします。</p></div></li>
+      <li><div><strong>制作・運用スタート</strong><p>内容にご納得いただいてから着手します。押し売りはいたしません。</p></div></li>
+    </ol>
+  </div></section>
+
+  <section class="section contact"><div class="wrap" style="text-align:center">
+    <p class="fine">個人の制作活動に関する窓口です。勤務先（パソコンショップ）の販売・修理等の窓口とは異なります。</p>
+    <a class="back" href="index.html">← トップ（田村の部屋）へ戻る</a>
+  </div></section>
 </main>
-<footer class="footer">
-  <div class="container footer__inner">
-    <p class="footer__logo">
-      <svg class="footer__logo-img" viewBox="0 0 90 100" width="22" height="24" aria-hidden="true"><use href="#logo-mark-shape"/></svg>
-      A@Web Works
-    </p>
-    <nav class="footer__nav" aria-label="フッターナビゲーション">
-      <a href="/about.html">自己紹介</a>
-      <a href="/values.html">こだわり</a>
-      <a href="/services.html">サービス</a>
-      <a href="/pricing.html">料金</a>
-      <a href="/works.html">実績</a>
-      <a href="/news.html">お知らせ</a>
-      <a href="/privacy.html">プライバシーポリシー</a>
-      <a href="/contact.html">お問い合わせ</a>
-    </nav>
-    <div class="footer__social">
-      <a href="https://www.instagram.com/a.at.webworks/" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>
-      </a>
-      <a href="https://x.com/aweb0310" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="X (Twitter)">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.91-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-      </a>
+
+<footer><div class="wrap footer">
+  <img src="images/room/logo.webp" alt="田村の部屋" loading="lazy">
+  <div>
+    <p>運営：A@Web Works</p>
+    <div class="links">
+      <a href="https://x.com/aweb0310">X</a>
+      <a href="https://www.instagram.com/a.at.webworks/">Instagram</a>
+      <a href="privacy.html">プライバシーポリシー</a>
     </div>
-    <p class="footer__copy">© 2026 A@Web Works. All rights reserved.</p>
+    <small>© 2026 田村の部屋 / A@Web Works</small>
   </div>
-</footer>
-<button class="page-top" id="page-top" aria-label="ページトップへ">↑</button>
-<script>
-  const hamburger=document.getElementById('hamburger'),navMobile=document.getElementById('nav-mobile');
-  hamburger.addEventListener('click',()=>{const o=hamburger.classList.toggle('open');navMobile.classList.toggle('open');hamburger.setAttribute('aria-expanded',o);hamburger.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');});
-  navMobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{hamburger.classList.remove('open');navMobile.classList.remove('open');hamburger.setAttribute('aria-expanded','false');hamburger.setAttribute('aria-label','メニューを開く');}));
-  const header=document.querySelector('.header');
-  window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>60));
-  const pt=document.getElementById('page-top');
-  window.addEventListener('scroll',()=>pt.classList.toggle('visible',window.scrollY>400));
-  pt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-</script>
-<!-- 日本語を文節単位で改行（BudouX） -->
-<script type="module">
-  try {
-    const { loadDefaultJapaneseParser } = await import('https://cdn.jsdelivr.net/npm/budoux@0.6.4/module/index.js');
-    const parser = loadDefaultJapaneseParser();
-    const selector = ['.section-desc', '.contact-ok__list li', '.contact-ok__note', '.contact-method__text', '.flow-step div p'].join(',');
-    document.querySelectorAll(selector).forEach(el => { el.innerHTML = parser.translateHTMLString(el.innerHTML); });
-  } catch (e) { /* 読み込み失敗時は何もしない */ }
-</script>
+</div></footer>
 </body>
 </html>
