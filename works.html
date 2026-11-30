@@ -1,526 +1,278 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="ja">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="theme-color" content="#4A4A4A">
-  <title>制作実績｜A@Web Works</title>
-  <meta name="description" content="A@Web Worksの制作実績一覧です。実際に制作したホームページやサンプルサイトをご紹介します。">
-  <meta name="robots" content="index, follow">
-  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PWDC3SLBV3"></script>
-  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PWDC3SLBV3');</script>
-  <link rel="canonical" href="https://a-webworks.jp/works.html">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234A4A4A'/%3E%3Cpolygon points='13,3 19,3 8,29 1,29' fill='white'/%3E%3Cpolygon points='13,3 19,3 31,29 24,29' fill='white'/%3E%3Ctext x='16' y='27' text-anchor='middle' font-size='10' font-style='italic' font-family='Georgia%2Cserif' fill='%23FF6F8F'%3Ea%3C%2Ftext%3E%3C%2Fsvg%3E">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;500&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="main.css?v=110">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>作ったもの・制作実績｜田村の部屋</title>
+<meta name="description" content="田村の制作実績。自主制作のオリジナルツール、ホームページ制作（K.seq）、勤務先での実務経験（長縄工務店・パソコンショップエムズ）、自主制作サンプルをご紹介します。">
+<link rel="canonical" href="https://a-webworks.jp/works.html">
+<meta property="og:title" content="作ったもの・制作実績｜田村の部屋">
+<meta property="og:description" content="完成したものより、そこまでの考え方を見てください。">
+<meta property="og:image" content="https://a-webworks.jp/images/room/logo.webp">
+<meta property="og:url" content="https://a-webworks.jp/works.html">
+<link rel="stylesheet" href="room.css">
+<style>
+  .lead{max-width:540px}
+  .group{margin-top:8px}
+  .group+.group{margin-top:8px}
+  .gnote{font-size:13px;color:#85584f;margin:-4px 0 18px}
+  .wgrid{display:grid;gap:22px;margin-top:22px}
+  .wgrid.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .wgrid.samples{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .taglist{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 12px;padding:0;list-style:none}
+  .taglist li{font-size:11.5px;font-weight:600;color:#6a5149;background:#f4e4dc;border:1px solid #e8c9bc;border-radius:50px;padding:3px 11px}
+  .meta{margin:4px 0 12px}
+  .meta div{display:flex;gap:10px;font-size:13px;padding:5px 0;border-bottom:1px dashed #e8dcd2}
+  .meta dt{min-width:72px;font-weight:700;color:#85584f;margin:0}
+  .meta dd{margin:0}
+  .permit{font-size:11px;color:#a08f88;margin:8px 0 0}
+  .ext{display:inline-flex;align-items:center;gap:6px;font-size:14px;font-weight:700;color:#85584f;text-decoration:underline;text-underline-offset:4px;margin-top:4px}
+  .cat{display:inline-block;font-size:11px;font-weight:700;color:#c18c83;margin-bottom:6px;letter-spacing:.02em}
+  .feat{display:grid;grid-template-columns:.9fr 1.1fr;gap:28px;align-items:center;background:#fff;border:1px solid #e8dcd2;border-radius:20px;overflow:hidden}
+  .feat__img{background:#f2e8df;max-height:420px;overflow:hidden}
+  .feat__img img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .feat__body{padding:28px 30px 28px 0}
+  .ms-card{background:#fff;border:1px solid #e8dcd2;border-radius:20px;padding:26px}
+  .ms-gallery{display:grid;grid-template-columns:repeat(2,1fr);gap:10px;margin:14px 0}
+  .ms-gallery__item{display:block;border-radius:14px;overflow:hidden;aspect-ratio:1/1}
+  .ms-gallery__item img{width:100%;height:100%;object-fit:cover}
+  .ms-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:4px}
+  .thumb{height:180px;background:#f2e8df}
+  .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+  .wk-detail{margin:6px 0 2px;border-top:1px solid #efe6df;padding-top:10px}
+  .wk-detail summary{cursor:pointer;font-size:13px;font-weight:700;color:#85584f;list-style:none}
+  .wk-detail summary::-webkit-details-marker{display:none}
+  .wk-detail summary::before{content:"＋ ";color:#c18c83}
+  .wk-detail[open] summary::before{content:"− "}
+  .wk-detail dl{margin:10px 0 0}
+  .wk-detail div{font-size:13px;line-height:1.7;margin:0 0 8px}
+  .wk-detail dt{font-weight:700;color:#85584f}
+  .wk-detail dd{margin:2px 0 0}
+  .back{display:inline-block;margin-top:22px;font-size:14px;color:#85584f;text-decoration:underline;text-underline-offset:4px}
+  @media(max-width:760px){.wgrid.two,.wgrid.samples{grid-template-columns:1fr}.feat{grid-template-columns:1fr}.feat__body{padding:0 22px 24px}}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PWDC3SLBV3"></script>
+<script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PWDC3SLBV3');</script>
 </head>
 <body>
-<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
-  <defs>
-    <symbol id="logo-mark-shape" viewBox="0 0 90 100">
-      <polygon points="40,8 50,8 22,90 6,90" fill="#7A7570"/>
-      <polygon points="40,8 50,8 84,90 68,90" fill="#7A7570"/>
-      <text x="45" y="76" text-anchor="middle" font-size="46" font-style="italic" font-weight="700" font-family="Georgia,'Times New Roman',serif" fill="#FF6F8F">a</text>
-    </symbol>
-  </defs>
-</svg>
-
-<!-- 背景ウォーターマーク -->
-<div class="bg-watermark" aria-hidden="true" role="presentation">
-  <svg class="bg-watermark__img" viewBox="0 0 90 132" xmlns="http://www.w3.org/2000/svg">
-    <use href="#logo-mark-shape" width="90" height="100"/>
-    <text x="45" y="120" text-anchor="middle" font-size="11.5" font-family="'Noto Sans JP',Arial,sans-serif" font-weight="300" fill="#7A7570" letter-spacing="1">A@Web Works</text>
-  </svg>
-</div>
-
-<a href="#main" class="skip-link">本文へジャンプ</a>
-<header class="header" id="top">
-  <div class="container header__inner">
-    <a href="/" class="logo">
-      <svg class="logo__img" viewBox="0 0 90 100" aria-hidden="true"><use href="#logo-mark-shape"/></svg>
-      <span class="logo__name">
-        <span class="logo__text">A@Web Works</span>
-        <span class="logo__sub">事業につながる Web制作 / SNS運用 / 社外Web担当</span>
-      </span>
-    </a>
-    <nav class="nav" id="nav" aria-label="メインナビゲーション">
-      <a href="/about.html" class="nav__link"><span class="nav__en">ABOUT</span><span class="nav__ja">自己紹介</span></a>
-      <a href="/values.html" class="nav__link"><span class="nav__en">CONCEPT</span><span class="nav__ja">こだわり</span></a>
-      <a href="/services.html" class="nav__link"><span class="nav__en">SERVICE</span><span class="nav__ja">サービス</span></a>
-      <a href="/pricing.html" class="nav__link"><span class="nav__en">PRICE</span><span class="nav__ja">料金</span></a>
-      <a href="/works.html" class="nav__link"><span class="nav__en">WORKS</span><span class="nav__ja">制作実績</span></a>
-      <a href="/news.html" class="nav__link"><span class="nav__en">NEWS</span><span class="nav__ja">お知らせ</span></a>
-      <a href="/contact.html" class="nav__link nav__link--cta"><span class="nav__en">CONTACT</span><span class="nav__ja">お問い合わせ</span></a>
-    </nav>
-    <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-mobile">
-      <span></span><span></span><span></span>
-    </button>
-  </div>
-  <nav class="nav-mobile" id="nav-mobile" aria-label="モバイルナビゲーション">
-    <a href="/"><span class="nmenu__en">TOP</span><span class="nmenu__ja">トップ</span></a>
-    <a href="/about.html"><span class="nmenu__en">ABOUT</span><span class="nmenu__ja">自己紹介</span></a>
-    <a href="/values.html"><span class="nmenu__en">CONCEPT</span><span class="nmenu__ja">こだわり</span></a>
-    <a href="/services.html"><span class="nmenu__en">SERVICE</span><span class="nmenu__ja">サービス</span></a>
-    <a href="/pricing.html"><span class="nmenu__en">PRICING</span><span class="nmenu__ja">料金</span></a>
-    <a href="/works.html"><span class="nmenu__en">WORKS</span><span class="nmenu__ja">実績</span></a>
-    <a href="/news.html"><span class="nmenu__en">NEWS</span><span class="nmenu__ja">お知らせ</span></a>
-    <a href="/contact.html"><span class="nmenu__en">CONTACT</span><span class="nmenu__ja">お問い合わせ</span></a>
+<a class="skip" href="#main">本文へ</a>
+<header class="header"><div class="wrap nav">
+  <a href="index.html" class="brand"><img src="images/room/logo.webp" alt="田村の部屋"></a>
+  <nav aria-label="メインメニュー">
+    <a href="index.html#about">田村について</a>
+    <a href="index.html#journal">学びと日記</a>
+    <a href="index.html#works">作ったもの</a>
+    <a href="index.html#contact">ご相談</a>
   </nav>
-</header>
+</div></header>
+
 <main id="main">
-  <section class="section works" style="padding-top: 140px; min-height: 60vh;">
-    <div class="container">
-      <div class="section-header">
-        <p class="section-label">WORKS</p>
-        <h1 class="section-title"><span class="nobr">完成したものより、</span><br><span class="nobr">そこまでの考え方を見てください。</span></h1>
-        <p class="section-desc">見た目だけでなく、どんな課題をどう整理して形にしたかをご紹介します。</p>
-      </div>
+  <section class="hero"><div class="wrap split">
+    <div>
+      <p class="eyebrow">MY WORKS</p>
+      <p class="tag">作ったもの・制作実績</p>
+      <h1>完成したものより、<br>考えたことを。</h1>
+      <p class="lead">自分の困りごとから生まれたツール、ホームページ制作、勤務先での実務まで。どんな課題を、どう整理して形にしたかをご紹介します。</p>
+    </div>
+    <div class="hero-art">
+      <img src="images/room/works.webp" alt="ノートパソコンで作業する田村のちびキャラ">
+      <span class="art-label">一つずつ、形にしています。</span>
+    </div>
+  </div></section>
 
-      <!-- ② 企業での実務経験 -->
-      <div class="works-group">
-        <h2 class="works-group__title">企業での実務経験</h2>
-        <p class="works-group__note">勤務先で担当した業務であり、A@Web Worksとしての受託案件ではありません。</p>
-        <div class="cs-grid cs-grid--exp">
-          <article class="cs-card cs-card--site">
-            <div class="cs-card__body">
-              <div class="site-case">
-                <!--
-                  長縄工務店 実績ギャラリー（メイン画像）
-                  現在は実際のサイト画面1枚。追加候補：TOP / 会社概要 / 採用情報 / 施工実績。
-                  追加する場合は images/ に画像を足し、この .site-shot の下に同形式の
-                  <a class="site-shot">…<picture>…</picture></a> を並べる（.site-case をギャラリー化）。
-                -->
-                <a class="site-shot" href="https://naganawa-k.co.jp/" target="_blank" rel="noopener noreferrer" aria-label="株式会社 長縄工務店の公式サイトを別タブで開く">
-                  <picture><source srcset="images/naganawa-site.webp" type="image/webp"><img src="images/naganawa-site.jpg" alt="株式会社 長縄工務店 公式サイトの画面（ヘッダー・施工現場のメインビジュアル・会社紹介）" width="760" height="1162" loading="lazy" decoding="async"></picture>
-                </a>
-                <div class="site-case__text">
-                  <span class="cs-card__cat cs-card__cat--exp">勤務先での実務経験</span>
-                  <h3 class="cs-card__title">株式会社 長縄工務店</h3>
-                  <p class="site-case__role">ホームページリニューアル・Web運用</p>
-                  <p class="ms-lead">建設会社のホームページリニューアルから、公開後の更新・SNS・採用広報まで担当しました。</p>
-                  <ul class="exp-tags">
-                    <li>HPリニューアル</li>
-                    <li>サイト更新・運用</li>
-                    <li>Instagram・TikTok運用</li>
-                    <li>採用広報</li>
-                    <li>求人情報更新</li>
-                    <li>資料制作</li>
-                    <li>Web関連サポート</li>
-                  </ul>
-                  <div class="ms-links">
-                    <a class="ext-link" href="https://naganawa-k.co.jp/" target="_blank" rel="noopener noreferrer" aria-label="株式会社 長縄工務店の公式サイトを別タブで見る">実際のサイトを見る<svg class="ext-link__ext" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-                  </div>
-                  <p class="cs-card__permit">※掲載許可をいただいて掲載しています。</p>
-                </div>
-              </div>
-            </div>
-          </article>
-          <article class="cs-card cs-card--ms">
-            <div class="cs-card__body">
-              <span class="cs-card__cat cs-card__cat--exp">勤務先での実務経験</span>
-              <h3 class="cs-card__title">パソコンショップエムズ｜SNS運用・販促支援</h3>
-              <p class="ms-lead">店舗のInstagram運用と販促物の制作を中心に、来店・問い合わせにつながる情報発信をお手伝いしています。</p>
-              <ul class="ms-tags">
-                <li>Instagram運用</li>
-                <li>投稿企画・制作</li>
-                <li>販促物制作</li>
-                <li>Web関連サポート</li>
-              </ul>
-              <!--
-                ◆ Instagram「最新4投稿」自動表示（予定・現在は未実装／Meta認証後に有効化）
-                仕様：@m.s.gk の投稿を公開日時(timestamp)の降順で並べ、最新『4投稿』を各1サムネイルで表示。
-                  1枚目=最新投稿／2〜4枚目=それぞれ次に新しい投稿。新規投稿が出たら全体が1つずつ繰り下がり、
-                  常に最新4投稿になる。★1投稿の複数枚を並べるのではなく、別々の4投稿を1枚ずつ。
-                  各投稿の表画像：通常画像=投稿画像／カルーセル=1枚目(表紙)／リール=thumbnail_url(cover)。
-                データ：data/instagram.json を TOP と works.html で【共通利用】（画像もローカル保存を共有し別管理しない）。
-                  配列 posts[] の各要素 = { image:ローカル画像パス, permalink:投稿URL,
-                  type:"image"|"carousel"|"reel", timestamp:公開日時(ISO) }。スキーマ例は data/instagram.sample.json。
-                差し替え：将来のJSが data/instagram.json を取得→timestamp降順ソート→先頭4件で、
-                  全ての [data-ig-gallery]（このギャラリー＋TOPの #ms-instagram-gallery-top）の .ms-gallery__item を
-                  再生成（img=ローカル画像／a href=permalink を別タブ／reel・carousel は種別アイコンを重ねる）。
-                fallback：JSON取得失敗／空／4件未満／JS無効 → 下の固定4枚(ms-01〜04)をそのまま表示。
-                有効化時に触るのは JS・GitHub Action・data/instagram.json のみ（このHTML構造は変更不要）。
-                各リンクの href は現状プロフィールURL（既知・安全）。自動表示時に各投稿 permalink へ置換。
-              -->
-              <div class="ms-gallery" id="ms-instagram-gallery" data-ig-gallery="pending" data-ig-feed="m.s.gk">
-                <a class="ms-gallery__item" href="https://www.instagram.com/m.s.gk/" target="_blank" rel="noopener noreferrer" aria-label="パソコンショップエムズのInstagramを別タブで開く">
-                  <figure class="ms-gallery__fig"><picture><source srcset="images/ms-01-store.webp" type="image/webp"><img src="images/ms-01-store.jpg" alt="パソコンショップエムズの店頭の様子" width="560" height="560" loading="lazy" decoding="async"></picture></figure>
-                </a>
-                <a class="ms-gallery__item" href="https://www.instagram.com/m.s.gk/" target="_blank" rel="noopener noreferrer" aria-label="パソコンショップエムズのInstagramを別タブで開く">
-                  <figure class="ms-gallery__fig"><picture><source srcset="images/ms-02-promo.webp" type="image/webp"><img src="images/ms-02-promo.jpg" alt="中古ノートパソコンを紹介する販促投稿の制作例" width="560" height="543" loading="lazy" decoding="async"></picture></figure>
-                </a>
-                <a class="ms-gallery__item" href="https://www.instagram.com/m.s.gk/" target="_blank" rel="noopener noreferrer" aria-label="パソコンショップエムズのInstagramを別タブで開く">
-                  <figure class="ms-gallery__fig"><picture><source srcset="images/ms-03-welcome.webp" type="image/webp"><img src="images/ms-03-welcome.jpg" alt="来店を案内するSNS投稿の制作例" width="560" height="534" loading="lazy" decoding="async"></picture></figure>
-                </a>
-                <a class="ms-gallery__item" href="https://www.instagram.com/m.s.gk/" target="_blank" rel="noopener noreferrer" aria-label="パソコンショップエムズのInstagramを別タブで開く">
-                  <figure class="ms-gallery__fig"><picture><source srcset="images/ms-04-service.webp" type="image/webp"><img src="images/ms-04-service.jpg" alt="サービス内容を紹介する販促物の制作例" width="560" height="519" loading="lazy" decoding="async"></picture></figure>
-                </a>
-              </div>
-              <div class="ms-links">
-                <a class="ms-link ms-link--site" href="https://ms-com.net/" target="_blank" rel="noopener noreferrer" aria-label="パソコンショップエムズの公式サイトを別タブで見る">公式サイトを見る<svg class="ms-link__ext" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-                <a class="ms-link ms-link--insta" href="https://www.instagram.com/m.s.gk/" target="_blank" rel="noopener noreferrer" aria-label="パソコンショップエムズのInstagramを別タブで見る">Instagramを見る<svg class="ms-link__ext" width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></a>
-              </div>
-              <p class="cs-card__permit">※掲載許可をいただいて掲載しています。</p>
-            </div>
-          </article>
+  <!-- オリジナルツール（自主制作） -->
+  <section class="section white"><div class="wrap group">
+    <p class="eyebrow">01 / ORIGINAL TOOLS</p>
+    <h2>オリジナルツール（自主制作）。</h2>
+    <p class="gnote">自分や身近な人の「これ、不便だな」をきっかけに制作したツールです。</p>
+    <div class="wgrid two">
+      <article class="work">
+        <div class="work-art pink"><img src="images/room/idea.webp" alt="" loading="lazy"></div>
+        <div class="work-body">
+          <small>自主制作 / ツール</small>
+          <h3>給与振り分けツール</h3>
+          <p>給与を用途別に管理するために制作しました。詳細紹介は準備中です。</p>
         </div>
-      </div>
-
-      <!-- ③ Webサイト制作実績 -->
-      <div class="works-group">
-        <h2 class="works-group__title">Webサイト制作実績</h2>
-        <div class="cs-grid cs-grid--single">
-          <article class="cs-card cs-card--real">
-            <a class="cs-card__thumb" href="https://amekw310-debug.github.io/estimation-site/" target="_blank" rel="noopener noreferrer" aria-label="K.seq STRUCTURAL ESTIMATION の公開サイトを開く">
-              <picture><source srcset="images/thumb-kseq.webp" type="image/webp"><img src="images/thumb-kseq.jpg" alt="K.seq STRUCTURAL ESTIMATION 公開サイトのスクリーンショット" width="900" height="568" loading="lazy" decoding="async"></picture>
-            </a>
-            <div class="cs-card__body">
-              <span class="cs-card__cat cs-card__cat--web">Webサイト制作実績</span>
-              <h3 class="cs-card__title">K.seq STRUCTURAL ESTIMATION</h3>
-              <dl class="cs-card__meta">
-                <div><dt>業種</dt><dd>建築積算事業</dd></div>
-                <div><dt>担当範囲</dt><dd>サイト構成・デザイン・実装・スマートフォン対応・公開</dd></div>
-                <div><dt>公開方法</dt><dd>GitHub Pages</dd></div>
-              </dl>
-              <p class="cs-card__permit">※掲載許可を取得済みの制作案件です。</p>
-              <a href="https://amekw310-debug.github.io/estimation-site/" target="_blank" rel="noopener noreferrer" class="work-card__link">サイトを見る →</a>
-            </div>
-          </article>
+      </article>
+      <article class="work">
+        <div class="work-art green"><img src="images/room/heart.webp" alt="" loading="lazy"></div>
+        <div class="work-body">
+          <small>自主制作 / ツール</small>
+          <h3>愛犬の返済管理ツール</h3>
+          <p>返済や愛犬の記念日を管理するために制作しました。詳細紹介は準備中です。</p>
         </div>
-      </div>
+      </article>
+    </div>
+  </div></section>
 
-      <!-- ④ 自主制作サンプル -->
-      <div class="works-group">
-        <h2 class="works-group__title">自主制作サンプル</h2>
-        <p class="works__notice">※以下は、想定課題をもとに制作した自主制作サンプルです。</p>
-      <div class="works-carousel" data-works-carousel>
-        <div class="works-carousel__viewport">
-          <button class="works-carousel__arrow works-carousel__arrow--prev" type="button" aria-label="前の事例へ">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="15 6 9 12 15 18"/></svg>
-          </button>
-          <div class="works__grid works-carousel__track">
-        <article class="work-card">
-          <div class="work-card__img work-card__img--cafe">
-            <div class="work-card__overlay"><span>カフェ / ホームページ</span></div>
-          </div>
-          <div class="work-card__body">
-            <span class="work-card__tag work-card__tag--sample">自主制作サンプル</span>
-            <h3 class="work-card__title">韓国スタイルカフェ 公式サイト（サンプル）</h3>
-            <p class="work-card__desc">韓国スタイルカフェを想定して制作したサンプル。世界観を大切にしたビジュアルデザインで、メニュー・アクセス・SNS連携をわかりやすく構成しました。</p>
-            <details class="work-detail">
-              <summary class="work-detail__summary">設計で考えたこと</summary>
-              <dl class="work-detail__list">
-                <div><dt>想定課題</dt><dd>SNSで存在は知られても、場所・営業時間・メニューが分からず来店の判断がしにくい状態を想定。</dd></div>
-                <div><dt>想定ユーザー</dt><dd>Instagramで見つけた20〜30代を中心に、スマホから情報を探す層。</dd></div>
-                <div><dt>情報設計</dt><dd>世界観が伝わる写真を主役にしつつ、メニュー・アクセス・営業時間をすぐ確認できる並びを意識。</dd></div>
-                <div><dt>導線設計</dt><dd>各ページからGoogleマップや公式SNSへ迷わず移動できる配置を設計。</dd></div>
-                <div><dt>スマホ配慮</dt><dd>縦スクロールだけで情報が完結し、地図・SNSボタンを親指の届く位置に配置。</dd></div>
-              </dl>
-            </details>
-            <a href="https://a-webworks.jp/website-practice/korea-cafe/" target="_blank" rel="noopener noreferrer" class="work-card__link">サンプルを見る →</a>
-          </div>
-        </article>
-        <article class="work-card">
-          <div class="work-card__img work-card__img--corp">
-            <div class="work-card__overlay"><span>IT企業 / コーポレートサイト</span></div>
-          </div>
-          <div class="work-card__body">
-            <span class="work-card__tag work-card__tag--sample">自主制作サンプル</span>
-            <h3 class="work-card__title">IT企業 コーポレートサイト（サンプル）</h3>
-            <p class="work-card__desc">IT企業を想定して制作したサンプル。信頼感を訴求するデザインで、サービス・事業内容・採用情報を一体的に整理した構成です。</p>
-            <details class="work-detail">
-              <summary class="work-detail__summary">設計で考えたこと</summary>
-              <dl class="work-detail__list">
-                <div><dt>想定課題</dt><dd>事業内容が伝わりにくく、「何をしている会社か」「信頼できるか」を判断しづらい状態を想定。</dd></div>
-                <div><dt>想定ユーザー</dt><dd>取引を検討する企業の担当者と、応募を検討する求職者。</dd></div>
-                <div><dt>情報設計</dt><dd>事業内容→実績・強み→採用の順で、信頼につながる情報の並びを意識。</dd></div>
-                <div><dt>導線設計</dt><dd>問い合わせと採用エントリーの2つの出口を分け、目的別にたどり着けるよう設計。</dd></div>
-                <div><dt>スマホ配慮</dt><dd>表や箇条書きを縦画面でも読みやすい形に整理。</dd></div>
-              </dl>
-            </details>
-            <a href="https://a-webworks.jp/website-practice/it-corporate/" target="_blank" rel="noopener noreferrer" class="work-card__link">サンプルを見る →</a>
-          </div>
-        </article>
-        <article class="work-card">
-          <div class="work-card__img work-card__img--komuten">
-            <div class="work-card__overlay"><span>工務店 / ホームページ</span></div>
-          </div>
-          <div class="work-card__body">
-            <span class="work-card__tag work-card__tag--sample">自主制作サンプル</span>
-            <h3 class="work-card__title">工務店 公式サイト（サンプル）</h3>
-            <p class="work-card__desc">地域密着の工務店を想定して制作したサンプル。木の温もりを感じるデザインで、施工事例・会社紹介・お問い合わせを一体化した構成です。</p>
-            <details class="work-detail">
-              <summary class="work-detail__summary">設計で考えたこと</summary>
-              <dl class="work-detail__list">
-                <div><dt>想定課題</dt><dd>実績はあっても写真が活かせず、技術力や雰囲気が伝わりにくい状態を想定。</dd></div>
-                <div><dt>想定ユーザー</dt><dd>地域で施工会社を探す施主層と、採用を探す求職者。</dd></div>
-                <div><dt>情報設計</dt><dd>施工写真を大きく見せ、会社紹介・お問い合わせを一つの流れにまとめる構成を意識。</dd></div>
-                <div><dt>導線設計</dt><dd>施工事例から見積もり・相談へ自然につながる配置を設計。</dd></div>
-                <div><dt>スマホ配慮</dt><dd>写真を大きく見せつつ、読み込みや表示の負荷に配慮したレイアウト。</dd></div>
-              </dl>
-            </details>
-            <a href="https://amekw310-debug.github.io/-komuten-demo-site/" target="_blank" rel="noopener noreferrer" class="work-card__link">サンプルを見る →</a>
-          </div>
-        </article>
-        <article class="work-card">
-          <div class="work-card__img work-card__img--dental">
-            <div class="work-card__overlay"><span>歯科クリニック / ホームページ</span></div>
-          </div>
-          <div class="work-card__body">
-            <span class="work-card__tag work-card__tag--sample">自主制作サンプル</span>
-            <h3 class="work-card__title">歯科クリニック 公式サイト（サンプル）</h3>
-            <p class="work-card__desc">歯科クリニックを想定して制作したサンプル。清潔感のある白×ブルーのデザインで、診療案内・WEB予約導線・スタッフ紹介を整理した構成です。</p>
-            <details class="work-detail">
-              <summary class="work-detail__summary">設計で考えたこと</summary>
-              <dl class="work-detail__list">
-                <div><dt>想定課題</dt><dd>初めての患者が診療内容や予約方法で不安を感じ、離脱しやすい状態を想定。</dd></div>
-                <div><dt>想定ユーザー</dt><dd>近隣で歯科を探す患者や、急ぎで予約したい人。</dd></div>
-                <div><dt>情報設計</dt><dd>診療案内→WEB予約→スタッフ紹介の順で、安心して来院を判断できる並びを意識。</dd></div>
-                <div><dt>導線設計</dt><dd>どのページからもWEB予約へスムーズにたどり着ける配置を設計。</dd></div>
-                <div><dt>スマホ配慮</dt><dd>清潔感のある配色と、押しやすいサイズの予約ボタンで操作性を確保。</dd></div>
-              </dl>
-            </details>
-            <a href="https://amekw310-debug.github.io/dental-clinic-demo/" target="_blank" rel="noopener noreferrer" class="work-card__link">サンプルを見る →</a>
-          </div>
-        </article>
-
-        <!-- ▼▼ 実案件テンプレート（公開許可取得後に有効化） ▼▼
-             使い方：このコメントを外し、内容を実案件に差し替えてください。
-             実案件は work-card__tag--real（「実案件」表示）で自主制作と区別されます。
-        <article class="work-card">
-          <div class="work-card__img" style="background:#EAE6E2;"></div>
-          <div class="work-card__body">
-            <span class="work-card__tag work-card__tag--real">実案件</span>
-            <h3 class="work-card__title">（お客様名・サイト名）</h3>
-            <p class="work-card__desc">（制作の概要）</p>
-            <a href="（公開URL）" target="_blank" rel="noopener noreferrer" class="work-card__link">サイトを見る →</a>
-          </div>
-        </article>
-        ▲▲ 実案件テンプレートここまで ▲▲ -->
-
-          </div>
-          <button class="works-carousel__arrow works-carousel__arrow--next" type="button" aria-label="次の事例へ">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polyline points="9 6 15 12 9 18"/></svg>
-          </button>
+  <!-- Webサイト制作 -->
+  <section class="section"><div class="wrap group">
+    <p class="eyebrow">02 / WEB DESIGN</p>
+    <h2>ホームページ制作。</h2>
+    <div class="wgrid">
+      <article class="work">
+        <a class="thumb" href="https://amekw310-debug.github.io/estimation-site/" target="_blank" rel="noopener noreferrer" aria-label="K.seq STRUCTURAL ESTIMATION の公開サイトを開く">
+          <img src="images/thumb-kseq.webp" alt="K.seq STRUCTURAL ESTIMATION 公開サイトのスクリーンショット" loading="lazy">
+        </a>
+        <div class="work-body">
+          <span class="cat">Webサイト制作実績</span>
+          <h3>K.seq STRUCTURAL ESTIMATION</h3>
+          <dl class="meta">
+            <div><dt>業種</dt><dd>建築積算事業</dd></div>
+            <div><dt>担当範囲</dt><dd>サイト構成・デザイン・実装・スマートフォン対応・公開</dd></div>
+            <div><dt>公開方法</dt><dd>GitHub Pages</dd></div>
+          </dl>
+          <a class="ext" href="https://amekw310-debug.github.io/estimation-site/" target="_blank" rel="noopener noreferrer">サイトを見る →</a>
+          <p class="permit">※掲載許可を取得済みの制作案件です。</p>
         </div>
-        <div class="works-carousel__dots"></div>
+      </article>
+    </div>
+  </div></section>
+
+  <!-- 勤務先での実務経験 -->
+  <section class="section white"><div class="wrap group">
+    <p class="eyebrow">03 / WORK EXPERIENCE</p>
+    <h2>勤務先での実務経験。</h2>
+    <p class="gnote">勤務先で担当した業務であり、A@Web Worksとしての受託案件ではありません。</p>
+
+    <div class="feat">
+      <div class="feat__img">
+        <a href="https://naganawa-k.co.jp/" target="_blank" rel="noopener noreferrer" aria-label="株式会社 長縄工務店の公式サイトを別タブで開く">
+          <img src="images/naganawa-site.webp" alt="株式会社 長縄工務店 公式サイトの画面" loading="lazy">
+        </a>
       </div>
+      <div class="feat__body">
+        <span class="cat">勤務先での実務経験</span>
+        <h3>株式会社 長縄工務店</h3>
+        <p style="font-size:14px;margin:2px 0 12px">建設会社のホームページリニューアルから、公開後の更新・SNS・採用広報まで担当しました。</p>
+        <ul class="taglist">
+          <li>HPリニューアル</li><li>サイト更新・運用</li><li>Instagram・TikTok運用</li>
+          <li>採用広報</li><li>求人情報更新</li><li>資料制作</li>
+        </ul>
+        <a class="ext" href="https://naganawa-k.co.jp/" target="_blank" rel="noopener noreferrer">実際のサイトを見る →</a>
+        <p class="permit">※掲載許可をいただいて掲載しています。</p>
       </div>
     </div>
-  </section>
+
+    <div class="ms-card" style="margin-top:22px">
+      <span class="cat">勤務先での実務経験</span>
+      <h3>パソコンショップエムズ｜SNS運用・販促支援</h3>
+      <p style="font-size:14px;margin:2px 0 10px">店舗のInstagram運用と販促物の制作を中心に、来店・問い合わせにつながる情報発信をお手伝いしています。</p>
+      <ul class="taglist">
+        <li>Instagram運用</li><li>投稿企画・制作</li><li>販促物制作</li><li>Web関連サポート</li>
+      </ul>
+      <!--
+        Instagram「最新4投稿」自動表示の表示先（将来有効化）。js/ig-feed.js が [data-ig-gallery] を
+        最新4投稿で更新／失敗時は固定4枚(ms-01〜04)を表示。data/instagram.json を TOP と共通利用。
+        有効化時に触るのは JS・GitHub Action・data/instagram.json のみ（このHTML構造は変更不要）。
+      -->
+      <div class="ms-gallery" id="ms-instagram-gallery" data-ig-gallery="pending" data-ig-feed="m.s.gk">
+        <a class="ms-gallery__item" href="https://www.instagram.com/m.s.gk/" target="_blank" rel="noopener noreferrer" aria-label="パソコンショップエムズのInstagramを別タブで開く">
+          <picture><source srcset="images/ms-01-store.webp" type="image/webp"><img src="images/ms-01-store.jpg" alt="パソコンショップエムズの店頭の様子" width="560" height="560" loading="lazy" decoding="async"></picture>
+        </a>
+        <a class="ms-gallery__item" href="https://www.instagram.com/m.s.gk/" target="_blank" rel="noopener noreferrer" aria-label="パソコンショップエムズのInstagramを別タブで開く">
+          <picture><source srcset="images/ms-02-promo.webp" type="image/webp"><img src="images/ms-02-promo.jpg" alt="中古ノートパソコンを紹介する販促投稿の制作例" width="560" height="543" loading="lazy" decoding="async"></picture>
+        </a>
+        <a class="ms-gallery__item" href="https://www.instagram.com/m.s.gk/" target="_blank" rel="noopener noreferrer" aria-label="パソコンショップエムズのInstagramを別タブで開く">
+          <picture><source srcset="images/ms-03-welcome.webp" type="image/webp"><img src="images/ms-03-welcome.jpg" alt="来店を案内するSNS投稿の制作例" width="560" height="534" loading="lazy" decoding="async"></picture>
+        </a>
+        <a class="ms-gallery__item" href="https://www.instagram.com/m.s.gk/" target="_blank" rel="noopener noreferrer" aria-label="パソコンショップエムズのInstagramを別タブで開く">
+          <picture><source srcset="images/ms-04-service.webp" type="image/webp"><img src="images/ms-04-service.jpg" alt="サービス内容を紹介する販促物の制作例" width="560" height="519" loading="lazy" decoding="async"></picture>
+        </a>
+      </div>
+      <div class="ms-links">
+        <a class="ext" href="https://ms-com.net/" target="_blank" rel="noopener noreferrer">公式サイトを見る →</a>
+        <a class="ext" href="https://www.instagram.com/m.s.gk/" target="_blank" rel="noopener noreferrer">Instagramを見る →</a>
+      </div>
+      <p class="permit">※掲載許可をいただいて掲載しています。</p>
+    </div>
+  </div></section>
+
+  <!-- 自主制作サンプル -->
+  <section class="section"><div class="wrap group">
+    <p class="eyebrow">04 / SAMPLES</p>
+    <h2>自主制作サンプル。</h2>
+    <p class="gnote">※以下は、想定課題をもとに制作した自主制作サンプルです。</p>
+    <div class="wgrid samples">
+      <article class="work">
+        <a class="thumb" href="https://a-webworks.jp/website-practice/korea-cafe/" target="_blank" rel="noopener noreferrer"><img src="images/thumb-korea-cafe.webp" alt="韓国スタイルカフェ サンプルサイト" loading="lazy"></a>
+        <div class="work-body">
+          <small>自主制作サンプル</small>
+          <h3>韓国スタイルカフェ 公式サイト</h3>
+          <p>世界観を大切にしたビジュアルで、メニュー・アクセス・SNS連携をわかりやすく構成しました。</p>
+          <details class="wk-detail"><summary>設計で考えたこと</summary><dl>
+            <div><dt>想定課題</dt><dd>SNSで存在は知られても、場所・営業時間・メニューが分からず来店を判断しにくい状態を想定。</dd></div>
+            <div><dt>情報設計</dt><dd>世界観が伝わる写真を主役にしつつ、メニュー・アクセス・営業時間をすぐ確認できる並びに。</dd></div>
+            <div><dt>スマホ配慮</dt><dd>縦スクロールだけで情報が完結し、地図・SNSボタンを親指の届く位置に配置。</dd></div>
+          </dl></details>
+          <a class="ext" href="https://a-webworks.jp/website-practice/korea-cafe/" target="_blank" rel="noopener noreferrer">サンプルを見る →</a>
+        </div>
+      </article>
+      <article class="work">
+        <a class="thumb" href="https://a-webworks.jp/website-practice/it-corporate/" target="_blank" rel="noopener noreferrer"><img src="images/thumb-it-corporate.webp" alt="IT企業 コーポレートサイト サンプル" loading="lazy"></a>
+        <div class="work-body">
+          <small>自主制作サンプル</small>
+          <h3>IT企業 コーポレートサイト</h3>
+          <p>信頼感を訴求するデザインで、サービス・事業内容・採用情報を一体的に整理した構成です。</p>
+          <details class="wk-detail"><summary>設計で考えたこと</summary><dl>
+            <div><dt>想定課題</dt><dd>事業内容が伝わりにくく、「何をしている会社か」「信頼できるか」を判断しづらい状態を想定。</dd></div>
+            <div><dt>情報設計</dt><dd>事業内容→実績・強み→採用の順で、信頼につながる並びを意識。</dd></div>
+            <div><dt>導線設計</dt><dd>問い合わせと採用エントリーの2つの出口を分け、目的別にたどり着けるよう設計。</dd></div>
+          </dl></details>
+          <a class="ext" href="https://a-webworks.jp/website-practice/it-corporate/" target="_blank" rel="noopener noreferrer">サンプルを見る →</a>
+        </div>
+      </article>
+      <article class="work">
+        <a class="thumb" href="https://amekw310-debug.github.io/-komuten-demo-site/" target="_blank" rel="noopener noreferrer"><img src="images/thumb-komuten.webp" alt="工務店 公式サイト サンプル" loading="lazy"></a>
+        <div class="work-body">
+          <small>自主制作サンプル</small>
+          <h3>工務店 公式サイト</h3>
+          <p>木の温もりを感じるデザインで、施工事例・会社紹介・お問い合わせを一体化した構成です。</p>
+          <details class="wk-detail"><summary>設計で考えたこと</summary><dl>
+            <div><dt>想定課題</dt><dd>実績はあっても写真が活かせず、技術力や雰囲気が伝わりにくい状態を想定。</dd></div>
+            <div><dt>情報設計</dt><dd>施工写真を大きく見せ、会社紹介・お問い合わせを一つの流れにまとめる構成に。</dd></div>
+            <div><dt>導線設計</dt><dd>施工事例から見積もり・相談へ自然につながる配置を設計。</dd></div>
+          </dl></details>
+          <a class="ext" href="https://amekw310-debug.github.io/-komuten-demo-site/" target="_blank" rel="noopener noreferrer">サンプルを見る →</a>
+        </div>
+      </article>
+      <article class="work">
+        <a class="thumb" href="https://amekw310-debug.github.io/dental-clinic-demo/" target="_blank" rel="noopener noreferrer"><img src="images/thumb-dental.webp" alt="歯科クリニック 公式サイト サンプル" loading="lazy"></a>
+        <div class="work-body">
+          <small>自主制作サンプル</small>
+          <h3>歯科クリニック 公式サイト</h3>
+          <p>清潔感のある白×ブルーのデザインで、診療案内・WEB予約導線・スタッフ紹介を整理した構成です。</p>
+          <details class="wk-detail"><summary>設計で考えたこと</summary><dl>
+            <div><dt>想定課題</dt><dd>初めての患者が診療内容や予約方法で不安を感じ、離脱しやすい状態を想定。</dd></div>
+            <div><dt>情報設計</dt><dd>診療案内→WEB予約→スタッフ紹介の順で、安心して来院を判断できる並びに。</dd></div>
+            <div><dt>スマホ配慮</dt><dd>清潔感のある配色と、押しやすいサイズの予約ボタンで操作性を確保。</dd></div>
+          </dl></details>
+          <a class="ext" href="https://amekw310-debug.github.io/dental-clinic-demo/" target="_blank" rel="noopener noreferrer">サンプルを見る →</a>
+        </div>
+      </article>
+    </div>
+  </div></section>
+
+  <section class="section contact"><div class="wrap" style="text-align:center">
+    <h2>「こんなのがあったら便利」を、<br>一緒に形にしませんか。</h2>
+    <p>暮らしや仕事の小さな困りごと。オリジナルツールやホームページ制作について、お気軽にご相談ください。</p>
+    <a class="btn" href="contact.html">アイデア・制作のご相談 →</a>
+    <br><a class="back" href="index.html">← トップ（田村の部屋）へ戻る</a>
+  </div></section>
 </main>
-<footer class="footer">
-  <div class="container footer__inner">
-    <p class="footer__logo">
-      <svg class="footer__logo-img" viewBox="0 0 90 100" width="22" height="24" aria-hidden="true"><use href="#logo-mark-shape"/></svg>
-      A@Web Works
-    </p>
-    <nav class="footer__nav" aria-label="フッターナビゲーション">
-      <a href="/about.html">自己紹介</a>
-      <a href="/values.html">こだわり</a>
-      <a href="/services.html">サービス</a>
-      <a href="/pricing.html">料金</a>
-      <a href="/works.html">実績</a>
-      <a href="/news.html">お知らせ</a>
-      <a href="/privacy.html">プライバシーポリシー</a>
-      <a href="/contact.html">お問い合わせ</a>
-    </nav>
-    <div class="footer__social">
-      <a href="https://www.instagram.com/a.at.webworks/" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="Instagram">
-        <svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg>
-      </a>
-      <a href="https://x.com/aweb0310" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="X (Twitter)">
-        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.91-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
-      </a>
+
+<footer><div class="wrap footer">
+  <img src="images/room/logo.webp" alt="田村の部屋" loading="lazy">
+  <div>
+    <p>運営：A@Web Works</p>
+    <div class="links">
+      <a href="https://x.com/aweb0310">X</a>
+      <a href="https://www.instagram.com/a.at.webworks/">Instagram</a>
+      <a href="privacy.html">プライバシーポリシー</a>
     </div>
-    <p class="footer__copy">© 2026 A@Web Works. All rights reserved.</p>
+    <small>© 2026 田村の部屋 / A@Web Works</small>
   </div>
-</footer>
-<button class="page-top" id="page-top" aria-label="ページトップへ">↑</button>
-<script>
-  const hamburger=document.getElementById('hamburger'),navMobile=document.getElementById('nav-mobile');
-  hamburger.addEventListener('click',()=>{const o=hamburger.classList.toggle('open');navMobile.classList.toggle('open');hamburger.setAttribute('aria-expanded',o);hamburger.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');});
-  navMobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{hamburger.classList.remove('open');navMobile.classList.remove('open');hamburger.setAttribute('aria-expanded','false');hamburger.setAttribute('aria-label','メニューを開く');}));
-  const header=document.querySelector('.header');
-  window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>60));
-  const pt=document.getElementById('page-top');
-  window.addEventListener('scroll',()=>pt.classList.toggle('visible',window.scrollY>400));
-  pt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
-  const observer=new IntersectionObserver((entries)=>{
-    entries.forEach(entry=>{if(entry.isIntersecting)entry.target.classList.add('visible');});
-  },{threshold:0.12});
-  document.querySelectorAll('.work-card').forEach(el=>observer.observe(el));
-
-  // WORKS カルーセル（transformベース無限ループ／状態を明確に管理）
-  document.querySelectorAll('[data-works-carousel]').forEach(function(root){ initWorksCarousel(root); });
-  function initWorksCarousel(root){
-    const viewport = root.querySelector('.works-carousel__viewport');
-    const track = root.querySelector('.works-carousel__track');
-    const reals = Array.prototype.slice.call(track.querySelectorAll('.work-card'));
-    const n = reals.length;
-    const prevBtn = root.querySelector('.works-carousel__arrow--prev');
-    const nextBtn = root.querySelector('.works-carousel__arrow--next');
-    const dotsWrap = root.querySelector('.works-carousel__dots');
-    if (n < 2){ reals.forEach(function(c){ c.classList.add('is-active'); }); return; }
-
-    const TRANS = 'transform .55s cubic-bezier(.22,1,.36,1)';
-    const AUTO = 4500, RESUME = 4000, DUR = 650;
-
-    // 状態
-    let index = n;               // 表示位置（[clones][reals][clones]の中でのindex）。定常は [n, 2n-1]
-    let isAnimating = false;
-    let isDragging = false, dragDecided = false, horiz = false;
-    let startX = 0, startY = 0, baseTx = 0;
-    let autoTimer = null, resumeTimer = null, endGuard = null;
-
-    // 前後に実カードのクローンを1セットずつ配置
-    reals.slice().reverse().forEach(function(c){ track.insertBefore(mkClone(c), track.firstChild); });
-    reals.forEach(function(c){ track.appendChild(mkClone(c)); });
-    function mkClone(c){
-      const k = c.cloneNode(true);
-      k.classList.add('is-clone'); k.setAttribute('aria-hidden', 'true');
-      k.querySelectorAll('a').forEach(function(a){ a.tabIndex = -1; });
-      return k;
-    }
-    const all = Array.prototype.slice.call(track.querySelectorAll('.work-card')); // 3n枚
-
-    // ドットは実件数分だけ
-    const dots = reals.map(function(_, i){
-      const b = document.createElement('button');
-      b.className = 'works-carousel__dot'; b.type = 'button';
-      b.setAttribute('aria-label', (i + 1) + '番目の事例へ');
-      b.addEventListener('click', function(){ if (!isAnimating) userMove(n + i); });
-      dotsWrap.appendChild(b);
-      return b;
-    });
-
-    function tx(i){ const el = all[i]; return viewport.clientWidth / 2 - (el.offsetLeft + el.offsetWidth / 2); }
-    function apply(i, animate){
-      track.style.transition = animate ? TRANS : 'none';
-      track.style.transform = 'translateX(' + tx(i) + 'px)';
-    }
-    function setActive(i){
-      all.forEach(function(c, j){ c.classList.toggle('is-active', j === i); });
-      const logical = ((i - n) % n + n) % n;
-      dots.forEach(function(d, j){ d.classList.toggle('is-active', j === logical); });
-    }
-    function move(to){
-      if (isAnimating) return;            // アニメ中の多重入力は無視（暴走防止）
-      index = to;
-      isAnimating = true;
-      setActive(index);
-      apply(index, true);
-      clearTimeout(endGuard);
-      endGuard = setTimeout(onEnd, DUR);  // transitionend取りこぼしの保険
-    }
-    function onEnd(){
-      if (!isAnimating) return;
-      isAnimating = false;
-      clearTimeout(endGuard);
-      // クローン領域に入っていれば、同じ見た目の本体へ即時・無アニメで補正（継ぎ目を見せない）
-      if (index >= 2 * n || index < n){
-        root.classList.add('is-correcting');
-        index += (index < n ? n : -n);
-        apply(index, false);
-        setActive(index);
-        void track.offsetWidth;           // 反映を確定
-        requestAnimationFrame(function(){ root.classList.remove('is-correcting'); });
-      }
-    }
-    track.addEventListener('transitionend', function(e){
-      if (e.target === track && e.propertyName === 'transform') onEnd();
-    });
-
-    // オートプレイ（タイマーは常に1つだけ）
-    function stopAutoplay(){ if (autoTimer){ clearTimeout(autoTimer); autoTimer = null; } }
-    function startAutoplay(){
-      stopAutoplay();
-      if (document.hidden) return;
-      autoTimer = setTimeout(function(){ if (!isDragging && !isAnimating) move(index + 1); startAutoplay(); }, AUTO);
-    }
-    function deferAutoplay(){ stopAutoplay(); clearTimeout(resumeTimer); resumeTimer = setTimeout(startAutoplay, RESUME); }
-
-    function userMove(to){ move(to); deferAutoplay(); }
-    if (prevBtn) prevBtn.addEventListener('click', function(){ if (!isAnimating) userMove(index - 1); });
-    if (nextBtn) nextBtn.addEventListener('click', function(){ if (!isAnimating) userMove(index + 1); });
-
-    // ドラッグ／スワイプ（pointer eventsに一本化：touchとの二重発火なし）
-    viewport.addEventListener('pointerdown', function(e){
-      if (e.button != null && e.button !== 0) return;
-      if (isAnimating) onEnd();            // アニメ中なら確定させてから掴む
-      isDragging = true; dragDecided = false; horiz = false;
-      startX = e.clientX; startY = e.clientY; baseTx = tx(index);
-      stopAutoplay(); clearTimeout(resumeTimer);
-    });
-    viewport.addEventListener('pointermove', function(e){
-      if (!isDragging) return;
-      const dx = e.clientX - startX, dy = e.clientY - startY;
-      if (!dragDecided){
-        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
-        horiz = Math.abs(dx) > Math.abs(dy);
-        dragDecided = true;
-        if (!horiz){ isDragging = false; deferAutoplay(); return; } // 縦方向はページスクロールに任せる
-        try { viewport.setPointerCapture(e.pointerId); } catch (_){}
-      }
-      if (horiz){
-        e.preventDefault();
-        const step = (all[1].offsetLeft - all[0].offsetLeft) || 1;
-        const clamped = Math.max(-step, Math.min(step, dx)); // 1枚分までに制限
-        track.style.transition = 'none';
-        track.style.transform = 'translateX(' + (baseTx + clamped) + 'px)';
-      }
-    }, { passive: false });
-    function endDrag(e){
-      if (!isDragging) return;
-      isDragging = false;
-      if (horiz){
-        const dx = (e.clientX || startX) - startX;
-        let s = 0;
-        if (dx <= -40) s = 1; else if (dx >= 40) s = -1;
-        if (s !== 0) move(index + s); else apply(index, true); // 閾値未満は元に戻す
-      }
-      deferAutoplay();
-    }
-    viewport.addEventListener('pointerup', endDrag);
-    viewport.addEventListener('pointercancel', function(){ isDragging = false; horiz = false; apply(index, true); deferAutoplay(); });
-
-    // ホバーで一時停止（PC）／離れたら再開
-    root.addEventListener('mouseenter', function(){ if (!isDragging) stopAutoplay(); });
-    root.addEventListener('mouseleave', function(){ if (!isDragging && !track.querySelector('details.work-detail[open]')) startAutoplay(); });
-    // 詳細（設計で考えたこと）を開いている間は自動送りを止める（読みやすさ優先）
-    track.querySelectorAll('details.work-detail').forEach(function(d){
-      d.addEventListener('toggle', function(){ if (d.open) stopAutoplay(); else deferAutoplay(); });
-    });
-    // タブ非表示・フォーカス喪失時の安全策
-    document.addEventListener('visibilitychange', function(){ if (document.hidden) stopAutoplay(); else startAutoplay(); });
-    window.addEventListener('blur', function(){ isDragging = false; });
-    window.addEventListener('resize', function(){ apply(index, false); });
-
-    // 初期化：無アニメで位置・activeを確定 → 描画確定後に transition 有効化＋オートプレイ開始
-    setActive(index);
-    apply(index, false);
-    requestAnimationFrame(function(){
-      requestAnimationFrame(function(){
-        apply(index, false);
-        root.classList.add('is-ready');
-        startAutoplay();
-      });
-    });
-  }
-</script>
-<!-- 日本語を文節単位で改行（BudouX） -->
-<script type="module">
-  try {
-    const { loadDefaultJapaneseParser } = await import('https://cdn.jsdelivr.net/npm/budoux@0.6.4/module/index.js');
-    const parser = loadDefaultJapaneseParser();
-    const selector = ['.section-desc', '.works__notice', '.works-group__note', '.work-card__title', '.work-card__desc', '.work-detail__list dd', '.cs-card__title', '.cs-card__fields li', '.ms-lead', '.site-case__role'].join(',');
-    document.querySelectorAll(selector).forEach(el => { el.innerHTML = parser.translateHTMLString(el.innerHTML); });
-  } catch (e) { /* 読み込み失敗時は何もしない */ }
-</script>
-
-<!-- エムズ Instagram「最新4投稿」フロント表示（data/instagram.json を読み替え／取得失敗時は固定4枚のまま） -->
+</div></footer>
 <script src="js/ig-feed.js?v=1" defer></script>
 </body>
 </html>
