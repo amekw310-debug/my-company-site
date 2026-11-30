@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /index-aweb-works.html
 
 Sitemap: https://a-webworks.jp/sitemap.xml
