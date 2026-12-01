@@ -39,6 +39,10 @@
   .ms-links{display:flex;flex-wrap:wrap;gap:16px;margin-top:4px}
   .thumb{height:180px;background:#f2e8df}
   .thumb img{width:100%;height:100%;object-fit:cover;object-position:top}
+  /* ホームページ制作（K.seq）は横長スクショを全体表示（切り抜かない） */
+  .wgrid--web{max-width:720px}
+  .thumb--full{display:block;height:auto;background:transparent;line-height:0}
+  .thumb--full img{width:100%;height:auto;object-fit:contain}
   .wk-detail{margin:6px 0 2px;border-top:1px solid #efe6df;padding-top:10px}
   .wk-detail summary{cursor:pointer;font-size:13px;font-weight:700;color:#85584f;list-style:none}
   .wk-detail summary::-webkit-details-marker{display:none}
@@ -111,9 +115,9 @@
   <section class="section"><div class="wrap group">
     <p class="eyebrow">02 / WEB DESIGN</p>
     <h2>ホームページ制作。</h2>
-    <div class="wgrid">
+    <div class="wgrid wgrid--web">
       <article class="work">
-        <a class="thumb" href="https://amekw310-debug.github.io/estimation-site/" target="_blank" rel="noopener noreferrer" aria-label="K.seq STRUCTURAL ESTIMATION の公開サイトを開く">
+        <a class="thumb thumb--full" href="https://amekw310-debug.github.io/estimation-site/" target="_blank" rel="noopener noreferrer" aria-label="K.seq STRUCTURAL ESTIMATION の公開サイトを開く">
           <img src="images/thumb-kseq.webp" alt="K.seq STRUCTURAL ESTIMATION 公開サイトのスクリーンショット" loading="lazy">
         </a>
         <div class="work-body">
