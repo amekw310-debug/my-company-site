@@ -130,6 +130,7 @@ tr.note-row td { border-top: 0; padding-top: 0 }
 .addrow { display: grid; grid-template-columns: 1fr 1fr auto; gap: 8px; margin-top: 16px; padding: 12px; background: var(--sunk); border-radius: 16px }
 .addrow input, .addrow select { border-color: transparent }
 .addrow input[type=number] { font-family: var(--f-num); font-weight: 700 }
+#newName { grid-column: 1 / -1 }
 .chk { width: 18px; height: 18px; accent-color: var(--accent) }
 
 /* history */
@@ -310,6 +311,7 @@ tr.cur td { background: var(--accent-soft) }
         </table>
       </div>
       <div class="addrow" id="addForm">
+        <input id="newName" type="text" placeholder="項目名を入力（その他）" aria-label="その他の項目名" hidden>
         <select id="newCat" aria-label="分類"></select>
         <input id="newAmt" type="number" min="0" step="1" placeholder="金額" inputmode="numeric" required>
         <button class="primary" type="button" id="addBtn">追加</button>
@@ -604,12 +606,17 @@ $("fxBody").addEventListener("click", e => {
   else if (b.dataset.act === "del-yes") { delete work[id]; state.items = state.items.filter(i => i.id !== id); pendingDelete = null; touched(); persist(); toast("削除しました"); }
   render();
 });
-$("newCat").innerHTML = catOptions("食費");
+$("newCat").innerHTML = catOptions("食費") + '<option value="__other__">その他（自由入力）</option>';
+$("newCat").addEventListener("change", () => { const o = $("newCat").value === "__other__"; $("newName").hidden = !o; if (o) $("newName").focus(); });
 function addItem() {
-  const name = $("newCat").value, amount = Number($("newAmt").value);
+  const isOther = $("newCat").value === "__other__";
+  const name = isOther ? $("newName").value.trim() : $("newCat").value;
+  const amount = Number($("newAmt").value);
+  if (isOther && !name) { toast("項目名を入れてください"); $("newName").focus(); return; }
   if ($("newAmt").value === "" || !(amount >= 0)) { toast("金額を入れてください"); $("newAmt").focus(); return; }
-  state.items.push({ id: uid(), name, amount, cat: $("newCat").value, on: true });
+  state.items.push({ id: uid(), name, amount, cat: name, on: true });
   touched(); $("newAmt").value = "";
+  if (isOther) { $("newName").value = ""; $("newName").hidden = true; $("newCat").value = "食費"; }
   render(); persist(); toast(`${name}を追加しました`);
 }
 $("addBtn").addEventListener("click", addItem);
