@@ -204,12 +204,12 @@ tr.cur td { background: var(--accent-soft) }
 .roi-bday.birthday small { font-family: var(--f-body); font-size: .78rem; font-weight: 500; color: var(--muted) }
 .dog-hat { position: absolute; width: 24px; height: 28px; z-index: 3; pointer-events: none; animation: hop .5s ease-in-out infinite !important }
 .bday-ribbon { background: var(--accent); color: var(--accent-ink); border-radius: 14px; padding: 10px 16px; font-family: var(--f-head); font-weight: 700; text-align: center; letter-spacing: .04em }
-.meter { position: relative; margin: 26px 0 4px; padding-top: 64px }
+.meter { position: relative; margin: 26px 0 4px; padding-top: 42px }
 .meter .lane { position: relative; height: 12px; border-radius: 99px; background: var(--sunk); overflow: hidden }
 .meter .done { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 99px; transition: width 1.2s cubic-bezier(.3,.9,.3,1) }
 .meter .dog { position: absolute; top: 12px; width: 84px; height: 52px; animation: hop .5s ease-in-out infinite; filter: drop-shadow(0 4px 3px var(--dog-glow)); transition: left 1.2s cubic-bezier(.3,.9,.3,1); z-index: 2 }
-.meter .goal { position: absolute; right: -2px; top: 20px; width: 32px; height: 50px; z-index: 1 }
-.meter .start-lbl, .meter .goal-lbl { position: absolute; top: 40px; font-family: var(--f-num); font-size: .66rem; font-weight: 800; letter-spacing: .16em; color: var(--muted) }
+.meter .goal { position: absolute; right: -2px; top: 2px; width: 30px; height: 44px; z-index: 1 }
+.meter .start-lbl, .meter .goal-lbl { position: absolute; top: 20px; font-family: var(--f-num); font-size: .66rem; font-weight: 800; letter-spacing: .16em; color: var(--muted) }
 .meter .start-lbl { left: 2px } .meter .goal-lbl { right: 34px }
 .ticks { position: relative; height: 26px; margin-top: 6px }
 .ticks span { position: absolute; top: 0; width: 1px; height: 5px; background: var(--line); transform: translateX(-.5px) }
@@ -616,11 +616,9 @@ body.sheet-open { overflow: hidden }
       <div class="roi-count" id="roiCount"></div>
       <label class="roi-input"><span>お迎えした日</span><input type="date" id="roiDate"></label>
     </div>
-    <svg class="dog-solo loan-off-only" viewBox="0 0 84 52" aria-hidden="true"><g stroke="#5b3f2c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M16 26 C10 22 7 15 10 9" fill="none" stroke-width="5.5"/><path d="M16 26 C10 22 7 15 10 9" fill="none" stroke="#e0b07a" stroke-width="2.6"/><rect x="18" y="33" width="7" height="16" rx="3.5" fill="#c99358"/><rect x="40" y="33" width="7" height="16" rx="3.5" fill="#c99358"/><ellipse cx="34" cy="29" rx="20" ry="11.5" fill="#e0b07a"/><rect x="25" y="34" width="7" height="16" rx="3.5" fill="#e0b07a"/><rect x="47" y="33" width="7" height="16" rx="3.5" fill="#e0b07a"/><ellipse cx="36" cy="33" rx="11" ry="5" fill="#f6e3c6" stroke="none"/><circle cx="59" cy="19" r="13" fill="#e0b07a"/><ellipse cx="70" cy="24" rx="8.5" ry="6.5" fill="#f6e3c6"/><path d="M51 9 C44 9 43 22 47 28 C50 31 54 27 54 21 C54 15 54 11 51 9 Z" fill="#b97f47"/></g><path d="M47 29 C51 33 57 34 61 31" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/><circle cx="55" cy="34" r="2.4" fill="#f2c94c" stroke="#5b3f2c" stroke-width="1"/><circle cx="63.5" cy="16.5" r="2.3" fill="#2f2a2c"/><circle cx="64.3" cy="15.7" r=".8" fill="#fff"/><ellipse cx="77.4" cy="22" rx="2.7" ry="2.2" fill="#2f2a2c"/><path d="M72 27.5 q2.5 2 5 0" fill="none" stroke="#5b3f2c" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="64" cy="24.5" rx="2.8" ry="1.8" fill="#ef9aa6" opacity=".75"/></svg>
     <div class="meter loan-only" id="meter">
       <svg class="goal" viewBox="0 0 40 56" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="4" y="2" width="3" height="54" rx="1.5" fill="var(--edge)"/><g stroke="var(--edge)" stroke-width="1.5"><rect x="7" y="3" width="30" height="20" fill="var(--surface)"/></g><g fill="var(--edge)"><rect x="7" y="3" width="7.5" height="5"/><rect x="22" y="3" width="7.5" height="5"/><rect x="14.5" y="8" width="7.5" height="5"/><rect x="29.5" y="8" width="7.5" height="5"/><rect x="7" y="13" width="7.5" height="5"/><rect x="22" y="13" width="7.5" height="5"/><rect x="14.5" y="18" width="7.5" height="5"/><rect x="29.5" y="18" width="7.5" height="5"/></g></svg>
       <span class="goal-lbl">GOAL</span>
-      <svg class="dog" id="dog" viewBox="0 0 84 52" role="img" aria-label="モカ"><g stroke="#5b3f2c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M16 26 C10 22 7 15 10 9" fill="none" stroke-width="5.5"/><path d="M16 26 C10 22 7 15 10 9" fill="none" stroke="#e0b07a" stroke-width="2.6"/><rect x="18" y="33" width="7" height="16" rx="3.5" fill="#c99358"/><rect x="40" y="33" width="7" height="16" rx="3.5" fill="#c99358"/><ellipse cx="34" cy="29" rx="20" ry="11.5" fill="#e0b07a"/><rect x="25" y="34" width="7" height="16" rx="3.5" fill="#e0b07a"/><rect x="47" y="33" width="7" height="16" rx="3.5" fill="#e0b07a"/><ellipse cx="36" cy="33" rx="11" ry="5" fill="#f6e3c6" stroke="none"/><circle cx="59" cy="19" r="13" fill="#e0b07a"/><ellipse cx="70" cy="24" rx="8.5" ry="6.5" fill="#f6e3c6"/><path d="M51 9 C44 9 43 22 47 28 C50 31 54 27 54 21 C54 15 54 11 51 9 Z" fill="#b97f47"/></g><path d="M47 29 C51 33 57 34 61 31" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/><circle cx="55" cy="34" r="2.4" fill="#f2c94c" stroke="#5b3f2c" stroke-width="1"/><circle cx="63.5" cy="16.5" r="2.3" fill="#2f2a2c"/><circle cx="64.3" cy="15.7" r=".8" fill="#fff"/><ellipse cx="77.4" cy="22" rx="2.7" ry="2.2" fill="#2f2a2c"/><path d="M72 27.5 q2.5 2 5 0" fill="none" stroke="#5b3f2c" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="64" cy="24.5" rx="2.8" ry="1.8" fill="#ef9aa6" opacity=".75"/></svg>
       <div class="lane"><div class="done" id="loanDone" style="width:0%"></div></div>
       <div class="ticks" id="loanTicks"></div>
     </div>
@@ -817,13 +815,12 @@ body.sheet-open { overflow: hidden }
         <div class="set-card">
           <div class="photo-row">
             <button type="button" class="avatar" data-pick-photo aria-label="写真を選ぶ"><img class="dog-photo" alt="" hidden><span class="avatar-ph"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="24.5" rx="6.2" ry="5.2"/><ellipse cx="12.6" cy="17.5" rx="2.5" ry="3.2" transform="rotate(-20 12.6 17.5)"/><ellipse cx="17.6" cy="12.8" rx="2.5" ry="3.3"/><ellipse cx="22.4" cy="12.8" rx="2.5" ry="3.3"/><ellipse cx="27.4" cy="17.5" rx="2.5" ry="3.2" transform="rotate(20 27.4 17.5)"/></g></svg><small>写真</small></span><span class="cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z" fill="var(--surface)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></button>
-            <div class="char-box"><span class="f-lbl">ローンのメーターでの見え方</span><svg class="char-preview" viewBox="0 0 84 52" aria-hidden="true"></svg></div>
           </div>
           <div class="photo-acts">
             <button type="button" data-pick-photo>写真を選ぶ</button>
           </div>
           <div class="photo-acts sub-acts"><button type="button" class="ghost" id="photoClear" hidden>写真を外す</button></div>
-          <p class="set-note">写真を入れると、ローンのメーターでは丸い写真のアイコンが跳ねながら今の地点を表示します。写真を外すと、元のイラストに戻ります。</p>
+          <p class="set-note">写真を入れると、丸いアイコンに愛犬の写真が表示されます。写真を外すと、元のイラストに戻ります。</p>
         </div>
       </section>
 
@@ -1158,10 +1155,6 @@ function startParty() {
   const cols = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)", "var(--accent)"];
   box.innerHTML = Array.from({ length: 36 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${cols[i % cols.length]};animation-duration:${2.6 + (i % 5) * .5}s;animation-delay:${-(i % 9) * .45}s;${i % 3 === 0 ? "border-radius:50%;width:9px;height:9px;" : ""}"></i>`).join("");
   hero.prepend(box);
-  const hat = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  hat.setAttribute("class", "dog-hat"); hat.setAttribute("viewBox", "0 0 26 30"); hat.setAttribute("aria-hidden", "true");
-  hat.innerHTML = '<path d="M3 27 L13 3 L23 27 Z" fill="var(--accent)" stroke="var(--edge)" stroke-width="2" stroke-linejoin="round"/><path d="M8 15 L18 15 M5.5 21 L20.5 21" stroke="#ffe17a" stroke-width="3"/><circle cx="13" cy="3" r="3" fill="var(--c5)" stroke="var(--edge)" stroke-width="1.5"/>';
-  $("meter").appendChild(hat);
 }
 function renderRoiBday() {
   const t = new Date(), last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
@@ -1213,20 +1206,17 @@ function renderLoan() {
   const nowM = thisMonth();
 
   $("loanDone").style.width = pct + "%";
-  const dog = $("dog");
-  dog.style.left = `calc((100% - 84px) * ${pct / 100})`;
-  dog.classList.toggle("idle", pct >= 100);
-  const hat = document.querySelector(".dog-hat");
-  if (hat) { hat.style.left = `calc((100% - 84px) * ${pct / 100} + 54px)`; hat.style.top = "0px"; }
   $("loanTicks").innerHTML = LOAN.months.map((m, i) => {
     const x = (i + 1) / LOAN.count * 100;
     const lbl = (i === 5 || i === 11 || i === 17) ? `<em style="left:${x}%">${Number(m.split("-")[1])}月</em>` : "";
     return `<span class="${paidList[i] ? "paid" : ""}" style="left:${x}%"></span>${lbl}`;
   }).join("") + `<em style="left:0%;transform:none">12月</em>`;
-  let badge = dog.parentElement.querySelector(".pct-badge");
-  if (!badge) { badge = document.createElement("span"); badge.className = "pct-badge"; dog.parentElement.appendChild(badge); }
-  badge.style.left = `calc(42px + (100% - 84px) * ${pct / 100})`;
-  badge.style.top = "-14px";
+  const meter = $("meter");
+  let badge = meter.querySelector(".pct-badge");
+  if (!badge) { badge = document.createElement("span"); badge.className = "pct-badge"; meter.appendChild(badge); }
+  badge.style.left = `calc(${pct}% )`;
+  badge.style.transform = "translateX(-50%)";
+  badge.style.top = "2px";
   badge.textContent = `${Math.round(pct)}%`;
 
   if (pct >= 100) $("loanMsg").innerHTML = `${DOG.name}のローン、<b>完済</b>しました！`;
@@ -1674,7 +1664,6 @@ $("loanSettingsBtn").addEventListener("click", () => openSheet("loanSheet"));
 /* ---------- わんこの名前・ローンを使うか ---------- */
 function applyDog() {
   document.querySelectorAll(".dn").forEach(el => { el.textContent = DOG.name; });
-  $("dog").setAttribute("aria-label", DOG.name);
   document.body.classList.toggle("loan-off", !DOG.loan);
   $("tabLoanSuffix").textContent = DOG.loan ? "のローン" : "のこと";
   
@@ -1815,7 +1804,7 @@ applyDog();
 applyDesign();
 
 /* ---------- 愛犬の写真：丸いアイコンにして、ローンのメーターで今の地点を表示 ---------- */
-const DEFAULT_DOG = { vb: $("dog").getAttribute("viewBox"), inner: $("dog").innerHTML };
+const DEFAULT_DOG = { vb: "0 0 84 52", inner: "" };
 function photoIconSvg(p, cid) {
   return `<defs><clipPath id="${cid}"><circle cx="42" cy="26" r="23"/></clipPath></defs>`
     + `<circle cx="42" cy="26" r="25.2" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.6"/>`
