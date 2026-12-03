@@ -204,12 +204,12 @@ tr.cur td { background: var(--accent-soft) }
 .roi-bday.birthday small { font-family: var(--f-body); font-size: .78rem; font-weight: 500; color: var(--muted) }
 .dog-hat { position: absolute; width: 24px; height: 28px; z-index: 3; pointer-events: none; animation: hop .5s ease-in-out infinite !important }
 .bday-ribbon { background: var(--accent); color: var(--accent-ink); border-radius: 14px; padding: 10px 16px; font-family: var(--f-head); font-weight: 700; text-align: center; letter-spacing: .04em }
-.meter { position: relative; margin: 26px 0 4px; padding-top: 42px }
+.meter { position: relative; margin: 26px 0 4px; padding-top: 64px }
 .meter .lane { position: relative; height: 12px; border-radius: 99px; background: var(--sunk); overflow: hidden }
 .meter .done { position: absolute; inset: 0 auto 0 0; background: var(--accent); border-radius: 99px; transition: width 1.2s cubic-bezier(.3,.9,.3,1) }
 .meter .dog { position: absolute; top: 12px; width: 84px; height: 52px; animation: hop .5s ease-in-out infinite; filter: drop-shadow(0 4px 3px var(--dog-glow)); transition: left 1.2s cubic-bezier(.3,.9,.3,1); z-index: 2 }
-.meter .goal { position: absolute; right: -2px; top: 2px; width: 30px; height: 44px; z-index: 1 }
-.meter .start-lbl, .meter .goal-lbl { position: absolute; top: 20px; font-family: var(--f-num); font-size: .66rem; font-weight: 800; letter-spacing: .16em; color: var(--muted) }
+.meter .goal { position: absolute; right: -2px; top: 20px; width: 32px; height: 50px; z-index: 1 }
+.meter .start-lbl, .meter .goal-lbl { position: absolute; top: 40px; font-family: var(--f-num); font-size: .66rem; font-weight: 800; letter-spacing: .16em; color: var(--muted) }
 .meter .start-lbl { left: 2px } .meter .goal-lbl { right: 34px }
 .ticks { position: relative; height: 26px; margin-top: 6px }
 .ticks span { position: absolute; top: 0; width: 1px; height: 5px; background: var(--line); transform: translateX(-.5px) }
@@ -507,6 +507,18 @@ body.sheet-open { overflow: hidden }
 .rb-av img { width: 100%; height: 100%; object-fit: cover; display: block }
 .rb-av svg { width: 24px; height: 24px }
 @keyframes hopPhoto { 0%,100% { transform: translateY(0) } 45%,55% { transform: translateY(-4px) } }
+/* プロフィール（ローンを管理しないとき） */
+.dog-solo { display: none !important }
+.prof-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+.prof-item { background: var(--sunk); border-radius: 16px; padding: 14px 16px; display: grid; grid-template-columns: 40px minmax(0, 1fr); grid-template-areas: "ic lb" "ic v" "ic s"; column-gap: 12px; align-items: center; min-width: 0 }
+.prof-item .pi-ic { grid-area: ic; width: 40px; height: 40px; border-radius: 50%; background: color-mix(in srgb, var(--k) 35%, var(--surface)); color: var(--ink); display: grid; place-items: center; align-self: start }
+.prof-item .pi-ic svg { width: 22px; height: 22px }
+.prof-item .label { grid-area: lb; margin: 0 }
+.prof-item b { grid-area: v; font-family: var(--f-head); font-size: 1.12rem; line-height: 1.35; overflow-wrap: anywhere }
+.prof-item b small { font-family: var(--f-body); font-size: .8rem; color: var(--muted) }
+.prof-item .chip-no { font-family: var(--f-num); font-weight: 800; letter-spacing: .06em; font-size: 1.02rem }
+.prof-item > small { grid-area: s; font-size: .74rem; color: var(--muted) }
+@media (max-width: 760px) { .prof-grid { grid-template-columns: minmax(0, 1fr) } }
 /* わんこ版：ローンとお世話記録の2タブ（袋分けは使わない） */
 #tabMain, .pane-main { display: none !important }
 .tabs { max-width: 360px }
@@ -517,10 +529,62 @@ body.sheet-open { overflow: hidden }
 .pane { width: calc((100% - 24px) / 2) }
 .track.on-loan { transform: none }
 .track.on-care { transform: translateX(calc((100% - 24px) / -2 - 24px)) }
+/* いきつけのカフェ・ほしい物リスト */
+.ex-panel h2 { display: flex; align-items: center; gap: 10px }
+.ex-ic { width: 32px; height: 32px; border-radius: 50%; display: grid; place-items: center; background: color-mix(in srgb, var(--k) 38%, var(--surface)); color: var(--ink); flex: none }
+.ex-ic svg { width: 19px; height: 19px }
+.add-mini { padding: 6px 14px; font-size: .8rem; background: var(--accent-soft); color: var(--accent-deep); border-color: transparent }
+.add-mini:hover { background: var(--accent); color: var(--accent-ink) }
+#cafeFilter { margin-bottom: 12px }
+.cafe-list { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px }
+.cafe { background: var(--sunk); border-radius: 16px; padding: 14px; display: grid; gap: 6px; min-width: 0; cursor: pointer; border: 1.5px solid transparent; text-align: left; font-weight: 500; letter-spacing: 0; color: var(--ink) }
+.cafe:hover { border-color: var(--line); background: var(--sunk) }
+.cafe-top { display: flex; align-items: flex-start; gap: 8px }
+.cafe-top b { font-family: var(--f-head); font-size: 1rem; line-height: 1.35; flex: 1; min-width: 0; overflow-wrap: anywhere }
+.fav { width: 30px; height: 30px; padding: 0; display: grid; place-items: center; border: 0; background: transparent; color: var(--line); font-size: 1.2rem; line-height: 1; flex: none }
+.fav[aria-pressed="true"] { color: #e8a93a }
+.fav:hover { background: var(--surface) }
+.tags { display: flex; flex-wrap: wrap; gap: 4px }
+.tag { font-size: .68rem; font-weight: 700; padding: 1px 8px; border-radius: 99px; background: var(--surface); color: var(--muted); white-space: nowrap }
+.tag.ok { background: var(--good-soft); color: var(--good) }
+.tag.menu { background: color-mix(in srgb, var(--c2) 30%, var(--surface)); color: var(--ink) }
+.cafe .memo { font-size: .78rem; color: var(--muted); line-height: 1.55 }
+.cafe-foot { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: 2px }
+.cafe-foot small { font-size: .72rem; color: var(--muted) }
+.visit { padding: 5px 12px; font-size: .76rem; background: var(--surface); border-color: transparent; color: var(--accent-deep) }
+.visit:hover { background: var(--accent); color: var(--accent-ink) }
+.wish-sum { display: flex; flex-wrap: wrap; gap: 6px 16px; align-items: baseline; margin-bottom: 12px; font-size: .82rem; color: var(--muted); font-weight: 700 }
+.wish-sum b { font-family: var(--f-num); font-size: 1.3rem; color: var(--ink) }
+.wish-list { display: grid; gap: 6px }
+.wish { display: grid; grid-template-columns: 34px minmax(0, 1fr) auto; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 14px; background: var(--sunk); cursor: pointer }
+.wish .chk-btn { width: 30px; height: 30px; padding: 0; border-radius: 50%; border: 2px solid var(--line); background: var(--surface); display: grid; place-items: center; color: transparent; font-size: .9rem }
+.wish .chk-btn[aria-pressed="true"] { background: var(--good); border-color: var(--good); color: #fff }
+.wish .t { min-width: 0 }
+.wish .t b { display: block; font-size: .92rem; overflow-wrap: anywhere }
+.wish .t small { display: block; font-size: .72rem; color: var(--muted) }
+.wish .pr { color: #e8a93a; letter-spacing: -.05em; font-size: .8rem; margin-left: 4px }
+.wish .price { font-family: var(--f-num); font-weight: 800; white-space: nowrap }
+.wish.bought { background: transparent; border: 1px solid var(--line) }
+.wish.bought .t b { color: var(--muted); text-decoration: line-through }
+.wish.bought .price { color: var(--muted) }
+.wish-div { font-size: .72rem; font-weight: 700; color: var(--muted); margin: 8px 0 2px; letter-spacing: .06em }
+.sheet .chk-row { display: flex; align-items: center; gap: 10px; font-size: .9rem; font-weight: 700 }
+.sheet .chk-row input { width: 22px; height: 22px; accent-color: var(--accent) }
+@media (max-width: 760px) { .cafe-list { grid-template-columns: minmax(0, 1fr) } }
 </style>
 
 
 
+<style>
+/* 動く犬のイラストは非表示。メーターはバー＋％＋ゴールで表示 */
+.meter .dog, .dog-solo, .dog-hat { display: none !important; }
+.meter { padding-top: 40px; }
+.meter .goal { top: 2px; height: 42px; }
+.meter .goal-lbl, .meter .start-lbl { top: 20px; }
+.meter .pct-badge { top: 4px !important; }
+/* お世話リマインドの小さなアイコンは跳ねさせない */
+.rb-av { animation: none !important; }
+</style>
 <div class="wrap">
   <a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;color:var(--muted);text-decoration:none">← 田村の部屋へもどる</a>
   <header class="top">
@@ -616,15 +680,27 @@ body.sheet-open { overflow: hidden }
       <div class="roi-count" id="roiCount"></div>
       <label class="roi-input"><span>お迎えした日</span><input type="date" id="roiDate"></label>
     </div>
+    <svg class="dog-solo loan-off-only" viewBox="0 0 84 52" aria-hidden="true"><g stroke="#5b3f2c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M16 26 C10 22 7 15 10 9" fill="none" stroke-width="5.5"/><path d="M16 26 C10 22 7 15 10 9" fill="none" stroke="#e0b07a" stroke-width="2.6"/><rect x="18" y="33" width="7" height="16" rx="3.5" fill="#c99358"/><rect x="40" y="33" width="7" height="16" rx="3.5" fill="#c99358"/><ellipse cx="34" cy="29" rx="20" ry="11.5" fill="#e0b07a"/><rect x="25" y="34" width="7" height="16" rx="3.5" fill="#e0b07a"/><rect x="47" y="33" width="7" height="16" rx="3.5" fill="#e0b07a"/><ellipse cx="36" cy="33" rx="11" ry="5" fill="#f6e3c6" stroke="none"/><circle cx="59" cy="19" r="13" fill="#e0b07a"/><ellipse cx="70" cy="24" rx="8.5" ry="6.5" fill="#f6e3c6"/><path d="M51 9 C44 9 43 22 47 28 C50 31 54 27 54 21 C54 15 54 11 51 9 Z" fill="#b97f47"/></g><path d="M47 29 C51 33 57 34 61 31" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/><circle cx="55" cy="34" r="2.4" fill="#f2c94c" stroke="#5b3f2c" stroke-width="1"/><circle cx="63.5" cy="16.5" r="2.3" fill="#2f2a2c"/><circle cx="64.3" cy="15.7" r=".8" fill="#fff"/><ellipse cx="77.4" cy="22" rx="2.7" ry="2.2" fill="#2f2a2c"/><path d="M72 27.5 q2.5 2 5 0" fill="none" stroke="#5b3f2c" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="64" cy="24.5" rx="2.8" ry="1.8" fill="#ef9aa6" opacity=".75"/></svg>
     <div class="meter loan-only" id="meter">
       <svg class="goal" viewBox="0 0 40 56" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="4" y="2" width="3" height="54" rx="1.5" fill="var(--edge)"/><g stroke="var(--edge)" stroke-width="1.5"><rect x="7" y="3" width="30" height="20" fill="var(--surface)"/></g><g fill="var(--edge)"><rect x="7" y="3" width="7.5" height="5"/><rect x="22" y="3" width="7.5" height="5"/><rect x="14.5" y="8" width="7.5" height="5"/><rect x="29.5" y="8" width="7.5" height="5"/><rect x="7" y="13" width="7.5" height="5"/><rect x="22" y="13" width="7.5" height="5"/><rect x="14.5" y="18" width="7.5" height="5"/><rect x="29.5" y="18" width="7.5" height="5"/></g></svg>
       <span class="goal-lbl">GOAL</span>
+      <svg class="dog" id="dog" viewBox="0 0 84 52" role="img" aria-label="モカ"><g stroke="#5b3f2c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M16 26 C10 22 7 15 10 9" fill="none" stroke-width="5.5"/><path d="M16 26 C10 22 7 15 10 9" fill="none" stroke="#e0b07a" stroke-width="2.6"/><rect x="18" y="33" width="7" height="16" rx="3.5" fill="#c99358"/><rect x="40" y="33" width="7" height="16" rx="3.5" fill="#c99358"/><ellipse cx="34" cy="29" rx="20" ry="11.5" fill="#e0b07a"/><rect x="25" y="34" width="7" height="16" rx="3.5" fill="#e0b07a"/><rect x="47" y="33" width="7" height="16" rx="3.5" fill="#e0b07a"/><ellipse cx="36" cy="33" rx="11" ry="5" fill="#f6e3c6" stroke="none"/><circle cx="59" cy="19" r="13" fill="#e0b07a"/><ellipse cx="70" cy="24" rx="8.5" ry="6.5" fill="#f6e3c6"/><path d="M51 9 C44 9 43 22 47 28 C50 31 54 27 54 21 C54 15 54 11 51 9 Z" fill="#b97f47"/></g><path d="M47 29 C51 33 57 34 61 31" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/><circle cx="55" cy="34" r="2.4" fill="#f2c94c" stroke="#5b3f2c" stroke-width="1"/><circle cx="63.5" cy="16.5" r="2.3" fill="#2f2a2c"/><circle cx="64.3" cy="15.7" r=".8" fill="#fff"/><ellipse cx="77.4" cy="22" rx="2.7" ry="2.2" fill="#2f2a2c"/><path d="M72 27.5 q2.5 2 5 0" fill="none" stroke="#5b3f2c" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="64" cy="24.5" rx="2.8" ry="1.8" fill="#ef9aa6" opacity=".75"/></svg>
       <div class="lane"><div class="done" id="loanDone" style="width:0%"></div></div>
       <div class="ticks" id="loanTicks"></div>
     </div>
   </section>
 
-  <section class="panel loan-only">
+    <section class="panel loan-off-only profile">
+    <div class="hist-head"><h2>プロフィール</h2><button type="button" class="ghost" id="profEdit">編集</button></div>
+    <div class="prof-grid">
+      <div class="prof-item"><span class="pi-ic" style="--k:var(--c1)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20h16v-7a2 2 0 0 0-2-2H6a2 2 0 0 0-2 2z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M4 15.5c2 1.6 4 1.6 5.3 0 1.4 1.6 4 1.6 5.4 0 1.3 1.6 3.3 1.6 5.3 0" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M12 11V7.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/><path d="M12 3.2c1.2 1.3 1.2 2.6 0 3.3-1.2-.7-1.2-2 0-3.3z" fill="currentColor"/></svg></span><span class="label">誕生日</span><b id="pfBirth"></b><small id="pfAge"></small></div>
+      <div class="prof-item"><span class="pi-ic" style="--k:var(--c4)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.5" y="4" width="17" height="16" rx="4" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8 11a4 4 0 0 1 8 0z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/><path d="M12 11l1.8-2.2" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="label">いまの体重</span><b id="pfWeight"></b><small id="pfWeightSub"></small></div>
+      <div class="prof-item"><span class="pi-ic" style="--k:var(--c3)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="6" y="6" width="12" height="12" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/><rect x="9.5" y="9.5" width="5" height="5" rx="1" fill="currentColor"/><path d="M9 3v3M15 3v3M9 18v3M15 18v3M3 9h3M3 15h3M18 9h3M18 15h3" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></span><span class="label">マイクロチップ番号</span><b id="pfChip" class="chip-no"></b><small id="pfChipSub"></small></div>
+      <div class="prof-item"><span class="pi-ic" style="--k:var(--c5)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 11.5 12 5l8 6.5V20H4z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M12 17.5s-3-1.9-3-3.9a1.5 1.5 0 0 1 3-.6 1.5 1.5 0 0 1 3 .6c0 2-3 3.9-3 3.9z" fill="currentColor"/></svg></span><span class="label">お迎えした日</span><b id="pfWelcome"></b><small id="pfWelcomeSub"></small></div>
+    </div>
+  </section>
+
+<section class="panel loan-only">
     <h2>返済のようす</h2>
     <div class="stats">
       <div class="stat"><span class="label">毎月の返済</span><div class="v num">20,000<small>円</small></div></div>
@@ -648,61 +724,18 @@ body.sheet-open { overflow: hidden }
     <div class="months" id="loanMonths"></div>
     <p class="sub">毎月1日になると、その月の20,000円が返済済みになり、足跡のスタンプが押されます。</p>
   </section>
-
-  <style>
-  .wish-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:4px}
-  .wish-card{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;overflow:hidden;display:flex;flex-direction:column}
-  .wish-thumb{aspect-ratio:4/3;background:var(--sunk);display:grid;place-items:center;overflow:hidden}
-  .wish-thumb img{width:100%;height:100%;object-fit:cover;display:block}
-  .wish-thumb .ph svg{width:34px;height:34px;color:var(--muted);opacity:.5}
-  .wish-body{padding:10px 12px 12px;display:grid;gap:6px;flex:1;align-content:start}
-  .wish-body b{font-size:.9rem;line-height:1.4;word-break:break-word}
-  .wish-body a.shop{font-size:.8rem;font-weight:700;color:var(--accent-deep);text-decoration:none}
-  .wish-del{position:absolute;top:6px;right:6px;width:26px;height:26px;padding:0;border-radius:50%;background:rgba(255,255,255,.92);border:1px solid var(--line);color:var(--muted);display:grid;place-items:center;font-size:.8rem;line-height:1}
-  :root[data-theme="dark"] .wish-del,:root:not([data-theme="light"]) .wish-del{background:rgba(40,36,38,.92)}
-  .wish-add,.cafe-add{display:grid;gap:10px;margin-top:14px;padding:14px;background:var(--sunk);border-radius:16px}
-  .wish-add input,.cafe-add input{border-color:transparent;width:100%;font-size:16px}
-  .wish-preview{width:56px;height:42px;border-radius:8px;object-fit:cover;border:1px solid var(--line)}
-  .cafe-list{display:grid;gap:10px;margin-top:4px}
-  .cafe-row{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:14px 16px 14px;display:grid;gap:8px}
-  .cafe-row b{font-size:1rem;padding-right:48px}
-  .cafe-tel-txt{font-family:var(--f-num);font-weight:700;color:var(--muted);font-size:.82rem}
-  .cafe-acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
-  .tel-btn{display:inline-flex;align-items:center;gap:8px;background:var(--good);color:#fff;border-radius:99px;padding:9px 18px;font-weight:700;font-size:.9rem;text-decoration:none}
-  .tel-btn svg{width:16px;height:16px}
-  .cafe-web{display:inline-flex;align-items:center;gap:6px;border:1.5px solid var(--line);border-radius:99px;padding:8px 16px;font-weight:700;font-size:.86rem;color:var(--ink);text-decoration:none}
-  .cafe-del{position:absolute;top:10px;right:12px;background:transparent;border:0;color:var(--muted);font-size:.8rem;padding:2px 6px}
-  @media(max-width:760px){.cafe-add .two{grid-template-columns:1fr}}
-  </style>
-
-  <section class="panel">
-    <div class="care-top"><h2 style="margin:0"><span class="dn">モカ</span>のほしい物リスト</h2></div>
-    <div class="wish-grid" id="wishGrid"></div>
-    <div class="wish-add">
-      <input id="wName" type="text" placeholder="ほしい物の名前（例：クールマット）" autocomplete="off">
-      <input id="wUrl" type="url" placeholder="リンク（ショップのURL・任意）" inputmode="url" autocomplete="off">
-      <div style="display:grid;grid-template-columns:auto 1fr auto;gap:10px;align-items:center">
-        <button type="button" class="edit-btn" id="wPhotoBtn">写真を選ぶ</button>
-        <img id="wPreview" class="wish-preview" alt="" hidden>
-        <button type="button" class="primary" id="wAdd">追加</button>
-      </div>
-    </div>
-    <input type="file" id="wFile" accept="image/*" hidden>
-    <p class="sub">写真やリンクは任意です。サンプル版のため、追加した内容はページを開き直すと元に戻ります。</p>
+  <section class="panel ex-panel">
+    <div class="hist-head"><h2><span class="ex-ic" style="--k:var(--c2)"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 9h11v4a5 5 0 0 1-5 5H10a5 5 0 0 1-5-5z" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M8.5 3.5c-.8 1 .8 1.8 0 3M12 3.5c-.8 1 .8 1.8 0 3" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><path d="M4 21h14" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"/></svg></span>いきつけのカフェ</h2><button type="button" class="add-mini" data-add="cafe">＋ 追加</button></div>
+    <div class="chips" id="cafeFilter" role="group" aria-label="しぼりこみ"></div>
+    <div class="cafe-list" id="cafeList"></div>
+    <p class="sub">お店を押すと内容を変えられます。「今日行った」を押すと、行った回数と日付が記録されます。</p>
   </section>
 
-  <section class="panel">
-    <div class="care-top"><h2 style="margin:0">行きつけのカフェ</h2></div>
-    <div class="cafe-list" id="cafeList"></div>
-    <div class="cafe-add">
-      <input id="cfName" type="text" placeholder="お店の名前（例：ドッグカフェ わんだふる）" autocomplete="off">
-      <div class="two" style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
-        <input id="cfTel" type="tel" placeholder="電話番号" inputmode="tel" autocomplete="off">
-        <input id="cfUrl" type="url" placeholder="WebサイトのURL（任意）" inputmode="url" autocomplete="off">
-      </div>
-      <div style="justify-self:end"><button type="button" class="primary" id="cfAdd">登録する</button></div>
-    </div>
-    <p class="sub">電話番号を登録すると「電話で予約」からワンタップで発信できます（スマホの場合）。サンプル版のため、登録した内容はページを開き直すと元に戻ります。</p>
+  <section class="panel ex-panel">
+    <div class="hist-head"><h2><span class="ex-ic" style="--k:var(--c7)"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="9" width="16" height="11" rx="2" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M3 9h18M12 9v11" stroke="currentColor" stroke-width="1.8"/><path d="M12 9c-1.5-3.5-5.5-4-5.5-1.5S10 9 12 9zm0 0c1.5-3.5 5.5-4 5.5-1.5S14 9 12 9z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>ほしい物リスト</h2><button type="button" class="add-mini" data-add="wish">＋ 追加</button></div>
+    <div class="wish-sum" id="wishSum"></div>
+    <div class="wish-list" id="wishList"></div>
+    <p class="sub">買ったら丸を押してチェック。品物を押すと内容を変えられます。</p>
   </section>
   </div>
   <div class="pane pane-care" id="paneCare" role="tabpanel">
@@ -803,10 +836,15 @@ body.sheet-open { overflow: hidden }
       <div class="sheet-head"><h2 id="loanSheetTtl"><span class="dn">モカ</span>の設定</h2><button type="button" class="primary" data-close>完了</button></div>
 
       <section class="set-sec">
-        <h3 class="set-h"><span class="num-dot">1</span>わんこの名前</h3>
+        <h3 class="set-h"><span class="num-dot">1</span>わんこのプロフィール</h3>
         <div class="set-card">
-          <label class="set-form one"><span class="f-lbl">名前</span><input id="dogName" type="text" maxlength="12" autocomplete="off"></label>
-          <p class="set-note">画面の見出しやお知らせの文も、この名前に変わります。</p>
+          <div class="set-form" style="margin:0;padding:0;border:0">
+            <label class="wide"><span class="f-lbl">名前</span><input id="dogName" type="text" maxlength="12" autocomplete="off"></label>
+            <label><span class="f-lbl">誕生日</span><input id="dogBirth" type="date"></label>
+            <label><span class="f-lbl">いまの体重（kg）</span><input id="dogWeight" type="number" min="0" max="120" step="0.1" inputmode="decimal" placeholder="例：4.2"></label>
+            <label class="wide"><span class="f-lbl">マイクロチップ番号（15けた）</span><input id="dogChip" type="text" inputmode="numeric" maxlength="19" autocomplete="off" placeholder="例：392 1234 5678 9012"></label>
+          </div>
+          <p class="set-note">名前を変えると、画面の見出しやお知らせの文もその名前になります。体重を変えると、その日の日付で記録されます。
         </div>
       </section>
 
@@ -815,12 +853,13 @@ body.sheet-open { overflow: hidden }
         <div class="set-card">
           <div class="photo-row">
             <button type="button" class="avatar" data-pick-photo aria-label="写真を選ぶ"><img class="dog-photo" alt="" hidden><span class="avatar-ph"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="24.5" rx="6.2" ry="5.2"/><ellipse cx="12.6" cy="17.5" rx="2.5" ry="3.2" transform="rotate(-20 12.6 17.5)"/><ellipse cx="17.6" cy="12.8" rx="2.5" ry="3.3"/><ellipse cx="22.4" cy="12.8" rx="2.5" ry="3.3"/><ellipse cx="27.4" cy="17.5" rx="2.5" ry="3.2" transform="rotate(20 27.4 17.5)"/></g></svg><small>写真</small></span><span class="cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z" fill="var(--surface)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></button>
+            <div class="char-box"><span class="f-lbl">ローンのメーターでの見え方</span><svg class="char-preview" viewBox="0 0 84 52" aria-hidden="true"></svg></div>
           </div>
           <div class="photo-acts">
             <button type="button" data-pick-photo>写真を選ぶ</button>
           </div>
           <div class="photo-acts sub-acts"><button type="button" class="ghost" id="photoClear" hidden>写真を外す</button></div>
-          <p class="set-note">写真を入れると、丸いアイコンに愛犬の写真が表示されます。写真を外すと、元のイラストに戻ります。</p>
+          <p class="set-note">写真を入れると、ローンのメーターでは丸い写真のアイコンが跳ねながら今の地点を表示します。写真がないときは、肉球の丸いアイコンになります。</p>
         </div>
       </section>
 
@@ -841,6 +880,15 @@ body.sheet-open { overflow: hidden }
     </div>
   </div>
   <input type="file" id="dogFile" accept="image/*" hidden>
+  <div class="sheet-back" id="itemSheet" hidden>
+    <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="itemSheetTtl">
+      <div class="sheet-head"><h2 id="itemSheetTtl"></h2><button type="button" class="primary" id="itemSave">保存</button></div>
+      <section class="set-sec">
+        <div class="set-card"><div class="set-form" id="itemForm" style="margin:0;padding:0;border:0"></div></div>
+      </section>
+      <div class="form-acts" style="margin-top:14px"><button type="button" class="ghost danger-txt" id="itemDel">削除する</button><button type="button" class="ghost" data-close>やめる</button></div>
+    </div>
+  </div>
 <div class="toast" id="toast" role="status"></div>
 
 <script>
@@ -883,6 +931,7 @@ function normalize(s) {
 }
 /* サンプル版: 毎回サンプルデータから始める（保存しない・本番データには触れない） */
 const SAMPLE_SALARY = [238000, 245000, 240000];
+const iso8 = n => { const d = new Date(); d.setDate(d.getDate() + n); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0") + "-" + String(d.getDate()).padStart(2, "0"); };
 function sampleState() {
   const st = normalize(null);
   const fixed = BASE.reduce((a, [, v]) => a + v, 0);
@@ -893,20 +942,13 @@ function sampleState() {
   });
   st.draft = { month: thisMonth(), salary: 240000 };
   st.roiDate = SAMPLE_WELCOME;
-  st.dog = { name: "モカ", loan: true, photo: "" };
+  st.dog = { name: "モカ", loan: true, photo: "", birth: "2026-03-14", weight: "4.2", weightDate: iso8(-5), chip: "392000012345678" };
   st.design = { theme: "rose", pattern: "none" };
-  st.wishlist = [
-    { id: uid(), name: "ひんやりクールマット", url: "", photo: "" },
-    { id: uid(), name: "おさんぽ用ハーネス（Mサイズ）", url: "", photo: "" }
-  ];
-  st.cafes = [
-    { id: uid(), name: "ドッグカフェ わんだふる", tel: "03-0000-0000", url: "" }
-  ];
   return st;
 }
 const SAMPLE_WELCOME = "2026-05-20";
 state = sampleState();
-const DOG = { get name() { return state.dog.name; }, get loan() { return state.dog.loan; } };
+const DOG = { get name() { return state.dog.name; }, get loan() { return state.dog.loan; }, get birth() { return state.dog.birth; } };
 
 /* ---------- storage: クラウド（db）優先、使えなければこの端末 ---------- */
 let cloudDoc = null, cloudReady = false, saveTimer = null;
@@ -1146,7 +1188,7 @@ function periodText(days) {
   return [y ? `${y}年` : "", mo ? `${mo}か月` : "", rest ? `${rest}日` : ""].join("") || "0日";
 }
 /* モカの誕生日（サンプル）2026/03/14。毎月14日だけ「今日で◯ヶ月！」 */
-const ROI_BIRTH = { y: 2026, m: 3, d: 14 };
+const ROI_BIRTH = { get y() { return +String(DOG.birth || '').split('-')[0]; }, get m() { return +String(DOG.birth || '').split('-')[1]; }, get d() { return +String(DOG.birth || '').split('-')[2]; } };
 const CAKE = `<svg class="cake" viewBox="0 0 70 70" aria-hidden="true"><rect x="12" y="34" width="46" height="26" rx="6" fill="var(--surface)" stroke="var(--edge)" stroke-width="2.5"/><path d="M12 42 q5.75 6 11.5 0 t11.5 0 t11.5 0 t11.5 0" fill="none" stroke="var(--accent)" stroke-width="4"/><rect x="8" y="58" width="54" height="6" rx="3" fill="var(--c5)" stroke="var(--edge)" stroke-width="2"/><rect x="33" y="18" width="4" height="16" rx="2" fill="var(--c6)" stroke="var(--edge)" stroke-width="1.5"/><path d="M35 6 q6 7 0 11 q-6 -4 0 -11z" fill="var(--c2)" stroke="var(--edge)" stroke-width="1.5"/><circle cx="22" cy="50" r="2.5" fill="var(--c3)"/><circle cx="48" cy="51" r="2.5" fill="var(--c4)"/><circle cx="35" cy="52" r="2.5" fill="var(--c5)"/></svg>`;
 let partyOn = false;
 function startParty() {
@@ -1155,6 +1197,10 @@ function startParty() {
   const cols = ["var(--c1)", "var(--c2)", "var(--c3)", "var(--c4)", "var(--c5)", "var(--c6)", "var(--accent)"];
   box.innerHTML = Array.from({ length: 36 }, (_, i) => `<i style="left:${(i * 37) % 100}%;background:${cols[i % cols.length]};animation-duration:${2.6 + (i % 5) * .5}s;animation-delay:${-(i % 9) * .45}s;${i % 3 === 0 ? "border-radius:50%;width:9px;height:9px;" : ""}"></i>`).join("");
   hero.prepend(box);
+  const hat = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+  hat.setAttribute("class", "dog-hat"); hat.setAttribute("viewBox", "0 0 26 30"); hat.setAttribute("aria-hidden", "true");
+  hat.innerHTML = '<path d="M3 27 L13 3 L23 27 Z" fill="var(--accent)" stroke="var(--edge)" stroke-width="2" stroke-linejoin="round"/><path d="M8 15 L18 15 M5.5 21 L20.5 21" stroke="#ffe17a" stroke-width="3"/><circle cx="13" cy="3" r="3" fill="var(--c5)" stroke="var(--edge)" stroke-width="1.5"/>';
+  $("meter").appendChild(hat);
 }
 function renderRoiBday() {
   const t = new Date(), last = new Date(t.getFullYear(), t.getMonth() + 1, 0).getDate();
@@ -1206,17 +1252,20 @@ function renderLoan() {
   const nowM = thisMonth();
 
   $("loanDone").style.width = pct + "%";
+  const dog = $("dog");
+  dog.style.left = `calc((100% - 84px) * ${pct / 100})`;
+  dog.classList.toggle("idle", pct >= 100);
+  const hat = document.querySelector(".dog-hat");
+  if (hat) { hat.style.left = `calc((100% - 84px) * ${pct / 100} + 54px)`; hat.style.top = "0px"; }
   $("loanTicks").innerHTML = LOAN.months.map((m, i) => {
     const x = (i + 1) / LOAN.count * 100;
     const lbl = (i === 5 || i === 11 || i === 17) ? `<em style="left:${x}%">${Number(m.split("-")[1])}月</em>` : "";
     return `<span class="${paidList[i] ? "paid" : ""}" style="left:${x}%"></span>${lbl}`;
   }).join("") + `<em style="left:0%;transform:none">12月</em>`;
-  const meter = $("meter");
-  let badge = meter.querySelector(".pct-badge");
-  if (!badge) { badge = document.createElement("span"); badge.className = "pct-badge"; meter.appendChild(badge); }
-  badge.style.left = `calc(${pct}% )`;
-  badge.style.transform = "translateX(-50%)";
-  badge.style.top = "2px";
+  let badge = dog.parentElement.querySelector(".pct-badge");
+  if (!badge) { badge = document.createElement("span"); badge.className = "pct-badge"; dog.parentElement.appendChild(badge); }
+  badge.style.left = `calc(42px + (100% - 84px) * ${pct / 100})`;
+  badge.style.top = "-14px";
   badge.textContent = `${Math.round(pct)}%`;
 
   if (pct >= 100) $("loanMsg").innerHTML = `${DOG.name}のローン、<b>完済</b>しました！`;
@@ -1475,79 +1524,6 @@ function addCare() {
 $("cAdd").addEventListener("click", addCare);
 ["cName", "cCost"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); addCare(); } }));
 
-/* ---------- ほしい物リスト / 行きつけのカフェ ---------- */
-function safeUrl(u) { u = String(u || "").trim(); if (!u) return ""; if (!/^https?:\/\//i.test(u)) u = "https://" + u; try { const x = new URL(u); return (x.protocol === "http:" || x.protocol === "https:") ? x.href : ""; } catch { return ""; } }
-function telHref(t) { return "tel:" + String(t || "").replace(/[^0-9+]/g, ""); }
-
-function renderWishlist() {
-  const g = $("wishGrid"); if (!g) return;
-  const list = state.wishlist || [];
-  g.innerHTML = list.length ? list.map(w => `
-    <div class="wish-card" data-wid="${w.id}">
-      <button type="button" class="wish-del" data-wdel aria-label="削除">✕</button>
-      <div class="wish-thumb">${w.photo ? `<img src="${w.photo}" alt="">` : `<span class="ph"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="6" width="16" height="13" rx="2" fill="none" stroke="currentColor" stroke-width="1.6"/><circle cx="9" cy="11" r="1.7" fill="currentColor"/><path d="M5 18l4.5-4 3 2.5L16 12l3.5 4.5" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></span>`}</div>
-      <div class="wish-body"><b>${esc(w.name)}</b>${w.url ? `<a class="shop" href="${esc(w.url)}" target="_blank" rel="noopener noreferrer">ショップを見る →</a>` : ""}</div>
-    </div>`).join("") : `<div class="empty">ほしい物を追加すると、ここに写真つきで並びます。</div>`;
-}
-function renderCafes() {
-  const el = $("cafeList"); if (!el) return;
-  const list = state.cafes || [];
-  el.innerHTML = list.length ? list.map(c => `
-    <div class="cafe-row" data-cid="${c.id}">
-      <button type="button" class="cafe-del" data-cdel>削除</button>
-      <b>${esc(c.name)}</b>
-      ${c.tel ? `<span class="cafe-tel-txt">${esc(c.tel)}</span>` : ""}
-      <div class="cafe-acts">
-        ${c.tel ? `<a class="tel-btn" href="${esc(telHref(c.tel))}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.6 3.5 9.2 3l1.5 4.2-2 1.4a12 12 0 0 0 5.2 5.2l1.4-2 4.2 1.5-.5 2.6a2 2 0 0 1-2.2 1.6A16.2 16.2 0 0 1 5 6.8 2 2 0 0 1 6.6 3.5Z" fill="currentColor"/></svg>電話で予約</a>` : ""}
-        ${c.url ? `<a class="cafe-web" href="${esc(c.url)}" target="_blank" rel="noopener noreferrer">サイトを見る →</a>` : ""}
-      </div>
-    </div>`).join("") : `<div class="empty">行きつけのカフェを登録すると、ここからワンタップで予約の電話ができます。</div>`;
-}
-
-let wPhoto = "";
-$("wPhotoBtn").addEventListener("click", () => $("wFile").click());
-$("wFile").addEventListener("change", async e => {
-  const f = e.target.files && e.target.files[0]; e.target.value = "";
-  if (!f || !/^image\//.test(f.type)) { toast("画像を選んでください"); return; }
-  let img; try { img = await loadImage(f); } catch { toast("この画像は読み込めませんでした"); return; }
-  const w = 320, h = Math.max(1, Math.round(w * img.naturalHeight / img.naturalWidth));
-  const cv = document.createElement("canvas"); cv.width = w; cv.height = h;
-  cv.getContext("2d").drawImage(img, 0, 0, w, h);
-  wPhoto = cv.toDataURL("image/jpeg", .82);
-  const p = $("wPreview"); p.src = wPhoto; p.hidden = false;
-});
-function addWish() {
-  const name = $("wName").value.trim(); if (!name) { toast("ほしい物の名前を入れてください"); $("wName").focus(); return; }
-  const url = safeUrl($("wUrl").value);
-  (state.wishlist = state.wishlist || []).push({ id: uid(), name, url, photo: wPhoto });
-  $("wName").value = ""; $("wUrl").value = ""; wPhoto = ""; const p = $("wPreview"); p.hidden = true; p.removeAttribute("src");
-  renderWishlist(); persist(); toast(`「${name}」を追加しました`);
-}
-$("wAdd").addEventListener("click", addWish);
-["wName", "wUrl"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); addWish(); } }));
-$("wishGrid").addEventListener("click", e => {
-  const b = e.target.closest("[data-wdel]"); if (!b) return;
-  const id = b.closest("[data-wid]").dataset.wid;
-  state.wishlist = (state.wishlist || []).filter(w => w.id !== id);
-  renderWishlist(); persist(); toast("削除しました");
-});
-
-function addCafe() {
-  const name = $("cfName").value.trim(); if (!name) { toast("お店の名前を入れてください"); $("cfName").focus(); return; }
-  const tel = $("cfTel").value.trim(), url = safeUrl($("cfUrl").value);
-  (state.cafes = state.cafes || []).push({ id: uid(), name, tel, url });
-  $("cfName").value = ""; $("cfTel").value = ""; $("cfUrl").value = "";
-  renderCafes(); persist(); toast(`「${name}」を登録しました`);
-}
-$("cfAdd").addEventListener("click", addCafe);
-["cfName", "cfTel", "cfUrl"].forEach(id => $(id).addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); addCafe(); } }));
-$("cafeList").addEventListener("click", e => {
-  const b = e.target.closest("[data-cdel]"); if (!b) return;
-  const id = b.closest("[data-cid]").dataset.cid;
-  state.cafes = (state.cafes || []).filter(c => c.id !== id);
-  renderCafes(); persist(); toast("削除しました");
-});
-
 
 /* ---------- 今月のカレンダーと、今月やること ---------- */
 let calMonth = null, calSel = null;
@@ -1647,12 +1623,12 @@ function openSheet(id) {
   const el = $(id); el.hidden = false; document.body.classList.add("sheet-open");
   el.querySelectorAll(".design-box").forEach(renderDesign);
   if (id === "careSheet") { editId = null; addOpen = false; renderCareSettings(); $("careBudget").value = state.care.budget || 0; }
-  if (id === "loanSheet") { $("dogName").value = DOG.name; $("loanOn").checked = DOG.loan; }
+  if (id === "loanSheet") { $("dogName").value = DOG.name; $("loanOn").checked = DOG.loan; $("dogBirth").value = state.dog.birth || ""; $("dogWeight").value = state.dog.weight || ""; $("dogChip").value = fmtChip(state.dog.chip); }
   el.querySelector(".sheet").scrollTop = 0;
 }
 function closeSheet(el) {
   el.hidden = true; document.body.classList.remove("sheet-open");
-  render(); renderCare(); if (tab === "loan") renderLoan();
+  render(); renderCare(); renderProfile(); if (typeof renderExtras === "function") renderExtras(); if (tab === "loan") renderLoan();
 }
 document.querySelectorAll(".sheet-back").forEach(el => {
   el.addEventListener("click", e => { if (e.target === el || e.target.closest("[data-close]")) closeSheet(el); });
@@ -1664,6 +1640,7 @@ $("loanSettingsBtn").addEventListener("click", () => openSheet("loanSheet"));
 /* ---------- わんこの名前・ローンを使うか ---------- */
 function applyDog() {
   document.querySelectorAll(".dn").forEach(el => { el.textContent = DOG.name; });
+  $("dog").setAttribute("aria-label", DOG.name);
   document.body.classList.toggle("loan-off", !DOG.loan);
   $("tabLoanSuffix").textContent = DOG.loan ? "のローン" : "のこと";
   
@@ -1804,7 +1781,10 @@ applyDog();
 applyDesign();
 
 /* ---------- 愛犬の写真：丸いアイコンにして、ローンのメーターで今の地点を表示 ---------- */
-const DEFAULT_DOG = { vb: "0 0 84 52", inner: "" };
+const DEFAULT_DOG = { vb: $("dog").getAttribute("viewBox"), inner: $("dog").innerHTML };
+/* 写真がないときは、肉球の丸いアイコン（犬のイラストは使わない） */
+const PAW_ICON = `<circle cx="42" cy="26" r="25.2" fill="var(--accent-soft)" stroke="var(--accent)" stroke-width="2.6"/>`
+  + `<g fill="var(--accent-deep)" transform="translate(42 27)"><ellipse cx="0" cy="5" rx="8.4" ry="7"/><ellipse cx="-10" cy="-4.5" rx="3.3" ry="4.3" transform="rotate(-20 -10 -4.5)"/><ellipse cx="-3.6" cy="-10.6" rx="3.3" ry="4.4"/><ellipse cx="3.6" cy="-10.6" rx="3.3" ry="4.4"/><ellipse cx="10" cy="-4.5" rx="3.3" ry="4.3" transform="rotate(20 10 -4.5)"/></g>`;
 function photoIconSvg(p, cid) {
   return `<defs><clipPath id="${cid}"><circle cx="42" cy="26" r="23"/></clipPath></defs>`
     + `<circle cx="42" cy="26" r="25.2" fill="var(--surface)" stroke="var(--accent)" stroke-width="2.6"/>`
@@ -1817,8 +1797,8 @@ function applyPhoto() {
   $("photoClear").hidden = !p;
   document.querySelectorAll("#dog, .dog-solo, .char-preview").forEach((svg, i) => {
     svg.setAttribute("viewBox", DEFAULT_DOG.vb);
-    svg.innerHTML = p ? photoIconSvg(p, "dogClip" + i) : DEFAULT_DOG.inner;
-    svg.classList.toggle("is-photo", !!p);
+    svg.innerHTML = p ? photoIconSvg(p, "dogClip" + i) : PAW_ICON;
+    svg.classList.add("is-photo");
   });
   renderCareRibbon();
 }
@@ -1836,13 +1816,153 @@ async function onPhoto(file) {
 }
 document.querySelectorAll("[data-pick-photo]").forEach(b => b.addEventListener("click", () => $("dogFile").click()));
 $("dogFile").addEventListener("change", e => { const f = e.target.files && e.target.files[0]; e.target.value = ""; onPhoto(f); });
-$("photoClear").addEventListener("click", () => { state.dog.photo = ""; applyPhoto(); persist(); toast("写真を外しました"); });
+$("photoClear").addEventListener("click", () => { state.dog.photo = ""; applyPhoto(); persist(); toast("写真を外しました（肉球のアイコンに戻ります）"); });
 applyPhoto();
+
+/* ---------- プロフィール（誕生日・体重・マイクロチップ） ---------- */
+const fmtChip = v => String(v || "").replace(/\D/g, "").slice(0, 15).replace(/^(\d{3})(\d{0,4})(\d{0,4})(\d{0,4})$/, (m, a, b, c, d) => [a, b, c, d].filter(Boolean).join(" ")) || "";
+function ageText(birth) {
+  if (!birth) return "";
+  const b = pd(birth), t = todayD();
+  let months = (t.getFullYear() - b.getFullYear()) * 12 + t.getMonth() - b.getMonth();
+  if (t.getDate() < b.getDate()) months--;
+  if (months < 0) return "まだ生まれていません";
+  return months < 12 ? `${months}か月` : `${Math.floor(months / 12)}歳${months % 12 ? (months % 12) + "か月" : ""}`;
+}
+function ymdS(s) { const d = pd(s); return `${d.getFullYear()}年${d.getMonth() + 1}月${d.getDate()}日`; }
+function renderProfile() {
+  const g = state.dog, T = todayD();
+  if (g.birth) {
+    const b = pd(g.birth); let next = new Date(T.getFullYear(), b.getMonth(), b.getDate()); if (next < T) next = new Date(T.getFullYear() + 1, b.getMonth(), b.getDate());
+    const n = dayDiff(T, next);
+    $("pfBirth").textContent = ymdS(g.birth);
+    $("pfAge").textContent = `いま ${ageText(g.birth)}・` + (n === 0 ? "今日がお誕生日！" : `次のお誕生日まであと${n}日`);
+  } else { $("pfBirth").textContent = "未設定"; $("pfAge").textContent = "設定から入れられます"; }
+  if (g.weight) { $("pfWeight").innerHTML = `${esc(String(g.weight))}<small> kg</small>`; $("pfWeightSub").textContent = g.weightDate ? `${md(g.weightDate)}に記録` : ""; }
+  else { $("pfWeight").textContent = "未設定"; $("pfWeightSub").textContent = "設定から入れられます"; }
+  $("pfChip").textContent = g.chip ? fmtChip(g.chip) : "未設定";
+  $("pfChipSub").textContent = g.chip ? (String(g.chip).replace(/\D/g, "").length === 15 ? "15けた" : "けた数を確かめてください") : "設定から入れられます";
+  const w = state.roiDate;
+  $("pfWelcome").textContent = w ? ymdS(w) : "未設定";
+  $("pfWelcomeSub").textContent = w ? `今日で${fmt(dayDiff(pd(w), T) + 1)}日目` : "";
+}
+$("profEdit").addEventListener("click", () => openSheet("loanSheet"));
+$("dogBirth").addEventListener("change", e => { state.dog.birth = e.target.value; renderProfile(); renderRoiDay(); persist(); toast("誕生日を変更しました"); });
+$("dogWeight").addEventListener("change", e => {
+  const v = Math.round(Math.max(0, Number(e.target.value) || 0) * 10) / 10;
+  state.dog.weight = v ? String(v) : ""; state.dog.weightDate = v ? iso(todayD()) : ""; e.target.value = state.dog.weight;
+  renderProfile(); persist(); toast(v ? `体重を${v}kgで記録しました` : "体重を消しました");
+});
+$("dogChip").addEventListener("input", e => { const pos = e.target.value; e.target.value = fmtChip(pos); });
+$("dogChip").addEventListener("change", e => { state.dog.chip = e.target.value.replace(/\D/g, ""); renderProfile(); persist(); toast("マイクロチップ番号を変更しました"); });
+renderProfile();
+
+/* ---------- いきつけのカフェ・ほしい物リスト ---------- */
+const DOG_OK = ["店内OK", "テラス席のみ", "抱っこ・カートならOK"];
+const WISH_KINDS = ["おもちゃ", "ごはん・おやつ", "お洋服", "おでかけ用品", "お手入れ用品", "その他"];
+function sampleExtras() {
+  const T = todayD(), at = n => iso(plusDays(T, n));
+  return {
+    cafes: [
+      { id: "f1", name: "わんわんテラス", area: "公園通り", ok: "店内OK", menu: true, fav: true, memo: "わんこ用パンケーキが人気。平日の午前中が空いている", visits: 6, last: at(-9) },
+      { id: "f2", name: "こもれびカフェ", area: "川沿い", ok: "テラス席のみ", menu: false, fav: false, memo: "お水とお皿を出してくれる。テラスは冬はひざ掛けあり", visits: 2, last: at(-23) },
+      { id: "f3", name: "パン工房 しっぽ", area: "駅の近く", ok: "抱っこ・カートならOK", menu: true, fav: true, memo: "わんこ用のクッキーをおみやげに", visits: 4, last: at(-4) }
+    ],
+    cafeFilter: "すべて",
+    wishes: [
+      { id: "w1", name: "冬用のフリースのお洋服", price: 3200, kind: "お洋服", pr: 3, memo: "Sサイズ", bought: false },
+      { id: "w2", name: "ひっぱりっこロープ", price: 980, kind: "おもちゃ", pr: 2, memo: "", bought: false },
+      { id: "w3", name: "おでかけ用キャリーバッグ", price: 6800, kind: "おでかけ用品", pr: 2, memo: "電車に乗れるサイズ", bought: false },
+      { id: "w4", name: "さつまいもジャーキー", price: 650, kind: "ごはん・おやつ", pr: 1, memo: "", bought: true }
+    ]
+  };
+}
+state.ex = state.ex || sampleExtras();
+function renderCafes() {
+  const X = state.ex;
+  $("cafeFilter").innerHTML = ["すべて", "お気に入り", ...DOG_OK].map(k => `<button type="button" data-k="${k}" aria-pressed="${X.cafeFilter === k}">${k === "お気に入り" ? "★ お気に入り" : k}</button>`).join("");
+  const list = X.cafes.filter(c => X.cafeFilter === "すべて" || (X.cafeFilter === "お気に入り" ? c.fav : c.ok === X.cafeFilter))
+    .sort((a, b) => (b.fav - a.fav) || (b.last || "").localeCompare(a.last || ""));
+  $("cafeList").innerHTML = list.length ? list.map(c => `<div class="cafe" data-id="${c.id}" role="button" tabindex="0" aria-label="${esc(c.name)}を編集">
+    <div class="cafe-top"><b>${esc(c.name)}</b><button type="button" class="fav" data-fav="${c.id}" aria-pressed="${!!c.fav}" aria-label="お気に入り">★</button></div>
+    <div class="tags">${c.area ? `<span class="tag">${esc(c.area)}</span>` : ""}<span class="tag ok">${esc(c.ok)}</span>${c.menu ? `<span class="tag menu">わんこメニューあり</span>` : ""}</div>
+    ${c.memo ? `<div class="memo">${esc(c.memo)}</div>` : ""}
+    <div class="cafe-foot"><small>${c.visits ? `${c.visits}回・最後は${md(c.last)}` : "まだ行っていません"}</small><button type="button" class="visit" data-visit="${c.id}">今日行った</button></div>
+  </div>`).join("") : `<div class="empty">${X.cafeFilter === "すべて" ? "まだお店がありません。「＋ 追加」から登録できます。" : "この条件のお店はありません。"}</div>`;
+}
+function renderWishes() {
+  const W = state.ex.wishes, left = W.filter(w => !w.bought), done = W.filter(w => w.bought);
+  const sum = left.reduce((a, w) => a + (w.price || 0), 0);
+  $("wishSum").innerHTML = `<span>まだ買っていない ${left.length}点</span><span>合計 <b>${fmt(sum)}</b> 円</span>`;
+  const row = w => `<div class="wish ${w.bought ? "bought" : ""}" data-id="${w.id}" role="button" tabindex="0" aria-label="${esc(w.name)}を編集">
+    <button type="button" class="chk-btn" data-buy="${w.id}" aria-pressed="${!!w.bought}" aria-label="買った">✓</button>
+    <div class="t"><b>${esc(w.name)}<span class="pr" aria-label="ほしい度${w.pr}">${"★".repeat(w.pr || 1)}</span></b><small>${esc([w.kind, w.memo].filter(Boolean).join("・"))}</small></div>
+    <div class="price">${w.price ? fmt(w.price) + "円" : "−"}</div></div>`;
+  left.sort((a, b) => (b.pr || 1) - (a.pr || 1));
+  $("wishList").innerHTML = (left.map(row).join("") || `<div class="empty">ほしい物はぜんぶそろいました！</div>`) + (done.length ? `<div class="wish-div">買った物</div>` + done.map(row).join("") : "");
+}
+function renderExtras() { renderCafes(); renderWishes(); if (typeof fitSlider === "function") requestAnimationFrame(fitSlider); }
+
+/* 追加・編集シート */
+let itemEdit = null;
+const FORMS = {
+  cafe: { title: ["お店を追加", "お店を編集"], fields: [
+    ["name", "お店の名前", "text", "wide"], ["area", "場所・エリア", "text"], ["ok", "わんこOKの範囲", "select", "", DOG_OK],
+    ["menu", "わんこメニューがある", "check", "wide"], ["memo", "メモ", "text", "wide"]] },
+  wish: { title: ["ほしい物を追加", "ほしい物を編集"], fields: [
+    ["name", "品物の名前", "text", "wide"], ["price", "値段（円）", "number"], ["kind", "種類", "select", "", WISH_KINDS],
+    ["pr", "ほしい度", "select", "", ["3", "2", "1"]], ["memo", "メモ（サイズやお店など）", "text", "wide"]] }
+};
+function openItem(type, id) {
+  const list = type === "cafe" ? state.ex.cafes : state.ex.wishes, it = id ? list.find(x => x.id === id) : null;
+  itemEdit = { type, id: it ? it.id : null };
+  $("itemSheetTtl").textContent = FORMS[type].title[it ? 1 : 0];
+  $("itemDel").hidden = !it;
+  $("itemForm").innerHTML = FORMS[type].fields.map(([k, lbl, kind, cls, opts]) => {
+    const v = it ? it[k] : (k === "ok" ? DOG_OK[0] : k === "kind" ? WISH_KINDS[0] : k === "pr" ? 2 : "");
+    if (kind === "check") return `<label class="chk-row ${cls}"><input type="checkbox" data-k="${k}" ${v ? "checked" : ""}>${lbl}</label>`;
+    if (kind === "select") return `<label class="${cls}"><span class="f-lbl">${lbl}</span><select data-k="${k}">${opts.map(o => `<option value="${o}"${String(o) === String(v) ? " selected" : ""}>${k === "pr" ? "★".repeat(+o) : o}</option>`).join("")}</select></label>`;
+    return `<label class="${cls}"><span class="f-lbl">${lbl}</span><input data-k="${k}" type="${kind}" ${kind === "number" ? 'min="0" step="10" inputmode="numeric"' : ""} value="${esc(v ?? "")}"></label>`;
+  }).join("");
+  openSheet("itemSheet");
+  setTimeout(() => { const f = $("itemForm").querySelector("input"); if (f && !it) f.focus(); }, 50);
+}
+function saveItem() {
+  const { type, id } = itemEdit, data = {};
+  $("itemForm").querySelectorAll("[data-k]").forEach(el => { data[el.dataset.k] = el.type === "checkbox" ? el.checked : el.value.trim(); });
+  if (!data.name) { toast("名前を入れてください"); $("itemForm").querySelector('[data-k="name"]').focus(); return; }
+  if ("price" in data) data.price = Math.max(0, Number(data.price) || 0);
+  if ("pr" in data) data.pr = Number(data.pr) || 1;
+  const list = type === "cafe" ? state.ex.cafes : state.ex.wishes;
+  if (id) Object.assign(list.find(x => x.id === id), data);
+  else list.push(type === "cafe" ? { id: uid(), fav: false, visits: 0, last: "", ...data } : { id: uid(), bought: false, ...data });
+  closeSheet($("itemSheet")); persist(); toast(id ? "変更しました" : `${data.name}を追加しました`);
+}
+$("itemSave").addEventListener("click", saveItem);
+$("itemForm").addEventListener("keydown", e => { if (e.key === "Enter" && !e.isComposing && e.target.tagName === "INPUT") { e.preventDefault(); saveItem(); } });
+$("itemDel").addEventListener("click", () => {
+  const { type, id } = itemEdit; if (!id) return;
+  if (type === "cafe") state.ex.cafes = state.ex.cafes.filter(x => x.id !== id); else state.ex.wishes = state.ex.wishes.filter(x => x.id !== id);
+  closeSheet($("itemSheet")); persist(); toast("削除しました");
+});
+document.querySelectorAll("[data-add]").forEach(b => b.addEventListener("click", () => openItem(b.dataset.add)));
+$("cafeFilter").addEventListener("click", e => { const b = e.target.closest("[data-k]"); if (!b) return; state.ex.cafeFilter = b.dataset.k; renderCafes(); });
+$("cafeList").addEventListener("click", e => {
+  const fav = e.target.closest("[data-fav]"), visit = e.target.closest("[data-visit]"), card = e.target.closest(".cafe");
+  if (fav) { const c = state.ex.cafes.find(x => x.id === fav.dataset.fav); c.fav = !c.fav; renderCafes(); persist(); return; }
+  if (visit) { const c = state.ex.cafes.find(x => x.id === visit.dataset.visit); c.visits = (c.visits || 0) + 1; c.last = iso(todayD()); renderCafes(); persist(); toast(`${c.name}、${c.visits}回目の来店を記録しました`); return; }
+  if (card) openItem("cafe", card.dataset.id);
+});
+$("wishList").addEventListener("click", e => {
+  const buy = e.target.closest("[data-buy]"), row = e.target.closest(".wish");
+  if (buy) { const w = state.ex.wishes.find(x => x.id === buy.dataset.buy); w.bought = !w.bought; renderWishes(); persist(); toast(w.bought ? `${w.name}を買いました！` : "買う前に戻しました"); requestAnimationFrame(fitSlider); return; }
+  if (row) openItem("wish", row.dataset.id);
+});
+["cafeList", "wishList"].forEach(id => $(id).addEventListener("keydown", e => { if ((e.key === "Enter" || e.key === " ") && e.target.matches(".cafe, .wish")) { e.preventDefault(); e.target.click(); } }));
+renderExtras();
 
 loadMonthWork(state.draft.month);
 render();
-renderWishlist();
-renderCafes();
 setTab(tab);
 renderCareRibbon();
 setStatus("サンプルデータを表示しています");
