@@ -1,28 +1,106 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>「あったらいいな」をカタチに｜便利ツール＆ホームページ制作 - A@Web Works</title><meta name="description" content="AIを活用した便利ツールと、小さなお店のためのホームページ制作。暮らしや仕事の「めんどくさい」を解決します。無料ツールを今すぐ体験できます。運営：パソコンショップエムズ スタッフ 田村。"><link rel="canonical" href="https://a-webworks.jp/"><meta property="og:title" content="その“めんどくさい”、AIでなくせます。"><meta property="og:description" content="AIを活用した便利ツールと、小さなお店のためのホームページ制作。無料ツールを今すぐ体験できます。"><meta property="og:image" content="https://a-webworks.jp/images/room/logo.webp"><meta property="og:url" content="https://a-webworks.jp/">
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>その“めんどくさい”、AIでなくせます。｜便利ツール＆ホームページ制作 - A@Web Works</title><meta name="description" content="毎日の「めんどくさい」を、AIでつくる“あなた専用の便利ツール”で解決。家計・ペット管理などの無料ツールを今すぐ体験できます。ホームページ制作も。運営：パソコンショップエムズ 田村。"><link rel="canonical" href="https://a-webworks.jp/"><meta property="og:title" content="その“めんどくさい”、AIでなくせます。"><meta property="og:description" content="毎日の面倒を、AIでつくる“あなた専用の道具”で解決。無料ツールを今すぐ体験できます。"><meta property="og:image" content="https://a-webworks.jp/images/room/logo.webp"><meta property="og:url" content="https://a-webworks.jp/">
 <link rel="stylesheet" href="room.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap">
 <style>
-/* ===== フック先行型ヒーロー ===== */
-.hero h1 .hl{color:#c18c83;white-space:nowrap}
-.hero-lead{font-size:16px;line-height:1.95;max-width:520px;margin:18px 0 0}
-.hero-lead b{color:#4a6049}
-.hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
-.btn-ghost{display:inline-flex;align-items:center;gap:8px;border:1.6px solid #a8b6a0;color:#4a6049;background:transparent;padding:12px 24px;border-radius:50px;font-weight:700}
-.btn-ghost:hover{background:#eef1ea}
-.hero-note{font-size:12px;color:#85584f;margin:16px 0 0}
-/* ===== つくり手の紹介 ===== */
-.maker-social{display:flex;flex-wrap:wrap;gap:8px 16px;margin:16px 0 6px}
-.maker-social a{font-size:13px;font-weight:700;color:#85584f;text-decoration:underline;text-underline-offset:3px}
-.intro{max-width:620px}
-/* ===== できること ===== */
+:root{
+  --hp-ink:#2b2320; --hp-ink2:#5a4f49; --hp-accent:#c35b45; --hp-accent-deep:#a9472f;
+  --hp-mark:#f4c9bd; --hp-sage:#7f9472; --hp-cream:#faf6f0; --hp-surface:#fffdf9; --hp-line:#ecdfd6;
+  --hp-head:"Noto Sans JP",system-ui,sans-serif;
+}
+/* ベースのフォントを少し引き締める */
+body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+.hp main, main{overflow-x:clip}
+.hp-sec{padding:84px 0;scroll-margin-top:16px}
+.hp-sec.white{background:var(--hp-surface)}
+.hp-eyebrow{font-family:var(--hp-head);font-weight:800;font-size:14px;letter-spacing:.06em;color:var(--hp-accent);margin:0 0 10px}
+.hp-h2{font-family:var(--hp-head);font-weight:900;font-size:clamp(28px,4.6vw,46px);line-height:1.28;letter-spacing:.01em;color:var(--hp-ink);margin:0 0 18px}
+.hp-h2 mark,.hp-h1 mark{background:linear-gradient(transparent 56%, var(--hp-mark) 56%);color:inherit;padding:0 .06em;border-radius:2px}
+.hp-lead{font-size:16.5px;line-height:1.95;color:var(--hp-ink2);max-width:640px}
+.hp-lead b{color:var(--hp-accent-deep)}
+
+/* ===== HERO ===== */
+.hp-hero{position:relative;overflow:hidden;background:radial-gradient(1100px 560px at 86% 16%, #f7ddd1, transparent 60%), linear-gradient(180deg,#fbf7f2 0%, #f6ede5 100%);padding:40px 0 68px}
+.hp-hero-grid{display:grid;grid-template-columns:1.12fr .88fr;align-items:center;gap:48px}
+.hp-kicker{display:inline-flex;align-items:center;gap:7px;background:var(--hp-ink);color:#fff;font-family:var(--hp-head);font-weight:800;font-size:15px;letter-spacing:.03em;padding:9px 18px;border-radius:50px}
+.hp-h1{font-family:var(--hp-head);font-weight:900;font-size:clamp(40px,8.4vw,86px);line-height:1.1;letter-spacing:.005em;color:var(--hp-ink);margin:20px 0 0}
+.hp-hero .hp-lead{margin:20px 0 0;font-size:17px}
+.hp-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
+.hp-btn{display:inline-flex;align-items:center;gap:12px;background:var(--hp-accent);color:#fff;font-family:var(--hp-head);font-weight:800;font-size:16px;padding:15px 28px;border-radius:50px;box-shadow:0 10px 24px -10px rgba(170,71,47,.6);transition:transform .12s, background .2s}
+.hp-btn:hover{background:var(--hp-accent-deep);transform:translateY(-1px)}
+.hp-btn span{transition:transform .2s}.hp-btn:hover span{transform:translateX(3px)}
+.hp-btn2{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--hp-sage);color:#45573c;background:#fff;font-family:var(--hp-head);font-weight:800;font-size:15px;padding:13px 24px;border-radius:50px}
+.hp-btn2:hover{background:#eef2ea}
+.hp-microtrust{font-size:12.5px;color:var(--hp-ink2);margin:16px 0 0}
+.hp-hero-art{position:relative}
+.hp-hero-art img{width:100%;border-radius:30px 30px 30px 60px;box-shadow:0 30px 60px -30px rgba(120,70,50,.5)}
+.hp-float{position:absolute;background:#fff;border-radius:14px;padding:9px 14px;font-weight:800;font-family:var(--hp-head);font-size:13px;color:var(--hp-ink);box-shadow:0 12px 28px -12px rgba(90,50,40,.45);display:flex;align-items:center;gap:7px}
+.hp-float.f1{top:14px;left:-10px}
+.hp-float.f2{bottom:22px;right:-6px}
+.hp-float b{color:var(--hp-accent);font-size:15px}
+
+/* ===== PROBLEM (あるある) ===== */
+.hp-pains{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
+.hp-pain{background:var(--hp-surface);border:1px solid var(--hp-line);border-radius:18px;padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start}
+.hp-pain .pi{font-size:26px;grid-row:span 2;line-height:1}
+.hp-pain b{font-size:16px;color:var(--hp-ink)}
+.hp-pain span{font-size:13.5px;color:var(--hp-ink2);line-height:1.7}
+.hp-bridge{font-family:var(--hp-head);font-weight:900;font-size:clamp(20px,3vw,28px);color:var(--hp-ink);text-align:center;margin:34px 0 0}
+.hp-bridge b{color:var(--hp-accent)}
+
+/* ===== SOLUTION ===== */
+.hp-split{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
+.hp-check{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
+.hp-check li{position:relative;padding-left:34px;font-size:15.5px;color:var(--hp-ink);line-height:1.7}
+.hp-check li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--hp-sage);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l4 4 10-10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:16px;background-repeat:no-repeat;background-position:center}
+.hp-solart{background:#f4e4dc;border-radius:40px 40px 24px 40px;padding:26px;overflow:hidden}
+.hp-solart img{width:100%}
+
+/* ===== TRY (demo) ===== */
+.hp-lead2{font-size:16px;color:var(--hp-ink2);margin:0 0 6px}
+.try-note{display:inline-flex;align-items:center;gap:8px;background:#eef2ea;color:#45573c;font-weight:800;font-size:13px;padding:6px 14px;border-radius:50px;margin-bottom:4px}
+
+/* ===== IDEAS ===== */
+.hp-ideas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
+.hp-ideas span{background:var(--hp-surface);border:1.5px solid var(--hp-line);border-radius:50px;padding:10px 18px;font-weight:700;font-size:14.5px;color:var(--hp-ink)}
+.hp-ideas span::before{content:"🔧 ";font-size:13px}
+.hp-ideacta{text-align:center;margin-top:36px}
+
+/* ===== MAKER ===== */
+.hp-maker .hp-split{align-items:center}
+.hp-maker .portrait2{background:#f4e4dc;border-radius:50% 50% 30px 30px;padding:22px 22px 0;max-width:320px;margin:auto;overflow:hidden}
+.hp-maker-social{display:flex;flex-wrap:wrap;gap:8px 16px;margin:16px 0 6px}
+.hp-maker-social a{font-size:13px;font-weight:700;color:var(--hp-accent-deep);text-decoration:underline;text-underline-offset:3px}
+
+/* ===== できること／料金 ===== */
 .pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
-.pillar{background:#fffdf9;border:1px solid #e8dcd2;border-radius:18px;padding:24px}
-.pillar .pn{font-size:12px;letter-spacing:.14em;font-weight:700;color:#b07a6f}
-.pillar h3{font-size:17px;margin:8px 0 8px}
-.pillar p{font-size:14px;margin:0;line-height:1.85}
-.price-teaser{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:#f4e4dc;border-radius:20px;padding:24px 28px;margin-top:26px}
-.price-teaser b{font-size:16px}
-.price-teaser small{display:block;font-size:13px;color:#85584f;margin-top:2px}
-@media(max-width:760px){.pillars{grid-template-columns:1fr}.price-teaser{padding:20px}}
+.pillar{background:var(--hp-surface);border:1px solid var(--hp-line);border-radius:20px;padding:26px}
+.pillar .pn{font-family:var(--hp-head);font-size:12px;letter-spacing:.14em;font-weight:800;color:var(--hp-accent)}
+.pillar h3{font-family:var(--hp-head);font-weight:800;font-size:18px;margin:10px 0 8px;color:var(--hp-ink)}
+.pillar p{font-size:14px;margin:0;line-height:1.85;color:var(--hp-ink2)}
+.price-teaser{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:#f4e4dc;border-radius:22px;padding:26px 30px;margin-top:26px}
+.price-teaser b{font-family:var(--hp-head);font-weight:900;font-size:18px;color:var(--hp-ink)}
+.price-teaser small{display:block;font-size:13px;color:var(--hp-ink2);margin-top:3px}
+
+/* ===== 最終CTA ===== */
+.hp-final{background:linear-gradient(135deg,#c35b45,#a9472f);color:#fff;text-align:center;padding:76px 0}
+.hp-final h2{font-family:var(--hp-head);font-weight:900;font-size:clamp(26px,4.4vw,42px);line-height:1.35;margin:0 0 16px;color:#fff}
+.hp-final p{color:#ffeae3;font-size:16px;max-width:560px;margin:0 auto 26px;line-height:1.9}
+.hp-final .hp-btn{background:#fff;color:var(--hp-accent-deep);box-shadow:0 14px 30px -12px rgba(0,0,0,.4)}
+.hp-final .hp-btn:hover{background:#fff4f0}
+.hp-final .fine{color:#ffdccf;margin-top:18px;font-size:12px}
+
+@media(max-width:860px){
+  .hp-hero-grid,.hp-split{grid-template-columns:1fr;gap:28px}
+  .hp-hero-art{max-width:460px;margin:auto;width:100%}
+  .hp-sec{padding:56px 0}
+  .pillars{grid-template-columns:1fr}
+  .hp-pains{grid-template-columns:1fr}
+}
+@media(max-width:760px){
+  .price-teaser{padding:22px}
+  .hp-float.f1{left:0}.hp-float.f2{right:0}
+}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PWDC3SLBV3"></script>
 <script>
@@ -31,12 +109,12 @@
   gtag('js', new Date());
   gtag('config', 'G-PWDC3SLBV3');
 </script></head>
-<body>
+<body class="hp">
 <a class="skip" href="#main">本文へ</a>
 <header class="header"><div class="wrap nav">
   <a href="index.html" class="brand"><img src="images/room/logo.webp" alt="A@Web Works"></a>
   <nav aria-label="メインメニュー">
-    <a href="#works">ツール</a>
+    <a href="#try">ツール</a>
     <a href="services.html">できること</a>
     <a href="pricing.html">料金</a>
     <a href="#about">田村について</a>
@@ -46,47 +124,59 @@
 
 <main id="main">
 
-  <!-- ① フック：お客さんのメリットを先に -->
-  <section class="hero"><div class="wrap hero-grid">
-    <div class="hero-head">
-      <p class="eyebrow">ご存じですか？</p>
-      <h1>その<span class="hl">“めんどくさい”</span>、<br>AIでなくせます。</h1>
-      <p class="hero-lead">家計のやりくりも、ペットの管理も、お店のホームページも。「あったらいいな」を、<b>実際に使える道具</b>にして解決します。まずは下のツールを、無料でさわってみてください。</p>
-      <div class="hero-cta">
-        <a class="btn" href="#works">無料ツールを試す <span>→</span></a>
-        <a class="btn-ghost" href="contact.html">制作を相談する</a>
+  <!-- ① フック：引き込む -->
+  <section class="hp-hero"><div class="wrap hp-hero-grid">
+    <div class="hp-hero-copy">
+      <span class="hp-kicker">💡 発想を、ちょっと変えるだけ。</span>
+      <h1 class="hp-h1">やらなくていいこと、<br><mark>増やしませんか？</mark></h1>
+      <p class="hp-lead">毎日の「めんどくさい」は、AIでつくる<b>“あなた専用の道具”</b>におまかせ。家計の計算も、ペットの管理も、こまごました作業も、ぜんぶ手放せます。まずは無料で、さわってみてください。</p>
+      <div class="hp-cta">
+        <a class="hp-btn" href="#try">無料でさわってみる <span>→</span></a>
+        <a class="hp-btn2" href="contact.html">自分専用ツールを相談</a>
       </div>
-      <p class="hero-note">※暮らしや仕事の小さな困りごとから、お店のホームページまで。</p>
+      <p class="hp-microtrust">つくっているのは、パソコンショップエムズの田村です／初回相談・お見積り無料</p>
     </div>
-    <div class="hero-art">
-      <img src="images/room/hero.webp" alt="AIと便利ツールで暮らしをラクにするイメージ">
-      <span class="art-label">「こんなの欲しかった」を、カタチに。</span>
+    <div class="hp-hero-art">
+      <img src="images/room/hero.webp" alt="AIと便利ツールで毎日をラクにするイメージ">
+      <span class="hp-float f1">⌨️ めんどう、ゼロへ</span>
+      <span class="hp-float f2">今すぐ <b>無料</b> で試せる</span>
     </div>
   </div></section>
 
-  <!-- ② フックのあとに、つくり手の紹介 -->
-  <section id="about" class="section white"><div class="wrap split">
-    <div class="portrait"><img src="images/room/point.webp" alt="あいさつする田村のちびキャラ" loading="lazy"></div>
+  <!-- ② あるある（共感） -->
+  <section class="hp-sec"><div class="wrap">
+    <p class="hp-eyebrow">まずは、よくある話。</p>
+    <h2 class="hp-h2">こんな“めんどくさい”、<br>ありませんか？</h2>
+    <div class="hp-pains">
+      <div class="hp-pain"><span class="pi">🧮</span><b>毎月の家計、電卓とにらめっこ</b><span>固定費の計算、振り分け、またやり直し…</span></div>
+      <div class="hp-pain"><span class="pi">🐶</span><b>ペットの通院・予防、うっかり忘れ</b><span>次の予防はいつ？記念日もちゃんと残したい</span></div>
+      <div class="hp-pain"><span class="pi">⌨️</span><b>毎回おなじ入力・集計のくり返し</b><span>コピペと手計算、地味に時間をうばわれる</span></div>
+      <div class="hp-pain"><span class="pi">📣</span><b>お店のHP・SNS、手が回らない</b><span>更新したいのに、やり方がわからない</span></div>
+    </div>
+    <p class="hp-bridge">——その“ひと手間”、じつは<b>なくせます。</b></p>
+  </div></section>
+
+  <!-- ③ ソリューション（そんなことできるの？） -->
+  <section class="hp-sec white"><div class="wrap hp-split">
     <div>
-      <p class="eyebrow">つくっているのは…</p>
-      <h2>パソコンショップエムズの、<br>田村です。</h2>
-      <p>普段はパソコンショップエムズ（月・木勤務）で、中古パソコンの販売やパソコンのお困りごと解決、お店のSNS運用をしています。その中で感じた「これ、もっとラクにできたら」をきっかけに、AIを使って便利ツールやホームページをつくるようになりました。</p>
-      <p>「作って終わり」ではなく、公開したあとも一緒に育てていくこと。AIに任せきりにせず、人の手で確認しながら進めることを大切にしています。</p>
-      <div class="maker-social">
-        <a href="https://x.com/aweb0310" target="_blank" rel="noopener noreferrer">X（旧Twitter）</a>
-        <a href="https://www.instagram.com/a.at.webworks/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://note.com/limber_pipit4642" target="_blank" rel="noopener noreferrer">note（PC勉強ノート）</a>
-      </div>
-      <a class="more" href="about.html">田村のこと・これまでの活動 →</a>
-      <p class="fine note">※勤務先での販売・修理などの業務と、個人での制作活動は分けて行っています。</p>
+      <p class="hp-eyebrow">“なにいってるの？”と思った方へ</p>
+      <h2 class="hp-h2">その作業、<mark>“あなた専用の道具”</mark>が、肩代わりします。</h2>
+      <p class="hp-lead">AIを使えば、あなたの「こうだったらいいのに」にぴったり合わせた便利ツールがつくれます。市販のアプリでは“帯に短し”だった、細かいところまで。</p>
+      <ul class="hp-check">
+        <li>入れるだけ・押すだけ。むずかしい操作はいりません</li>
+        <li>スマホでもパソコンでも、そのまま使えます</li>
+        <li>あなたの使い方に合わせて、あとから直せます</li>
+      </ul>
     </div>
+    <div class="hp-solart"><img src="images/room/idea.webp" alt="ひらめいた表情のちびキャラ" loading="lazy"></div>
   </div></section>
 
-  <!-- ③ 体験（無料ツール）＝いちばんの証拠 -->
-  <section id="works" class="section"><div class="wrap">
-    <p class="eyebrow">今すぐ試せる</p>
-    <h2>言葉より、まず“体験”を。</h2>
-    <p class="intro">どんなものを作るのか——実際に動くサンプルを、無料でさわってみてください。スマホからでもそのまま使えます。</p>
+  <!-- ④ 体験（お、本当だ） -->
+  <section id="try" class="hp-sec"><div class="wrap">
+    <span class="try-note">✓ ぜんぶ無料・登録不要・スマホOK</span>
+    <p class="hp-eyebrow">ウソだと思うなら、どうぞ。</p>
+    <h2 class="hp-h2">実際に、さわってみてください。</h2>
+    <p class="hp-lead2">“本物のサンプル”です。言葉で説明するより、1回さわるほうが早いはず。</p>
     <div class="cards three">
       <article class="work">
         <div class="work-art pink"><img src="images/room/idea.webp" alt="" loading="lazy"></div>
@@ -102,7 +192,7 @@
         <div class="work-body">
           <small>自主制作 / 便利ツール</small>
           <h3>愛犬の管理ツール</h3>
-          <p>お迎え費用の返済、記念日やお世話の予定、行きつけのカフェまで。愛犬との暮らしをまるごと管理できます。</p>
+          <p>お迎え費用の返済、記念日やお世話の予定、行きつけのカフェまで。愛犬との暮らしをまるごと管理。</p>
           <a class="more" href="tools/wanko-techo.html" style="display:block;margin-top:4px">実際に使ってみる →</a>
         </div>
       </article>
@@ -111,50 +201,71 @@
         <div class="work-body">
           <small>Web制作</small>
           <h3>ホームページ制作</h3>
-          <p>小さなお店・個人の魅力が伝わるサイトを制作。スマホ対応や公開後の更新もおまかせいただけます。</p>
+          <p>小さなお店・個人の魅力が伝わるサイトを制作。スマホ対応や公開後の更新もおまかせ。</p>
           <a class="more" href="works.html">制作実績を見る →</a>
         </div>
       </article>
     </div>
   </div></section>
 
-  <!-- ④ できること＋料金（知らない人が「何を頼めるか」を理解できるように） -->
-  <section class="section white"><div class="wrap">
-    <p class="eyebrow">できること</p>
-    <h2>こんなこと、お手伝いできます。</h2>
-    <div class="pillars">
-      <div class="pillar">
-        <span class="pn">01 / TOOL</span>
-        <h3>便利ツール制作</h3>
-        <p>毎回の計算や入力・管理を自動化。「あなた専用」の小さな道具をつくります。</p>
-      </div>
-      <div class="pillar">
-        <span class="pn">02 / WEB</span>
-        <h3>ホームページ制作</h3>
-        <p>小さなお店・個人のためのサイト。スマホ対応や、公開後の更新までサポートします。</p>
-      </div>
-      <div class="pillar">
-        <span class="pn">03 / SNS</span>
-        <h3>SNS・広報サポート</h3>
-        <p>Instagramなどの運用や、お店・活動の発信づくりをお手伝いします。</p>
-      </div>
+  <!-- ⑤ こんなのもお願いできる？（お願いしたい） -->
+  <section class="hp-sec white"><div class="wrap">
+    <p class="hp-eyebrow">たとえば、こんなものも。</p>
+    <h2 class="hp-h2">「こんなの、お願いできる？」<br>——たぶん、<mark>できます。</mark></h2>
+    <p class="hp-lead">“自分の困りごと専用”だからこそ、ぴったりハマる。思いつくままに、どうぞ。</p>
+    <div class="hp-ideas">
+      <span>予約・来店の管理</span>
+      <span>常連さんのメモ帳</span>
+      <span>シフト表づくり</span>
+      <span>在庫・仕入れメモ</span>
+      <span>料金の自動見積り</span>
+      <span>イベントの受付フォーム</span>
+      <span>推し活・趣味の記録</span>
+      <span>お店のホームページ</span>
+      <span>SNSの投稿づくり</span>
     </div>
-    <div class="price-teaser">
-      <div><b>初回のご相談・お見積りは無料です。</b><small>まずは「何ができるの？」から、お気軽にどうぞ。</small></div>
-      <a class="btn" href="pricing.html">料金・メニューを見る <span>→</span></a>
+    <div class="hp-ideacta"><a class="hp-btn" href="contact.html">自分専用ツールを相談する <span>→</span></a></div>
+  </div></section>
+
+  <!-- ⑥ つくり手（安心） -->
+  <section id="about" class="hp-sec hp-maker"><div class="wrap hp-split">
+    <div class="portrait2"><img src="images/room/point.webp" alt="あいさつする田村のちびキャラ" loading="lazy"></div>
+    <div>
+      <p class="hp-eyebrow">つくっているのは…</p>
+      <h2 class="hp-h2">パソコンショップエムズの、田村です。</h2>
+      <p class="hp-lead">普段はパソコンショップエムズ（月・木勤務）で、中古パソコンの販売やお困りごと解決、お店のSNS運用をしています。その中で感じた「これ、もっとラクにできたら」をきっかけに、AIで便利ツールやホームページをつくるようになりました。</p>
+      <p class="hp-lead">「作って終わり」ではなく、公開したあとも一緒に育てていくこと。AIに任せきりにせず、人の手で確認しながら進めることを大切にしています。</p>
+      <div class="hp-maker-social">
+        <a href="https://x.com/aweb0310" target="_blank" rel="noopener noreferrer">X（旧Twitter）</a>
+        <a href="https://www.instagram.com/a.at.webworks/" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <a href="https://note.com/limber_pipit4642" target="_blank" rel="noopener noreferrer">note</a>
+      </div>
+      <a class="more" href="about.html">田村のこと・これまでの活動 →</a>
+      <p class="fine note">※勤務先での販売・修理などの業務と、個人での制作活動は分けて行っています。</p>
     </div>
   </div></section>
 
-  <!-- ⑤ 相談 -->
-  <section id="contact" class="section contact"><div class="wrap split">
-    <div>
-      <p class="eyebrow">LET’S TALK</p>
-      <h2>「こんなのが欲しい」を、<br>聞かせてください。</h2>
-      <p>暮らしや仕事の小さな困りごと。オリジナルツールやホームページ制作について、お気軽にご相談ください。初回相談・お見積りは無料です。</p>
-      <a class="btn" href="contact.html">アイデア・制作を相談する <span>→</span></a>
-      <p class="fine">個人の制作活動に関する窓口です。勤務先の販売・修理等の窓口とは異なります。</p>
+  <!-- ⑦ できること＋料金 -->
+  <section class="hp-sec white"><div class="wrap">
+    <p class="hp-eyebrow">できること</p>
+    <h2 class="hp-h2">こんなこと、お手伝いできます。</h2>
+    <div class="pillars">
+      <div class="pillar"><span class="pn">01 / TOOL</span><h3>便利ツール制作</h3><p>毎回の計算や入力・管理を自動化。「あなた専用」の小さな道具をつくります。</p></div>
+      <div class="pillar"><span class="pn">02 / WEB</span><h3>ホームページ制作</h3><p>小さなお店・個人のためのサイト。スマホ対応や、公開後の更新までサポート。</p></div>
+      <div class="pillar"><span class="pn">03 / SNS</span><h3>SNS・広報サポート</h3><p>Instagramなどの運用や、お店・活動の発信づくりをお手伝いします。</p></div>
     </div>
-    <img class="contact-art" src="images/room/think.webp" alt="考えるポーズの田村のちびキャラ" loading="lazy">
+    <div class="price-teaser">
+      <div><b>初回のご相談・お見積りは無料です。</b><small>まずは「何ができるの？」から、お気軽にどうぞ。</small></div>
+      <a class="hp-btn" href="pricing.html">料金・メニューを見る <span>→</span></a>
+    </div>
+  </div></section>
+
+  <!-- ⑧ 最終CTA -->
+  <section id="contact" class="hp-final"><div class="wrap">
+    <h2>あなたの「めんどくさい」を、<br>教えてください。</h2>
+    <p>その“ひと手間”を、ちょうどいい道具にしてお返しします。オリジナルツールも、ホームページも。初回相談・お見積りは無料です。</p>
+    <a class="hp-btn" href="contact.html">アイデア・制作を相談する <span>→</span></a>
+    <p class="fine">個人の制作活動に関する窓口です。勤務先（パソコンショップ）の販売・修理等の窓口とは異なります。</p>
   </div></section>
 
 </main>
