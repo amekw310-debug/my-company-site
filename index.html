@@ -41,18 +41,19 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
 
 /* ===== PROBLEM (あるある) ===== */
 .hp-pains{display:grid;grid-template-columns:repeat(2,1fr);gap:14px;margin-top:28px}
-.hp-pain{background:var(--hp-surface);border:1px solid var(--hp-line);border-radius:18px;padding:20px 22px;display:grid;grid-template-columns:auto 1fr;gap:4px 14px;align-items:start}
-.hp-pain .pi{font-size:26px;grid-row:span 2;line-height:1}
+.hp-pain{background:var(--hp-surface);border:1px solid var(--hp-line);border-radius:18px;overflow:hidden;display:grid;grid-template-columns:132px 1fr;align-items:stretch;gap:0}
+.hp-pain .media{display:grid;place-items:center;overflow:hidden;min-height:116px}
+.hp-pain .media img{width:100%;height:100%;object-fit:cover;display:block}
+.hp-pain .media .pi{width:100%;height:100%;font-size:34px;display:grid;place-items:center;line-height:1}
+.hp-pain .body{padding:16px 18px;display:grid;gap:4px;align-content:center;min-width:0}
 .hp-pain b{font-size:16px;color:var(--hp-ink)}
 .hp-pain span{font-size:13.5px;color:var(--hp-ink2);line-height:1.7}
 .hp-bridge{font-family:var(--hp-head);font-weight:900;font-size:clamp(20px,3vw,28px);color:var(--hp-ink);text-align:center;margin:34px 0 0}
 .hp-bridge b{color:var(--hp-accent)}
-/* あるある：アイコンをデザインチップに */
-.hp-pain .pi{font-size:25px;grid-row:span 2;line-height:1;width:52px;height:52px;border-radius:15px;display:grid;place-items:center;align-self:center}
-.hp-pains .hp-pain:nth-child(1) .pi{background:#f6e2db}
-.hp-pains .hp-pain:nth-child(2) .pi{background:#e5efe0}
-.hp-pains .hp-pain:nth-child(3) .pi{background:#ece6f0}
-.hp-pains .hp-pain:nth-child(4) .pi{background:#f4ebd8}
+/* あるある：写真 or 色付き絵文字ブロック */
+.hp-pains .hp-pain:nth-child(3) .media{background:#ece6f0}
+.hp-pains .hp-pain:nth-child(4) .media{background:#f4ebd8}
+@media(max-width:760px){.hp-pain{grid-template-columns:108px 1fr}}
 /* ツールカードの用途アイキャッチ */
 .work-art.ec{padding:0;display:block;height:200px}
 .ec-svg{width:100%;height:100%;display:block}
@@ -167,10 +168,10 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
     <p class="hp-eyebrow">まずは、よくある話。</p>
     <h2 class="hp-h2">こんな“めんどくさい”、<br>ありませんか？</h2>
     <div class="hp-pains">
-      <div class="hp-pain"><span class="pi">🧮</span><b>毎月の家計、電卓とにらめっこ</b><span>固定費の計算、振り分け、またやり直し…</span></div>
-      <div class="hp-pain"><span class="pi">🐶</span><b>ペットの通院・予防、うっかり忘れ</b><span>次の予防はいつ？記念日もちゃんと残したい</span></div>
-      <div class="hp-pain"><span class="pi">⌨️</span><b>毎回おなじ入力・集計のくり返し</b><span>コピペと手計算、地味に時間をうばわれる</span></div>
-      <div class="hp-pain"><span class="pi">📣</span><b>お店のHP・SNS、手が回らない</b><span>更新したいのに、やり方がわからない</span></div>
+      <div class="hp-pain"><div class="media"><img src="images/usecase/pain-kakei.webp" alt="家計簿とレシート・電卓を前に悩む様子" loading="lazy"></div><div class="body"><b>毎月の家計、電卓とにらめっこ</b><span>固定費の計算、振り分け、またやり直し…</span></div></div>
+      <div class="hp-pain"><div class="media"><img src="images/usecase/pain-pet.webp" alt="愛犬の通院予定のカレンダーを前に慌てる様子" loading="lazy"></div><div class="body"><b>ペットの通院・予防、うっかり忘れ</b><span>次の予防はいつ？記念日もちゃんと残したい</span></div></div>
+      <div class="hp-pain"><div class="media"><span class="pi">⌨️</span></div><div class="body"><b>毎回おなじ入力・集計のくり返し</b><span>コピペと手計算、地味に時間をうばわれる</span></div></div>
+      <div class="hp-pain"><div class="media"><span class="pi">📣</span></div><div class="body"><b>お店のHP・SNS、手が回らない</b><span>更新したいのに、やり方がわからない</span></div></div>
     </div>
     <p class="hp-bridge">——その“ひと手間”、じつは<b>なくせます。</b></p>
   </div></section>
