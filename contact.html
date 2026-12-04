@@ -32,7 +32,14 @@
   .flow p{font-size:14px;margin:0}
   .fine{font-size:12px}
   .back{display:inline-block;margin-top:20px;font-size:14px;color:#85584f;text-decoration:underline;text-underline-offset:4px}
-  @media(max-width:760px){.ok-list,.methods{grid-template-columns:1fr}}
+  .form-embed{background:#fff;border:1px solid #e8dcd2;border-radius:20px;overflow:hidden;max-width:720px;margin:22px auto 0;box-shadow:0 18px 40px -28px rgba(120,70,50,.5)}
+  .form-embed iframe{width:100%;height:2500px;border:0;display:block;background:#fff}
+  .form-alt{font-size:13px;color:#85584f;text-align:center;margin:14px 0 0}
+  .form-alt a{color:#85584f;text-decoration:underline;text-underline-offset:3px;font-weight:700}
+  .alt-card{max-width:720px;margin:30px auto 0;background:#fff;border:1px solid #e8dcd2;border-radius:20px;padding:24px 26px;text-align:center}
+  .alt-card h3{font-size:16px;margin:0 0 6px}
+  .alt-card p{font-size:14px;margin:0 0 14px}
+  @media(max-width:760px){.ok-list,.methods{grid-template-columns:1fr}.form-embed iframe{height:3200px}}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PWDC3SLBV3"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PWDC3SLBV3');</script>
@@ -83,19 +90,18 @@
   </div></section>
 
   <section class="section"><div class="wrap">
-    <p class="eyebrow">02 / HOW TO CONTACT</p>
-    <h2>ご連絡の方法。</h2>
-    <div class="methods">
-      <div class="method">
-        <h3>フォームから相談する</h3>
-        <p>項目に沿って入力するだけ。24時間受付・返信は通常2〜3営業日以内を目安にしています。</p>
-        <a href="https://docs.google.com/forms/d/e/1FAIpQLSfqxCRDyFUUAFV_-FTJHDsc8H8MNnTvSnKbc-D-kbFqGs4n5Q/viewform" target="_blank" rel="noopener noreferrer" class="btn">フォームで相談する →</a>
-      </div>
-      <div class="method">
-        <h3>SNSのメッセージで相談する</h3>
-        <p>フォームが手間な方は、XのDM（ダイレクトメッセージ）からでもご連絡いただけます。</p>
-        <a href="https://x.com/aweb0310" target="_blank" rel="noopener noreferrer" class="btn-outline">XのDMで相談する →</a>
-      </div>
+    <p class="eyebrow">02 / CONTACT FORM</p>
+    <h2>フォームから相談する。</h2>
+    <p class="lead">下のフォームに入力して送信するだけ。24時間受付・通常1〜2営業日以内に返信します。「まだ依頼するか決めていない」段階でも、お気軽にどうぞ。</p>
+    <div class="form-embed">
+      <iframe src="https://docs.google.com/forms/d/e/1FAIpQLSfqxCRDyFUUAFV_-FTJHDsc8H8MNnTvSnKbc-D-kbFqGs4n5Q/viewform?embedded=true" title="ご相談フォーム" loading="lazy">読み込んでいます…</iframe>
+    </div>
+    <p class="form-alt">※ うまく表示されない場合は <a href="https://docs.google.com/forms/d/e/1FAIpQLSfqxCRDyFUUAFV_-FTJHDsc8H8MNnTvSnKbc-D-kbFqGs4n5Q/viewform" target="_blank" rel="noopener noreferrer">別のタブでフォームを開く →</a></p>
+
+    <div class="alt-card">
+      <h3>SNSのメッセージでもOK</h3>
+      <p>フォームが手間な方は、XのDM（ダイレクトメッセージ）からでもご連絡いただけます。</p>
+      <a href="https://x.com/aweb0310" target="_blank" rel="noopener noreferrer" class="btn-outline">XのDMで相談する →</a>
     </div>
   </div></section>
 
