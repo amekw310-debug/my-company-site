@@ -53,9 +53,19 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
 .hp-pains .hp-pain:nth-child(2) .pi{background:#e5efe0}
 .hp-pains .hp-pain:nth-child(3) .pi{background:#ece6f0}
 .hp-pains .hp-pain:nth-child(4) .pi{background:#f4ebd8}
-/* ツールカードの用途アイキャッチ（図版） */
+/* ツールカードの用途アイキャッチ */
 .work-art.ec{padding:0;display:block;height:200px}
 .ec-svg{width:100%;height:100%;display:block}
+.work-art.ec img{width:100%;height:100%;object-fit:cover;display:block}
+/* 「こんなのお願いできる？」の実例写真カード */
+.hp-exs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.hp-ex{margin:0;background:var(--hp-surface);border:1px solid var(--hp-line);border-radius:18px;overflow:hidden;box-shadow:0 14px 30px -22px rgba(120,70,50,.5)}
+.hp-ex .ph{aspect-ratio:16/10;overflow:hidden}
+.hp-ex img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
+.hp-ex:hover img{transform:scale(1.04)}
+.hp-ex figcaption{display:flex;align-items:center;gap:8px;font-family:var(--hp-head);font-weight:800;font-size:14.5px;color:var(--hp-ink);padding:14px 16px}
+.hp-ex figcaption::before{content:"🔧";font-size:14px}
+@media(max-width:760px){.hp-exs{grid-template-columns:1fr}}
 
 /* ===== SOLUTION ===== */
 .hp-split{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
@@ -188,7 +198,7 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
     <p class="hp-lead2">“本物のサンプル”です。言葉で説明するより、1回さわるほうが早いはず。</p>
     <div class="cards three">
       <article class="work">
-        <div class="work-art ec"><svg class="ec-svg" viewBox="0 0 400 200" role="img" aria-label="お金のやりくり・家計管理のイメージ" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ecMoney" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fbe8de"/><stop offset="1" stop-color="#f3ccbc"/></linearGradient></defs><rect width="400" height="200" fill="url(#ecMoney)"/><circle cx="300" cy="62" r="31" fill="#ecc155" stroke="#cf9a36" stroke-width="3"/><text x="300" y="74" text-anchor="middle" font-family="'Noto Sans JP',sans-serif" font-weight="900" font-size="33" fill="#8a6418">¥</text><circle cx="258" cy="92" r="21" fill="#f1d587" stroke="#cf9a36" stroke-width="3"/><text x="258" y="101" text-anchor="middle" font-family="'Noto Sans JP',sans-serif" font-weight="900" font-size="23" fill="#8a6418">¥</text><rect x="54" y="92" width="188" height="98" rx="20" fill="#ffffff" stroke="#bd8973" stroke-width="3"/><rect x="54" y="136" width="188" height="54" rx="20" fill="#f4cdbd" stroke="#bd8973" stroke-width="3"/><rect x="150" y="152" width="50" height="22" rx="11" fill="#c35b45"/></svg></div>
+        <div class="work-art ec"><img src="images/usecase/fukuro.webp" alt="封筒で袋分けして家計を管理するイメージ" loading="lazy"></div>
         <div class="work-body">
           <small>自主制作 / 便利ツール</small>
           <h3>給与振り分けツール</h3>
@@ -197,7 +207,7 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
         </div>
       </article>
       <article class="work">
-        <div class="work-art ec"><svg class="ec-svg" viewBox="0 0 400 200" role="img" aria-label="ペットの予定・記録の管理のイメージ" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ecPet" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e7efe0"/><stop offset="1" stop-color="#d2e0c5"/></linearGradient></defs><rect width="400" height="200" fill="url(#ecPet)"/><rect x="240" y="54" width="118" height="100" rx="16" fill="#ffffff" stroke="#86a074" stroke-width="3"/><rect x="240" y="54" width="118" height="28" rx="16" fill="#7f9472"/><rect x="240" y="70" width="118" height="12" fill="#7f9472"/><path d="M270 112 l15 15 27-32" fill="none" stroke="#c35b45" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/><g fill="#7f9472"><ellipse cx="124" cy="138" rx="40" ry="31"/><ellipse cx="85" cy="94" rx="15" ry="20"/><ellipse cx="117" cy="79" rx="15" ry="21"/><ellipse cx="152" cy="83" rx="15" ry="21"/><ellipse cx="183" cy="106" rx="13" ry="18"/></g><g transform="translate(278 120) scale(.5)"><path d="M46 70 C16 50 2 34 2 18 A22 22 0 0 1 46 12 A22 22 0 0 1 90 18 C90 34 76 50 46 70 Z" fill="#e39aa6"/></g></svg></div>
+        <div class="work-art ec"><img src="images/usecase/inu.webp" alt="愛犬（トイプードル）とカレンダーで予定を管理するイメージ" loading="lazy"></div>
         <div class="work-body">
           <small>自主制作 / 便利ツール</small>
           <h3>愛犬の管理ツール</h3>
@@ -222,6 +232,11 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
     <p class="hp-eyebrow">たとえば、こんなものも。</p>
     <h2 class="hp-h2">「こんなの、お願いできる？」<br>——たぶん、<mark>できます。</mark></h2>
     <p class="hp-lead">“自分の困りごと専用”だからこそ、ぴったりハマる。思いつくままに、どうぞ。</p>
+    <div class="hp-exs">
+      <figure class="hp-ex"><div class="ph"><img src="images/usecase/diet.webp" alt="体重計とヘルシーな食事、メジャー" loading="lazy"></div><figcaption>ダイエット・体重管理</figcaption></figure>
+      <figure class="hp-ex"><div class="ph"><img src="images/usecase/kids.webp" alt="ランドセルや習い事の道具とカレンダー" loading="lazy"></div><figcaption>子どもの習い事・学校行事の管理</figcaption></figure>
+      <figure class="hp-ex"><div class="ph"><img src="images/usecase/kakei.webp" alt="電卓とノート、財布で家計をつける様子" loading="lazy"></div><figcaption>お小遣い・家計の管理</figcaption></figure>
+    </div>
     <div class="hp-ideas">
       <span>ダイエット・体重管理</span>
       <span>毎日の日記・記録</span>
