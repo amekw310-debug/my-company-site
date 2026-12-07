@@ -57,6 +57,8 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
 .hp-bridge{font-family:var(--hp-head);font-weight:900;font-size:clamp(20px,3vw,28px);color:var(--hp-ink);text-align:center;margin:34px 0 0}
 .hp-bridge b{color:var(--hp-accent)}
 @media(max-width:760px){.hp-pains{grid-template-columns:1fr;gap:16px}.hp-pain .media{aspect-ratio:16/10}}
+/* 体験ツール：4枚対応グリッド */
+.cards.try4{grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}
 /* ツールカードの用途アイキャッチ */
 .work-art.ec{padding:0;display:block;height:200px}
 .ec-svg{width:100%;height:100%;display:block}
@@ -204,7 +206,7 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
     <p class="hp-eyebrow">ウソだと思うなら、どうぞ。</p>
     <h2 class="hp-h2">実際に、さわってみてください。</h2>
     <p class="hp-lead2">“本物のサンプル”です。言葉で説明するより、1回さわるほうが早いはず。</p>
-    <div class="cards three">
+    <div class="cards try4">
       <article class="work">
         <div class="work-art ec"><img src="images/usecase/fukuro.webp" alt="封筒で袋分けして家計を管理するイメージ" loading="lazy"></div>
         <div class="work-body">
@@ -221,6 +223,15 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
           <h3>愛犬の管理ツール</h3>
           <p>お迎え費用の返済、記念日やお世話の予定、行きつけのカフェまで。愛犬との暮らしをまるごと管理。</p>
           <a class="more" href="tools/wanko-techo.html" style="display:block;margin-top:4px">実際に使ってみる →</a>
+        </div>
+      </article>
+      <article class="work">
+        <div class="work-art ec"><svg class="ec-svg" viewBox="0 0 400 200" role="img" aria-label="シフト表を自動でつくるイメージ" preserveAspectRatio="xMidYMid slice"><defs><linearGradient id="ecShift" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff3d6"/><stop offset="1" stop-color="#ffe2ac"/></linearGradient></defs><rect width="400" height="200" fill="url(#ecShift)"/><rect x="68" y="30" width="264" height="150" rx="16" fill="#fff" stroke="#2e2540" stroke-width="3"/><path d="M68 46a16 16 0 0 1 16-16h232a16 16 0 0 1 16 16v16H68z" fill="#ff5c8a"/><rect x="104" y="20" width="7" height="20" rx="3.5" fill="#2e2540"/><rect x="289" y="20" width="7" height="20" rx="3.5" fill="#2e2540"/><g fill="#fff6e3" stroke="#f2dfc0" stroke-width="1.5"><rect x="80" y="72" width="54" height="28" rx="6"/><rect x="138" y="72" width="54" height="28" rx="6"/><rect x="196" y="72" width="54" height="28" rx="6"/><rect x="254" y="72" width="54" height="28" rx="6"/><rect x="80" y="104" width="54" height="28" rx="6"/><rect x="138" y="104" width="54" height="28" rx="6"/><rect x="196" y="104" width="54" height="28" rx="6"/><rect x="254" y="104" width="54" height="28" rx="6"/><rect x="80" y="136" width="54" height="28" rx="6"/><rect x="138" y="136" width="54" height="28" rx="6"/><rect x="196" y="136" width="54" height="28" rx="6"/><rect x="254" y="136" width="54" height="28" rx="6"/></g><g><rect x="85" y="79" width="44" height="10" rx="5" fill="#2ec4a6"/><rect x="201" y="79" width="44" height="10" rx="5" fill="#4cb8ff"/><rect x="143" y="111" width="44" height="10" rx="5" fill="#ff5c8a"/><rect x="259" y="111" width="44" height="10" rx="5" fill="#ffd23f"/><rect x="85" y="143" width="44" height="10" rx="5" fill="#9b4fd1"/><rect x="201" y="143" width="44" height="10" rx="5" fill="#2ec4a6"/></g></svg></div>
+        <div class="work-body">
+          <small>自主制作 / 便利ツール</small>
+          <h3>シフト自動作成ツール</h3>
+          <p>勤務希望を貼り付けるだけ。必要人数や公平ルールに合わせて、月のシフト表を自動で組みます。</p>
+          <a class="more" href="tools/shift-maker.html" style="display:block;margin-top:4px">実際に使ってみる →</a>
         </div>
       </article>
       <article class="work">
