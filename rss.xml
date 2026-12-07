@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<rss version="2.0"><channel>
+  <title>田村の部屋 コラム</title>
+  <link>https://a-webworks.jp/column/</link>
+  <description>パソコン・副業・ホームページ制作・AI活用など、暮らしと仕事に役立つ情報をお届けします。</description>
+  <language>ja</language>
+  <lastBuildDate>Sun, 06 Dec 2026 22:38:52 GMT</lastBuildDate>
+  <item>
+    <title>小さなお店・個人にホームページは必要？メリットと小さく始める方法</title>
+    <link>https://a-webworks.jp/column/homepage-small-business/</link>
+    <guid isPermaLink="true">https://a-webworks.jp/column/homepage-small-business/</guid>
+    <description>SNSがあればホームページは不要？小さなお店や個人にとってのホームページのメリットと、費用をおさえて小さく始める方法を、初心者にも分かりやすく解説します。</description>
+    <category>ホームページ制作・SNS活用</category>
+    <pubDate>Sat, 05 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+  <item>
+    <title>パソコンのメモリは8GBと16GB、どっちを選べばいい？初心者向けに解説</title>
+    <link>https://a-webworks.jp/column/memory-8gb-16gb/</link>
+    <guid isPermaLink="true">https://a-webworks.jp/column/memory-8gb-16gb/</guid>
+    <description>パソコンのメモリ（RAM）は8GBと16GBのどちらを選べばいい？用途別の目安や、後悔しない選び方を初心者にも分かりやすく解説します。中古パソコン選びの注意点も。</description>
+    <category>パソコンのお役立ち情報</category>
+    <pubDate>Sat, 05 Dec 2026 15:00:00 GMT</pubDate>
+  </item>
+</channel></rss>
