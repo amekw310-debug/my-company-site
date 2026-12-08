@@ -25,7 +25,8 @@
 <a class="skip" href="#main">本文へ</a>
 <header class="header"><div class="wrap nav">
   <a href="/tamura/" class="brand"><img src="/images/room/logo.webp" alt="スタッフ田村の部屋"></a>
-  <nav aria-label="メインメニュー">
+  <button class="nav-toggle" type="button" aria-label="メニューを開く" aria-expanded="false" aria-controls="site-nav"><span></span><span></span><span></span></button>
+  <nav id="site-nav" aria-label="メインメニュー">
     <a href="/tamura/#hello">はじめまして</a>
     <a href="/tamura/#doing">やっていること</a>
     <a href="/tamura/column/" aria-current="page">コラム</a>
@@ -114,4 +115,10 @@
     <small>© 2026 A@Web Works</small>
   </div>
 </div></footer>
+<script>
+(function(){var t=document.querySelector('.nav-toggle');if(!t)return;var n=document.getElementById('site-nav');if(!n)return;
+t.addEventListener('click',function(){var o=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',String(!o));t.setAttribute('aria-label',o?'メニューを開く':'メニューを閉じる');n.classList.toggle('open',!o);});
+n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){t.setAttribute('aria-expanded','false');t.setAttribute('aria-label','メニューを開く');n.classList.remove('open');});});
+})();
+</script>
 </body></html>
