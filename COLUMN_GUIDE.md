@@ -1,8 +1,11 @@
-# コラム運用マニュアル（田村の部屋）
+# コラム運用マニュアル（スタッフ田村の部屋 /tamura/）
 
 このマニュアルは、**専門知識がなくても**コラムを追加・運用できるようにまとめたものです。
+コラムは **「スタッフ田村の部屋」（`/tamura/`）** のコンテンツで、`https://a-webworks.jp/tamura/column/` に公開されます。
 基本は「①Markdownで記事を書く → ②ビルドコマンドを実行 → ③GitHubに反映」の3ステップです。
 （Claude Code にお願いする場合は、記事の内容を伝えれば①〜③まで代行できます。）
+
+> ※ A@Web Works 本体（ルート `/` の事業サイト）とは分けて運用します。コラムは田村の部屋側のコンテンツです。
 
 ---
 
@@ -10,7 +13,8 @@
 
 ### ステップ1：記事ファイルを作る
 `content/columns/` フォルダに、`わかりやすい英数字の名前.md` でファイルを作ります。
-ファイル名がそのままURL（slug）になります。例：`core-i5-generation.md` → `https://a-webworks.jp/column/core-i5-generation/`
+ファイル名がそのままURL（slug）になります。
+例：`core-i5-generation.md` → `https://a-webworks.jp/tamura/column/core-i5-generation/`
 
 ### ステップ2：記事の中身を書く
 ファイルの先頭に「設定（フロントマター）」、その下に「本文」を書きます。
@@ -78,10 +82,18 @@ relatedArticles:
 5. `田村の奮闘日記`
 
 ### ステップ3：ビルドして反映
-記事を書いたら、下記コマンドを実行します（これで一覧・カテゴリー・トップ新着・サイトマップ・RSSが**自動更新**されます）。
+記事を書いたら、下記コマンドを実行します（これで一覧・カテゴリー・田村の部屋トップの新着・サイトマップ・RSSが**自動更新**されます）。
 ```
 node scripts/build-columns.js
 ```
+ビルドで生成・更新されるもの：
+- `tamura/column/`（一覧・カテゴリー・記事詳細・ページネーション）
+- `tamura/rss.xml`（RSS）
+- `tamura/sitemap.xml`（田村の部屋のサイトマップ）
+- `tamura/index.html` の「新着コラム」（`<!-- COLUMN_LATEST:START/END -->` の間）
+
+> ルートの `sitemap.xml` は**事業サイト用（手動管理）**なので、コラムビルドでは変更されません。
+
 その後、GitHubに反映（下記「5. GitHubへの反映」）すれば公開されます。
 
 ---
@@ -113,7 +125,7 @@ PCにNodeが入っていれば、次のコマンドで簡易サーバーを立�
 node scripts/build-columns.js       # まず生成
 python3 -m http.server 8000         # 簡易サーバー（別の方法でも可）
 ```
-ブラウザで `http://localhost:8000/column/` を開くと一覧が見られます。
+ブラウザで `http://localhost:8000/tamura/column/` を開くと一覧が見られます。
 （Claude Code に「コラムの見た目を確認して」と頼めば、スクリーンショットで確認できます。）
 
 ## 7. ビルド方法（まとめ）
@@ -135,13 +147,13 @@ git push
 ## 9. 本番環境への公開
 - 開発ブランチの内容を `main` にマージすると、GitHub Pages が自動でデプロイし、本番（a-webworks.jp）に反映されます（数分）。
 - **本番公開の前には、必ず内容を確認してください。**
-- デプロイが一時的に失敗することがあります。その場合は GitHub の「Actions」→「Deploy to GitHub Pages」を **Run workflow（workflow_dispatch）** で再実行してください。
+- デプロイが一時的に失敗することがあります（特に最終の「deploy-pages」ステップ）。その場合は GitHub の「Actions」→「Deploy to GitHub Pages」を **Run workflow（workflow_dispatch）** で再実行してください（`rerun` は避ける）。
 
 ---
 
 ## 10. Google Search Console での確認（※未設定のため、まず導入が必要）
 Search Console は「Googleがサイトをどう見ているか」を確認する無料ツールです。導入手順は `SEARCH_CONSOLE_SETUP.md` を参照してください。設定後にできること：
-- `sitemap.xml` の送信（`https://a-webworks.jp/sitemap.xml`）
+- サイトマップの送信：事業サイトは `https://a-webworks.jp/sitemap.xml`、田村の部屋は `https://a-webworks.jp/tamura/sitemap.xml`（両方送信推奨。`robots.txt` にも両方記載済み）
 - インデックス（Googleへの登録）状況の確認
 - 検索での表示回数・クリック数・検索キーワード・平均掲載順位
 - コラムごとのアクセス状況の把握
@@ -154,7 +166,7 @@ Search Console は「Googleがサイトをどう見ているか」を確認す�
 | ビルドでエラーが出る | メッセージの指示どおり、記事の必須項目・slug重複・カテゴリー名を直す |
 | 記事が一覧に出ない | `status: published` になっているか、ビルドを実行したか確認 |
 | 画像が表示されない | `thumbnail` のパス（先頭の `/`）とファイルの場所を確認 |
-| トップの新着が更新されない | `index.html` に `<!-- COLUMN_LATEST:START/END -->` があるか確認し、ビルド再実行 |
+| 田村の部屋トップの新着が更新されない | `tamura/index.html` に `<!-- COLUMN_LATEST:START/END -->` があるか確認し、ビルド再実行 |
 | 本番デプロイが失敗 | Actions の `deploy.yml` を workflow_dispatch で再実行 |
 | 下書きが公開されてしまう | `status: draft` に戻してビルド→反映 |
 
