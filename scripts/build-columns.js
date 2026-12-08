@@ -3,9 +3,9 @@
  * 田村の部屋 コラム ビルドスクリプト（依存ライブラリなし / Node標準のみ）
  * ---------------------------------------------------------------
  * content/columns/*.md（Markdown＋フロントマター）を読み込み、
- *   - /column/index.html            コラム一覧（新着順・ページネーション）
- *   - /column/<category>/index.html カテゴリー別一覧（公開記事がある場合のみ）
- *   - /column/<slug>/index.html     記事詳細ページ
+ *   - /tamura/column/index.html            コラム一覧（新着順・ページネーション）
+ *   - /tamura/column/<category>/index.html カテゴリー別一覧（公開記事がある場合のみ）
+ *   - /tamura/column/<slug>/index.html     記事詳細ページ
  *   - /rss.xml                      RSSフィード
  *   - /sitemap.xml                  サイトマップ（静的ページ＋公開コラム）
  *   - index.html の「新着コラム」セクション（マーカー間）を自動更新
@@ -19,7 +19,7 @@ const path = require('path');
 
 const ROOT = path.resolve(__dirname, '..');
 const CONTENT_DIR = path.join(ROOT, 'content', 'columns');
-const COLUMN_DIR = path.join(ROOT, 'column');
+const COLUMN_DIR = path.join(ROOT, 'tamura', 'column');
 const SITE = 'https://a-webworks.jp';
 const SITE_NAME = '田村の部屋';
 const PER_PAGE = 9;
@@ -27,7 +27,7 @@ const OG_DEFAULT = '/images/room/logo.webp';
 
 const AUTHOR = {
   name: '田村',
-  url: '/about.html',
+  url: '/tamura/',
   image: '/images/room/point.webp',
   jobTitle: 'パソコンショップエムズ スタッフ',
   description:
@@ -43,16 +43,10 @@ const CATEGORIES = [
 ];
 const catByName = (n) => CATEGORIES.find((c) => c.name === n);
 
-// 静的ページのサイトマップ定義（既存の公開ページを維持）
+// 田村の部屋（/tamura/）のサイトマップ定義。A@Web Works本体は root の sitemap.xml 側で管理
 const STATIC_PAGES = [
-  { loc: '/', changefreq: 'weekly', priority: '1.0' },
-  { loc: '/about.html', changefreq: 'monthly', priority: '0.8' },
-  { loc: '/services.html', changefreq: 'monthly', priority: '0.9' },
-  { loc: '/pricing.html', changefreq: 'monthly', priority: '0.9' },
-  { loc: '/works.html', changefreq: 'monthly', priority: '0.9' },
-  { loc: '/contact.html', changefreq: 'monthly', priority: '0.9' },
-  { loc: '/privacy.html', changefreq: 'yearly', priority: '0.3' },
-  { loc: '/column/', changefreq: 'weekly', priority: '0.9' },
+  { loc: '/tamura/', changefreq: 'weekly', priority: '0.9' },
+  { loc: '/tamura/column/', changefreq: 'weekly', priority: '0.8' },
 ];
 
 /* ------------------------- ユーティリティ ------------------------- */
@@ -275,14 +269,13 @@ ${ld}
 </head><body class="col">
 <a class="skip" href="#main">本文へ</a>
 <header class="header"><div class="wrap nav">
-  <a href="/" class="brand"><img src="/images/room/logo.webp" alt="田村の部屋"></a>
+  <a href="/tamura/" class="brand"><img src="/images/room/logo.webp" alt="スタッフ田村の部屋"></a>
   <nav aria-label="メインメニュー">
-    <a href="/#works">ツール</a>
-    <a href="/column/" aria-current="page">コラム</a>
-    <a href="/services.html">できること</a>
-    <a href="/pricing.html">料金</a>
-    <a href="/#about">田村について</a>
-    <a href="/#contact">ご相談</a>
+    <a href="/tamura/#hello">はじめまして</a>
+    <a href="/tamura/#doing">やっていること</a>
+    <a href="/tamura/column/" aria-current="page">コラム</a>
+    <a href="/tamura/#tools">ツール</a>
+    <a href="/">A@Web Works</a>
   </nav>
 </div></header>
 <main id="main">`;
@@ -326,7 +319,7 @@ function breadcrumbLd(items) {
 }
 const websiteLd = {
   '@context': 'https://schema.org', '@type': 'WebSite',
-  name: SITE_NAME, url: SITE + '/',
+  name: SITE_NAME, url: SITE + '/tamura/',
 };
 const personLd = {
   '@context': 'https://schema.org', '@type': 'Person',
@@ -343,7 +336,7 @@ function card(a) {
   return `<article class="c-card">
   <a class="c-thumb" href="${attr(a.url)}"><img src="${attr(a.thumbnail)}" alt="${attr(a.thumbnailAlt || a.title)}" loading="lazy"></a>
   <div class="c-body">
-    <a class="c-cat" href="/column/${cat ? cat.slug : ''}/">${esc(a.category)}</a>
+    <a class="c-cat" href="/tamura/column/${cat ? cat.slug : ''}/">${esc(a.category)}</a>
     <h3 class="c-ttl"><a href="${attr(a.url)}">${esc(a.title)}</a></h3>
     <p class="c-desc">${esc(a.description)}</p>
     <div class="c-meta"><time datetime="${attr(a.publishedAt)}">${esc(fmtDate(a.publishedAt))}</time>${updated}</div>
@@ -362,9 +355,9 @@ function articlePage(a, all) {
         .join('')}</ol></nav>`
     : '';
   const crumbs = [
-    { name: 'ホーム', url: '/' },
-    { name: 'コラム', url: '/column/' },
-    { name: a.category, url: `/column/${cat ? cat.slug : ''}/` },
+    { name: 'ホーム', url: '/tamura/' },
+    { name: 'コラム', url: '/tamura/column/' },
+    { name: a.category, url: `/tamura/column/${cat ? cat.slug : ''}/` },
     { name: a.title },
   ];
   const updated = a.updatedAt && a.updatedAt !== a.publishedAt
@@ -408,7 +401,7 @@ function articlePage(a, all) {
   }) + `
 <article class="a-wrap"><div class="wrap a-col">
   ${breadcrumb(crumbs)}
-  <a class="a-cat" href="/column/${cat ? cat.slug : ''}/">${esc(a.category)}</a>
+  <a class="a-cat" href="/tamura/column/${cat ? cat.slug : ''}/">${esc(a.category)}</a>
   <h1 class="a-ttl">${esc(a.title)}</h1>
   <div class="a-meta">
     <span class="a-pub">公開：<time datetime="${attr(a.publishedAt)}">${esc(fmtDate(a.publishedAt))}</time></span>
@@ -433,13 +426,13 @@ ${bodyHtml}
     <div>
       <p class="a-profile-name">著者：${esc(AUTHOR.name)}</p>
       <p class="a-profile-desc">${esc(AUTHOR.description)}</p>
-      <a class="more" href="/about.html">プロフィールを見る →</a>
+      <a class="more" href="/tamura/">プロフィールを見る →</a>
     </div>
   </section>
 
   ${relHtml}
 
-  <p class="a-back"><a href="/column/">← コラム一覧に戻る</a></p>
+  <p class="a-back"><a href="/tamura/column/">← コラム一覧に戻る</a></p>
 </div></article>
 ` + foot();
 }
@@ -460,9 +453,9 @@ function listPage({ articles, pageNo, totalPages, basePath, title, description, 
     }
     pager = `<nav class="pager" aria-label="ページ送り">${links.join('')}</nav>`;
   }
-  const crumbs = basePath === '/column/'
-    ? [{ name: 'ホーム', url: '/' }, { name: 'コラム' }]
-    : [{ name: 'ホーム', url: '/' }, { name: 'コラム', url: '/column/' }, { name: heading }];
+  const crumbs = basePath === '/tamura/column/'
+    ? [{ name: 'ホーム', url: '/tamura/' }, { name: 'コラム' }]
+    : [{ name: 'ホーム', url: '/tamura/' }, { name: 'コラム', url: '/tamura/column/' }, { name: heading }];
   const ld = [websiteLd, breadcrumbLd(crumbs)];
   return head({ title, description, canonical, jsonld: ld }) + `
 <section class="c-hero"><div class="wrap">
@@ -480,10 +473,10 @@ function listPage({ articles, pageNo, totalPages, basePath, title, description, 
 }
 
 function categoryChips(activeSlug, counts) {
-  const items = [`<a class="chip ${!activeSlug ? 'on' : ''}" href="/column/">すべて</a>`];
+  const items = [`<a class="chip ${!activeSlug ? 'on' : ''}" href="/tamura/column/">すべて</a>`];
   for (const c of CATEGORIES) {
     if (!counts[c.slug]) continue; // 公開記事が無いカテゴリーは出さない
-    items.push(`<a class="chip ${activeSlug === c.slug ? 'on' : ''}" href="/column/${c.slug}/">${esc(c.name)}</a>`);
+    items.push(`<a class="chip ${activeSlug === c.slug ? 'on' : ''}" href="/tamura/column/${c.slug}/">${esc(c.name)}</a>`);
   }
   return `<div class="chips">${items.join('')}</div>`;
 }
@@ -501,7 +494,7 @@ function buildRss(published) {
   return `<?xml version="1.0" encoding="UTF-8"?>
 <rss version="2.0"><channel>
   <title>${esc(SITE_NAME)} コラム</title>
-  <link>${SITE}/column/</link>
+  <link>${SITE}/tamura/column/</link>
   <description>パソコン・副業・ホームページ制作・AI活用など、暮らしと仕事に役立つ情報をお届けします。</description>
   <language>ja</language>
   <lastBuildDate>${new Date().toUTCString()}</lastBuildDate>
@@ -518,7 +511,7 @@ function buildSitemap(published) {
   const counts = countByCat(published);
   for (const c of CATEGORIES) {
     if (!counts[c.slug]) continue;
-    urls.push(`  <url><loc>${SITE}/column/${c.slug}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`);
+    urls.push(`  <url><loc>${SITE}/tamura/column/${c.slug}/</loc><lastmod>${today}</lastmod><changefreq>weekly</changefreq><priority>0.7</priority></url>`);
   }
   // 記事
   for (const a of published) {
@@ -540,7 +533,7 @@ function countByCat(published) {
 
 /* ------------------------- トップの新着コラム差し込み ------------------------- */
 function injectHome(published) {
-  const idx = path.join(ROOT, 'index.html');
+  const idx = path.join(ROOT, 'tamura', 'index.html');
   if (!fs.existsSync(idx)) return;
   let html = fs.readFileSync(idx, 'utf8');
   const START = '<!-- COLUMN_LATEST:START -->';
@@ -591,8 +584,8 @@ function main() {
       author: d.author || AUTHOR.name,
       body: parsed.body,
       file: f,
-      canonical: `${SITE}/column/${d.slug}/`,
-      url: `/column/${d.slug}/`,
+      canonical: `${SITE}/tamura/column/${d.slug}/`,
+      url: `/tamura/column/${d.slug}/`,
     });
   }
 
@@ -623,12 +616,12 @@ function main() {
   const totalPages = Math.max(1, Math.ceil(published.length / PER_PAGE));
   for (let p = 1; p <= totalPages; p++) {
     const slice = published.slice((p - 1) * PER_PAGE, p * PER_PAGE);
-    const canonical = p === 1 ? `${SITE}/column/` : `${SITE}/column/page/${p}/`;
+    const canonical = p === 1 ? `${SITE}/tamura/column/` : `${SITE}/tamura/column/page/${p}/`;
     const out = p === 1
       ? path.join(COLUMN_DIR, 'index.html')
       : path.join(COLUMN_DIR, 'page', String(p), 'index.html');
     writeFile(out, listPage({
-      articles: slice, pageNo: p, totalPages, basePath: '/column/',
+      articles: slice, pageNo: p, totalPages, basePath: '/tamura/column/',
       title: p === 1 ? `${SITE_NAME} コラム` : `${SITE_NAME} コラム（${p}ページ目）`,
       description: 'パソコンショップで働く30代ママが、パソコンの知識や副業・働き方、ホームページ制作、AI活用について、初心者にも分かりやすく発信します。',
       canonical,
@@ -645,7 +638,7 @@ function main() {
     const tp = Math.max(1, Math.ceil(arts.length / PER_PAGE));
     for (let p = 1; p <= tp; p++) {
       const slice = arts.slice((p - 1) * PER_PAGE, p * PER_PAGE);
-      const base = `/column/${c.slug}/`;
+      const base = `/tamura/column/${c.slug}/`;
       const canonical = p === 1 ? `${SITE}${base}` : `${SITE}${base}page/${p}/`;
       const out = p === 1
         ? path.join(COLUMN_DIR, c.slug, 'index.html')
@@ -663,8 +656,8 @@ function main() {
   }
 
   // RSS・sitemap・トップ差し込み
-  writeFile(path.join(ROOT, 'rss.xml'), buildRss(published));
-  writeFile(path.join(ROOT, 'sitemap.xml'), buildSitemap(published));
+  writeFile(path.join(ROOT, 'tamura', 'rss.xml'), buildRss(published));
+  writeFile(path.join(ROOT, 'tamura', 'sitemap.xml'), buildSitemap(published));
   injectHome(published);
 
   console.log(`ビルド完了: 公開記事 ${published.length}件 / 下書き ${articles.length - published.length}件`);

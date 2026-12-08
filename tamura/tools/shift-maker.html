@@ -1,0 +1,984 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>シフト自動作成</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+/* VOICE: 楽しく、やさしく、迷わない。お店のみんなで使うシフト帳
+IDEA: 付箋とシールを貼ったカラフルなシフト手帳
+PICTURE: 名前シールが並ぶ月のカレンダーが主役、見出しには笑顔のカレンダー
+COLOUR and TYPE: ひまわりイエローの帯、コーラルピンクのボタン、ミントと空色の差し色。丸ゴシック M PLUS Rounded 1c
+LAYOUT: 帯 → 3ステップの丸いタブ → シール風のカード。760px 未満は日ごとのリストに */
+:root{color-scheme:light dark;
+--bg:light-dark(#fff9ef,#1d1630);--card:light-dark(#ffffff,#2a2142);--ink:light-dark(#2e2540,#fff4fa);--mut:light-dark(#7a6f8f,#c9bcdc);
+--zone:light-dark(#fff1d2,#3a2d55);--line:light-dark(#f2dfc0,#4b3c6c);--pri:light-dark(#f0457a,#ff8fb0);--priBg:#ff5c8a;--priSh:#d93a68;
+--mint:#2ec4a6;--sky:#4cb8ff;--sun2:#ffd23f;
+--bad:light-dark(#e0284f,#ff7d97);--badBg:light-dark(#ffe8ee,#4a2034);--ok:light-dark(#139c80,#5fe3c4);--warn:light-dark(#b86a00,#ffc15e);
+--sun:light-dark(#f0365c,#ff8aa0);--sat:light-dark(#1f86d9,#7cc6ff)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif;overflow-x:clip}
+.num,.dn{font-family:"M PLUS Rounded 1c",sans-serif;font-weight:700;font-variant-numeric:tabular-nums}
+button,input,select,textarea{font:inherit;color:inherit}
+button{cursor:pointer}
+:focus-visible{outline:3px solid var(--pri);outline-offset:2px}
+header{background:var(--priBg);color:#fff;padding:14px max(4vw,16px);display:flex;flex-wrap:wrap;align-items:center;gap:10px 20px}
+header h1{font-size:22px;margin:0;font-weight:700;letter-spacing:.02em;margin-right:auto}
+.mon{display:flex;align-items:center;gap:6px}
+.mon b{font-size:22px;font-family:"Space Grotesk","Noto Sans JP";min-width:7.5em;text-align:center}
+.mon button{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.35);color:#fff;border-radius:10px;width:44px;height:44px;font-size:18px}
+#saveLbl{font-size:13px;opacity:.85}
+nav.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+nav.steps button{border:0;background:none;padding:12px 8px 10px;border-bottom:4px solid transparent;display:flex;gap:10px;align-items:center;justify-content:center;font-weight:700;font-size:16px;color:var(--mut);min-height:56px}
+nav.steps button .n{display:inline-grid;place-items:center;width:28px;height:28px;border-radius:50%;background:var(--zone);color:var(--pri);font-family:"Space Grotesk";flex:none}
+nav.steps button[aria-selected=true]{color:var(--ink);border-bottom-color:var(--pri)}
+nav.steps button[aria-selected=true] .n{background:var(--priBg);color:#fff}
+main{max-width:1320px;margin:0 auto;padding:20px max(3vw,12px) 80px}
+.lead{margin:0 0 16px;color:var(--mut)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px clamp(14px,2vw,22px);margin-bottom:18px}
+.card h2{font-size:19px;margin:0 0 4px}
+.card h2+p.hint{margin-top:0}
+.hint{color:var(--mut);font-size:14px;margin:4px 0 12px}
+.row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 16px;min-height:44px;font-weight:500}
+.btn:hover{border-color:var(--pri)}
+.btn.p{background:var(--priBg);border-color:var(--priBg);color:#fff;font-weight:700}
+.btn.big{font-size:18px;padding:12px 26px;min-height:52px}
+.btn.s{padding:4px 10px;min-height:36px;font-size:14px}
+.btn.d{color:var(--bad)}
+.btn:disabled{opacity:.45;cursor:default}
+input[type=text],input[type=number],input[type=time],select,textarea{border:1px solid var(--line);background:var(--card);border-radius:8px;padding:7px 9px;font-size:16px;min-height:40px}
+input[type=number]{width:4.2em;text-align:right}
+textarea{width:100%;min-height:210px;resize:vertical;line-height:1.7}
+label.ck{display:flex;gap:10px;align-items:flex-start;padding:8px 0;cursor:pointer}
+label.ck input{width:20px;height:20px;margin-top:3px;flex:none}
+.tbl{width:100%;border-collapse:collapse}
+.tbl th,.tbl td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:middle}
+.tbl th{font-size:13px;color:var(--mut);font-weight:500;white-space:nowrap}
+.wk{display:flex;gap:3px;flex-wrap:wrap}
+.wk button{width:34px;height:34px;border-radius:8px;border:1px solid var(--line);background:var(--card);font-size:14px;padding:0}
+.wk button.on{background:var(--bad);border-color:var(--bad);color:#fff}
+.wk.cl button.on{background:#555c70;border-color:#555c70}
+.sw{width:22px;height:22px;border-radius:6px;display:inline-block;vertical-align:middle;border:2px solid var(--card);box-shadow:0 0 0 1px var(--line)}
+.grid2{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px}
+@media(max-width:900px){.grid2{grid-template-columns:minmax(0,1fr)}}
+.methods{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:10px;margin-bottom:14px}
+.methods label{border:2px solid var(--line);border-radius:12px;padding:12px 14px;cursor:pointer;display:block}
+.methods label:has(input:checked){border-color:var(--pri);background:var(--zone)}
+.methods input{margin-right:8px;width:18px;height:18px;vertical-align:-3px}
+.methods b{font-size:15.5px}
+.methods span{display:block;font-size:13.5px;color:var(--mut);margin-top:4px}
+.minical{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:4px;max-width:460px}
+.minical .h{font-size:12px;text-align:center;color:var(--mut)}
+.minical button{aspect-ratio:1/1;border:1px solid var(--line);border-radius:8px;background:var(--card);font-family:"Space Grotesk";font-size:15px;padding:0;line-height:1.1;min-height:40px}
+.minical button small{display:block;font-size:9px;font-family:"Noto Sans JP";color:var(--sun);overflow:hidden;white-space:nowrap}
+.minical button.x{background:repeating-linear-gradient(135deg,var(--zone) 0 6px,transparent 6px 12px);color:var(--mut);text-decoration:line-through}
+.su{color:var(--sun)}.sa{color:var(--sat)}
+.banner{background:var(--zone);border:1px dashed var(--pri);border-radius:12px;padding:10px 14px;margin-bottom:16px;display:flex;gap:12px;align-items:center;flex-wrap:wrap;font-size:14.5px}
+.banner span{flex:1 1 260px}
+/* preview */
+.pv{border-top:1px solid var(--line);padding:12px 0}
+.pv h3{font-size:16px;margin:0 0 6px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.tags{display:flex;flex-wrap:wrap;gap:6px}
+.tag{border:1px solid var(--line);border-radius:999px;padding:3px 10px;font-size:14px;background:var(--card);white-space:nowrap}
+.tag.w{border-color:var(--pri);color:var(--pri)}
+.tag.o{border-color:var(--bad);color:var(--bad);background:var(--badBg)}
+.skip{font-size:13.5px;color:var(--warn);margin-top:6px}
+/* request grid */
+.scroll{overflow-x:auto}
+.rg{border-collapse:separate;border-spacing:0;font-size:13px}
+.rg th,.rg td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;padding:0;min-width:34px;height:38px}
+.rg th{font-weight:500;background:var(--zone);position:sticky;top:0}
+.rg th.nm,.rg td.nm{position:sticky;left:0;background:var(--card);z-index:2;text-align:left;padding:0 8px;min-width:120px;white-space:nowrap;font-size:14px}
+.rg th.nm{background:var(--zone);z-index:3}
+.rg td.c button{width:100%;height:38px;border:0;background:none;font-size:16px;padding:0;line-height:1}
+.rg td.c button small{display:block;font-size:9.5px;color:var(--mut);font-family:"Space Grotesk"}
+.rg td.c.w{background:light-dark(#e6ecff,#1b2552)}.rg td.c.w button{color:var(--pri);font-weight:700}
+.rg td.c.o{background:var(--badBg)}.rg td.c.o button{color:var(--bad);font-weight:700}
+.rg td.cl{background:repeating-linear-gradient(135deg,var(--zone) 0 5px,transparent 5px 10px)}
+.rg .dn{font-size:14px;display:block;line-height:1.1}
+/* plan */
+.toolbar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:12px}
+.toolbar .sp{flex:1}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--card);padding:8px 14px;min-height:44px}
+.seg button[aria-pressed=true]{background:var(--zone);color:var(--pri);font-weight:700}
+.stat{display:flex;flex-wrap:wrap;gap:8px 18px;margin:0 0 12px;font-size:14.5px}
+.stat b{font-family:"Space Grotesk";font-size:20px;margin-right:3px}
+.stat .bad b{color:var(--bad)}.stat .good b{color:var(--ok)}
+.selbar{position:sticky;top:57px;z-index:15;background:var(--ink);color:var(--bg);border-radius:10px;padding:10px 14px;margin-bottom:10px;display:none;gap:10px;align-items:center;flex-wrap:wrap;font-size:14.5px}
+.selbar.on{display:flex}
+.selbar button{background:transparent;color:var(--bg);border:1px solid currentColor;border-radius:8px;padding:4px 12px;min-height:36px}
+.cal{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-top:1px solid var(--line);border-left:1px solid var(--line);background:var(--card);border-radius:4px}
+.cal .wh{text-align:center;font-size:13px;padding:6px 0;background:var(--zone);border-right:1px solid var(--line);border-bottom:1px solid var(--line);font-weight:700}
+.day{border-right:1px solid var(--line);border-bottom:1px solid var(--line);min-height:128px;padding:6px;display:flex;flex-direction:column;gap:4px}
+.day.pad{background:var(--bg)}
+.day.closed{background:repeating-linear-gradient(135deg,var(--zone) 0 7px,transparent 7px 14px)}
+.dh{display:flex;align-items:center;gap:6px}
+.dh .dn{font-size:19px;font-weight:600;line-height:1}
+.dh .wdl{display:none;font-size:13px}
+.dh .hol{font-size:11px;color:var(--sun);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.dh .ed{margin-left:auto;border:1px solid var(--line);background:var(--card);border-radius:7px;font-size:12px;padding:2px 8px;min-height:28px;color:var(--mut)}
+.cl-lbl{font-size:13px;color:var(--mut);margin:auto 0}
+.slot{border-radius:8px;padding:3px 4px 4px;background:var(--zone);min-height:32px;cursor:pointer}
+.slot .sn{font-size:11px;color:var(--mut);display:flex;justify-content:space-between;gap:4px}
+.slot .sn .sh{color:var(--bad);font-weight:700}
+.slot.short{background:var(--badBg);outline:1px dashed var(--bad)}
+.slot.tgt{outline:2px solid var(--pri)}
+.chips{display:flex;flex-wrap:wrap;gap:3px}
+.chip{--c:#1240e0;border:0;border-left:4px solid var(--c);background:color-mix(in srgb,var(--c) 16%,var(--card));border-radius:5px;padding:2px 6px;font-size:13px;line-height:1.35;white-space:nowrap;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+.chip.x{background:var(--card);outline:1px dashed color-mix(in srgb,var(--c) 70%,transparent)}
+.chip.bad{outline:2px solid var(--bad)}
+.chip.sel{background:var(--c);color:#fff;transform:translateY(-1px);box-shadow:0 3px 8px rgba(0,0,0,.25)}
+.chip[draggable]{cursor:grab}
+.legend{display:flex;flex-wrap:wrap;gap:6px 16px;font-size:13px;color:var(--mut);margin:10px 0 0}
+.legend .chip{font-size:12px}
+@media(max-width:760px){
+ .cal{grid-template-columns:minmax(0,1fr)}
+ .cal .wh,.cal .pad{display:none}
+ .day{min-height:0;flex-direction:row;flex-wrap:wrap;align-items:flex-start}
+ .dh{width:100%}.dh .wdl{display:inline}
+ .slot{flex:1 1 140px}
+ nav.steps button{flex-direction:column;gap:2px;font-size:13px}
+ .selbar{top:74px}
+}
+.sheet{border-collapse:separate;border-spacing:0;font-size:13px;background:var(--card)}
+.sheet th,.sheet td{border-right:1px solid var(--line);border-bottom:1px solid var(--line);text-align:center;padding:4px 2px;min-width:34px;white-space:nowrap}
+.sheet th{background:var(--zone);font-weight:500}
+.sheet .nm{position:sticky;left:0;background:var(--card);text-align:left;padding:4px 8px;min-width:110px;z-index:1}
+.sheet th.nm{background:var(--zone)}
+.sheet td.a{font-weight:700}
+.sheet td.off{color:var(--bad)}
+.sheet td.cl{background:repeating-linear-gradient(135deg,var(--zone) 0 5px,transparent 5px 10px)}
+.sheet td.lack{color:var(--bad);font-weight:700}
+.warns{margin:0;padding:0;list-style:none;font-size:14.5px}
+.warns li{padding:6px 0 6px 26px;border-bottom:1px solid var(--line);position:relative}
+.warns li::before{content:"!";position:absolute;left:0;top:7px;width:18px;height:18px;border-radius:50%;background:var(--bad);color:#fff;font-size:12px;text-align:center;line-height:18px;font-weight:700}
+.warns li.i::before{content:"i";background:var(--mut)}
+details summary{cursor:pointer;font-weight:700;padding:6px 0}
+.ok{color:var(--ok)}.ng{color:var(--bad)}
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(5,8,20,.55);display:none;align-items:center;justify-content:center;z-index:50;padding:16px}
+.modal.on{display:flex}
+.panel{background:var(--card);border-radius:16px;max-width:560px;width:100%;max-height:90vh;overflow:auto;padding:20px}
+.panel h3{margin:0 0 4px;font-size:20px}
+.mslot{border:1px solid var(--line);border-radius:12px;padding:10px 12px;margin-top:12px}
+.mslot .top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.mslot .top b{font-size:16px}
+.need{display:inline-flex;align-items:center;gap:4px;margin-left:auto;font-size:14px}
+.need button{width:36px;height:36px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.mlist{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0}
+.mlist .chip{font-size:14px;padding:4px 4px 4px 8px;display:inline-flex;gap:4px;align-items:center}
+.mlist .chip button{border:0;background:none;width:26px;height:26px;border-radius:50%;font-size:15px;line-height:1}
+.mslot select{width:100%}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:var(--ink);color:var(--bg);padding:10px 18px;border-radius:10px;font-size:15px;opacity:0;pointer-events:none;transition:opacity .2s;z-index:60;max-width:92vw}
+#toast.on{opacity:1}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+@media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-size:13px;color:var(--mut)}.stack td:empty{display:none}}
+@media print{@page{size:A4 landscape;margin:8mm}header,nav.steps,.toolbar,.banner,.legend,.noprint,.stat,.selbar,#v-plan>.grid2,#v-plan>.hint{display:none!important}body{background:#fff}main{padding:0;max-width:none}.kinWrap{border:0;padding:0;overflow:visible}.kin{font-size:9px}}
+.kinWrap{background:#fff;color:#111;color-scheme:light;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
+.kinHead{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;margin-bottom:8px}
+.kinHead b{font-size:18px}.kinHead span{font-size:13px}
+.kin{border-collapse:collapse;font-size:12px;background:#fff;color:#111}
+.kin th,.kin td{border:1px solid #444;text-align:center;padding:0 1px;min-width:30px;height:28px}
+.kin thead th{font-weight:500}
+.kin .nm{min-width:108px;text-align:center;padding:0 6px;white-space:nowrap;font-weight:500;position:sticky;left:0;background:#fff;z-index:1}
+.kin td.mm{font-size:10.5px;line-height:1.15;height:40px;word-break:break-all;cursor:text;min-width:30px;max-width:40px}
+.kin td.mm:focus{outline:2px solid #1240e0;outline-offset:-2px;background:#fff!important}
+.kin tr.rng td{height:20px;padding:1px 0}
+.kin tr.rng td.bar{border-left:1px solid #444;border-right:1px solid #444}
+.kin .bar span{display:block;border-radius:3px;font-size:10.5px;line-height:18px;padding:0 4px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.kin .bar button{border:0;background:none;font-size:11px;padding:0 2px;cursor:pointer}
+.kin td.st{cursor:pointer;font-weight:700;font-size:13px}
+.kin td.st:hover{outline:2px solid #1240e0;outline-offset:-2px}
+.kin td.st.off{color:#c81e28;font-weight:400;font-size:11px}
+.kin tr.sep>*{border-top:3px double #111}
+.kin tr.memoEnd>*{border-bottom:2.5px solid #111}
+.kin tr.tot td,.kin tr.tot th{font-size:11.5px}
+.kin td.lack{color:#c81e28;font-weight:700}
+.kin .wkd{font-size:12px}
+.drop{border:2px dashed var(--line);border-radius:12px;padding:10px 12px;margin-top:10px}
+.drop.on{border-color:var(--pri);background:var(--zone)}
+.dropIn{display:flex;flex-wrap:wrap;gap:6px 10px;align-items:center;font-size:14px}.dropIn span{color:var(--mut);font-size:13.5px}
+.thumbs{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.thumbs:empty{display:none}
+.th{position:relative}.th img{height:96px;border-radius:8px;border:1px solid var(--line);display:block}
+.th button{position:absolute;top:-8px;right:-8px;width:28px;height:28px;border-radius:50%;border:0;background:var(--ink);color:var(--bg)}
+.kin small.irr{display:block;font-size:9px;font-weight:400;line-height:1;letter-spacing:-.02em}
+.chip small{font-size:10px;opacity:.8}
+.rform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}
+
+/* ---- ポップなデザイン ---- */
+header{background-color:var(--sun2);color:#2e2540;padding:16px max(4vw,16px);
+ background-image:radial-gradient(circle at 12% 30%,#fff7 0 6px,transparent 7px),radial-gradient(circle at 38% 80%,#ff5c8a 0 5px,transparent 6px),radial-gradient(circle at 58% 22%,#2ec4a6 0 6px,transparent 7px),radial-gradient(circle at 72% 75%,#4cb8ff 0 4px,transparent 5px),radial-gradient(circle at 90% 30%,#fff9 0 8px,transparent 9px),radial-gradient(circle at 26% 12%,#4cb8ff 0 3px,transparent 4px);
+ border-bottom:3px solid #2e2540}
+header h1{font-size:26px;font-weight:800;display:flex;align-items:center;gap:10px;letter-spacing:.04em}
+.mascot{width:44px;height:44px;flex:none;transform:rotate(-6deg)}
+@media(prefers-reduced-motion:no-preference){.mascot{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:rotate(4deg) translateY(-3px)}}}
+.mon b{font-family:"M PLUS Rounded 1c";font-weight:800;color:#2e2540}
+.mon button{background:#fff;border:2.5px solid #2e2540;color:#2e2540;border-radius:50%;box-shadow:0 3px 0 #2e2540}
+.mon button:active{transform:translateY(2px);box-shadow:0 1px 0 #2e2540}
+#saveLbl{background:#fff;border:2px solid #2e2540;border-radius:999px;padding:3px 12px;font-size:12.5px;opacity:1;font-weight:700}
+nav.steps{background:var(--card);border-bottom:2px solid var(--line);gap:8px;padding:8px max(2vw,8px)}
+nav.steps button{border-radius:999px;border:2.5px solid transparent;min-height:52px}
+nav.steps button .n{width:30px;height:30px;font-family:"M PLUS Rounded 1c";font-weight:800;color:#fff}
+nav.steps button:nth-child(1) .n{background:var(--mint)}nav.steps button:nth-child(2) .n{background:var(--priBg)}nav.steps button:nth-child(3) .n{background:var(--sky)}
+nav.steps button[aria-selected=true]{border-color:var(--ink);background:var(--zone);border-bottom-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+nav.steps button[aria-selected=true] .n{background:var(--priBg)}
+nav.steps button:nth-child(1)[aria-selected=true] .n{background:var(--mint)}nav.steps button:nth-child(3)[aria-selected=true] .n{background:var(--sky)}
+.card{border:2.5px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line)}
+.card h2{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+.card h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--priBg);box-shadow:16px 0 0 -2px var(--sun2),30px 0 0 -4px var(--mint);margin-right:26px;flex:none}
+.btn{border:2.5px solid var(--line);border-radius:999px;font-weight:700;padding:9px 18px;transition:transform .08s}
+.btn:hover{border-color:var(--pri)}
+.btn:active{transform:translateY(2px)}
+.btn.p{background:var(--priBg);border-color:var(--priBg);color:#fff;box-shadow:0 4px 0 var(--priSh)}
+.btn.p:active{box-shadow:0 1px 0 var(--priSh)}
+.btn.big{font-size:18px;padding:12px 30px}
+input[type=text],input[type=number],input[type=time],select,textarea{border:2px solid var(--line);border-radius:12px}
+textarea{border-radius:16px;background:light-dark(#fffdf8,#2a2142)}
+.methods label{border:2.5px solid var(--line);border-radius:18px}
+.methods label:has(input:checked){border-color:var(--pri);background:light-dark(#ffeef4,#43284a);box-shadow:0 4px 0 var(--pri)}
+.methods input{accent-color:var(--priBg)}
+label.ck input{accent-color:var(--priBg)}
+.wk button{border-radius:50%;border-width:2px;font-weight:700}
+.wk button.on{background:var(--priBg);border-color:var(--priBg)}
+.wk.cl button.on{background:#8a7fa0;border-color:#8a7fa0}
+.minical button{border-radius:12px;border-width:2px;font-family:"M PLUS Rounded 1c";font-weight:700}
+.banner{border:2.5px dashed var(--priBg);border-radius:18px;background:light-dark(#fff0f5,#3b2440)}
+.seg{border:2.5px solid var(--line);border-radius:999px}
+.seg button[aria-pressed=true]{background:var(--sun2);color:#2e2540;font-weight:800}
+.cal{border:2.5px solid var(--line);border-radius:20px;overflow:hidden}
+.cal .wh{background:var(--zone);font-weight:800}
+.dh .dn{font-size:20px}
+.dh .ed{border-radius:999px;border-width:2px}
+.slot{border-radius:12px;background:light-dark(#fff6e3,#33284d)}
+.slot.short{background:var(--badBg);outline:2px dashed var(--bad)}
+.chip{border:0;border-radius:999px;padding:2px 9px 2px 7px;background:color-mix(in srgb,var(--c) 22%,var(--card));font-weight:700;display:inline-flex;align-items:center;gap:4px}
+.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+.chip.x{outline:2px dashed color-mix(in srgb,var(--c) 60%,transparent)}
+.chip.sel{background:var(--c);color:#fff}.chip.sel::before{background:#fff}
+.mlist .chip{padding:3px 4px 3px 9px}
+.selbar{border-radius:999px;padding:10px 18px}
+.selbar button{border-radius:999px}
+.stat>span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px}
+.stat b{font-family:"M PLUS Rounded 1c";font-weight:800}
+.tag{border-width:2px;font-weight:700}
+.rg{border-radius:14px}
+.rg th{background:var(--zone)}
+.rg td.c.w{background:light-dark(#e3f7f2,#1f3d3a)}.rg td.c.w button{color:var(--ok)}
+.drop{border:2.5px dashed var(--mint);border-radius:18px;background:light-dark(#f2fcf9,#223a3a)}
+.th img{border-radius:12px;border-width:2px}
+.panel{border-radius:24px;border:2.5px solid var(--line)}
+.mslot{border:2px solid var(--line);border-radius:16px}
+.need button{border-radius:50%;border-width:2px;font-weight:800}
+#toast{border-radius:999px;background:#2e2540;color:#fff;font-weight:700;padding:12px 22px;box-shadow:0 6px 18px rgba(46,37,64,.25)}
+.warns li::before{background:var(--priBg)}
+.kinWrap{border:2.5px solid var(--line);border-radius:20px}
+.sw{border-radius:50%}
+</style>
+<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+</head>
+<body>
+<a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;margin:10px 16px 2px;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700;font-size:14px;color:#7a6f8f;text-decoration:none">← 田村の部屋へもどる</a>
+<header>
+  <h1><svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="9" fill="#fff" stroke="#2e2540" stroke-width="2.5"/><path d="M5 18a9 9 0 0 1 9-9h20a9 9 0 0 1 9 9v2H5z" fill="#ff5c8a" stroke="#2e2540" stroke-width="2.5"/><rect x="14" y="4" width="4" height="10" rx="2" fill="#2e2540"/><rect x="30" y="4" width="4" height="10" rx="2" fill="#2e2540"/><circle cx="18" cy="29" r="2.6" fill="#2e2540"/><circle cx="30" cy="29" r="2.6" fill="#2e2540"/><path d="M19.5 34.5q4.5 4 9 0" fill="none" stroke="#2e2540" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="34" r="2.8" fill="#ffb3c7"/><circle cx="35" cy="34" r="2.8" fill="#ffb3c7"/></svg>シフト自動作成</h1>
+  <div class="mon"><button data-act="mprev" aria-label="前の月">◀</button><b id="monLbl" class="num">----年--月</b><button data-act="mnext" aria-label="次の月">▶</button></div>
+  <span id="saveLbl">読み込み中…</span>
+</header>
+<nav class="steps" role="tablist">
+  <button role="tab" data-act="tab" data-v="set" aria-selected="false"><span class="n">1</span>設定</button>
+  <button role="tab" data-act="tab" data-v="req" aria-selected="false"><span class="n">2</span>シフト希望を入れる</button>
+  <button role="tab" data-act="tab" data-v="plan" aria-selected="false"><span class="n">3</span>シフト表をつくる</button>
+</nav>
+<main>
+  <div id="demo"></div>
+  <section id="v-set" hidden></section>
+  <section id="v-req" hidden></section>
+  <section id="v-plan" hidden></section>
+</main>
+<div class="modal" id="dlg" role="dialog" aria-modal="true"><div class="panel" id="dlgIn"></div></div>
+<div id="toast" role="status"></div>
+<script>
+{
+const $=s=>document.querySelector(s);
+const p2=n=>String(n).padStart(2,'0');
+const esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const WD='日月火水木金土'.split('');
+const COLORS=['#1240e0','#e0452b','#0a8f6a','#9b4fd1','#d88a00','#1592ad','#d6336c','#6b7a0c','#8a5a2b','#4a5568','#0f766e','#b45309'];
+const LS='shiftTool.v1';
+const uid=()=>Math.random().toString(36).slice(2,9);
+const METHODS=[
+ {id:'evenDays',t:'勤務日数をそろえる（均等）',d:'希望が重なったら、その月の出勤日数が少ない人から入れます。みんなの出勤日数が近くなります。'},
+ {id:'evenRate',t:'希望の通り方をそろえる',d:'出した希望のうち、通った割合が低い人から入れます。希望日数が人によってちがう時に公平です。'},
+ {id:'priority',t:'優先順位で決める',d:'従業員ごとの優先度（★）が高い人から入れます。同じ★なら出勤日数が少ない人を先に。'},
+ {id:'first',t:'先に出した人を優先（先着順）',d:'希望を早く出した人（受付順が早い人）から入れます。'},
+ {id:'rotation',t:'外れた回数で交代（ローテーション）',d:'希望が重なって外れた回数が多い人を、次は優先します。前月までの回数も引き継げます。'},
+ {id:'random',t:'抽選',d:'重なったら抽選で決めます。「抽選をやり直す」で別の結果にできます。'}];
+
+/* ---------- 日付 ---------- */
+function jpHol(y){const h={},k=(m,d)=>`${y}-${p2(m)}-${p2(d)}`;
+ [[1,1,'元日'],[2,11,'建国記念の日'],[2,23,'天皇誕生日'],[4,29,'昭和の日'],[5,3,'憲法記念日'],[5,4,'みどりの日'],[5,5,'こどもの日'],[8,11,'山の日'],[11,3,'文化の日'],[11,23,'勤労感謝の日']].forEach(([m,d,n])=>h[k(m,d)]=n);
+ const nm=(m,n)=>{const f=new Date(y,m-1,1).getDay();return 1+((8-f)%7)+(n-1)*7};
+ h[k(1,nm(1,2))]='成人の日';h[k(7,nm(7,3))]='海の日';h[k(9,nm(9,3))]='敬老の日';h[k(10,nm(10,2))]='スポーツの日';
+ const b=y-1980,q=Math.floor(b/4);h[k(3,Math.floor(20.8431+0.242194*b)-q)]='春分の日';h[k(9,Math.floor(23.2488+0.242194*b)-q)]='秋分の日';
+ for(let m=1;m<=12;m++){const n=new Date(y,m,0).getDate();for(let d=2;d<n;d++){if(!h[k(m,d)]&&h[k(m,d-1)]&&h[k(m,d+1)]&&new Date(y,m-1,d).getDay()!==0)h[k(m,d)]='国民の休日'}}
+ Object.keys(h).sort().forEach(key=>{const[Y,M,D]=key.split('-').map(Number);if(new Date(Y,M-1,D).getDay()===0){const dt=new Date(Y,M-1,D+1);const kk=()=>`${dt.getFullYear()}-${p2(dt.getMonth()+1)}-${p2(dt.getDate())}`;while(h[kk()])dt.setDate(dt.getDate()+1);h[kk()]='振替休日'}});
+ return h}
+const holCache={};
+const ymParts=()=>S.ym.split('-').map(Number);
+const nDays=()=>{const[y,m]=ymParts();return new Date(y,m,0).getDate()};
+const wdOf=d=>{const[y,m]=ymParts();return new Date(y,m-1,d).getDay()};
+const holOf=d=>{const[y,m]=ymParts();holCache[y]||=jpHol(y);return holCache[y][`${y}-${p2(m)}-${p2(d)}`]||''};
+const dLabel=d=>{const[,m]=ymParts();return `${m}/${d}(${WD[wdOf(d)]})`};
+const days=()=>Array.from({length:nDays()},(_,i)=>i+1);
+const toMin=t=>{if(!t)return null;const[h,m]=t.split(':').map(Number);return h*60+(m||0)};
+
+/* ---------- 状態 ---------- */
+let S=null,demo=false;
+function nextYM(){const t=new Date();const d=new Date(t.getFullYear(),t.getMonth()+1,1);return `${d.getFullYear()}-${p2(d.getMonth()+1)}`}
+function blank(){return{v:1,at:0,ym:nextYM(),tab:'set',view:'cal',emps:[],shifts:[{id:uid(),name:'早番',start:'09:00',end:'15:00',need:[2,2,2,2,2,2,2,2]},{id:uid(),name:'遅番',start:'15:00',end:'21:00',need:[2,2,2,2,2,2,2,2]}],
+ closedW:[],holClosed:false,holShift:false,sheet:sheetDef(),events:[],rules:{method:'evenDays',blank:'fill',respectOff:true,partial:true,minFirst:true},carry:{},months:{}}}
+function sheetDef(){return{title:'',wareki:true,legend:'',mark:'shift',showOff:true,showIrr:true,colors:{we:'#f4c8de',closed:'#a3a3a3',hol:'#8fbbe8'},rows:[{id:uid(),name:'団体予約'},{id:uid(),name:'WS受付関連'},{id:uid(),name:'イベントなど'}]}}
+function fixS(){if(S.shifts?.length===1){const sh=S.shifts[0];if(sh.mark==null||sh.mark===''||sh.mark===(sh.name||'').slice(0,1))sh.mark='◯'}S.events||=[];if(S.sheet&&S.sheet.showIrr==null)S.sheet.showIrr=true;S.sheet||=sheetDef();S.sheet.colors||=sheetDef().colors;S.sheet.rows||=[];S.emps.forEach(e=>{e.ng||=[]})}
+function M(){return S.months[S.ym]||={reqs:{},plan:{},needOv:{},closedD:{},seq:0,seed:1,lost:{},reasons:{},ran:0}}
+const R=()=>S.rules;
+const emp=id=>S.emps.find(e=>e.id===id);
+const isClosed=d=>{const o=M().closedD[d];if(o===true)return true;if(o===false)return false;if(S.holClosed&&holOf(d))return true;if(S.holShift&&!S.holClosed){if(holOf(d)&&S.closedW.includes(wdOf(d)))return false;if(!holOf(d)){let p=d-1;while(p>=1&&holOf(p)){if(S.closedW.includes(wdOf(p)))return true;p--}}}return S.closedW.includes(wdOf(d))};
+const need=(d,sh)=>{if(isClosed(d))return 0;const ov=M().needOv[d]?.[sh.id];if(ov!=null)return ov;const i=holOf(d)?7:wdOf(d);return +(sh.need[i]??sh.need[wdOf(d)]??0)};
+const req=(e,d)=>M().reqs[e.id]?.items?.[d]||null;
+const st=(e,d)=>req(e,d)?.t||'';
+function fits(r,sh){if(!r)return true;if(r.sh)return r.sh===sh.id;if(!r.s&&!r.e)return true;
+ let a=toMin(sh.start),b=toMin(sh.end);if(b<=a)b+=1440;const s=r.s?toMin(r.s):0;let e=r.e?toMin(r.e):2880;if(r.s&&r.e&&e<=s)e+=1440;
+ return R().partial?(a<e&&b>s):(a>=s&&b<=e)}
+const shAbbr=sh=>(sh.mark!=null&&sh.mark!==''?sh.mark:S.shifts.length===1?'◯':(sh.name||'?').slice(0,1));
+function evDays(ev){const D=days();if(ev.kind==='day')return D.filter(d=>d===+ev.day);const hits=D.filter(d=>wdOf(d)===+ev.w);return ev.n==='last'?hits.slice(-1):hits.filter((d,i)=>i+1===+ev.n)}
+function evOn(d){return(S.events||[]).filter(ev=>ev.name&&evDays(ev).includes(d))}
+function effT(e,d,sh){const r=req(e,d);let s0=sh.start,e0=sh.end;if(r&&r.t==='w'&&(r.s||r.e)){s0=r.s||sh.start;e0=r.e||sh.end}return{s:s0,e:e0,irr:s0!==sh.start||e0!==sh.end}}
+const hm=t=>(t||'').replace(/^0(?=\d)/,'');
+function eventLookup(grp){const t=norm(grp);const m=t.match(/([一-龥ぁ-んァ-ヶーA-Za-z0-9]+?)(?:のある日|がある日|の日|の時|のとき|日)(?:のみ|だけ|は|も|に|で|$)/);if(!m)return null;
+ const full=m[1].replace(/^(来月|今月|毎月|次の|月の)/,'');const kws=[full,...full.split('の').reverse()].map(x=>x.trim()).filter(x=>x.length>=1&&!/^\d+$/.test(x));if(!kws.length)return null;
+ const mo=M(),hit=new Set();
+ for(const kw of kws){
+  (S.events||[]).forEach(ev=>{if(ev.name&&(ev.name.includes(kw)||(ev.name.length>=2&&kw.includes(ev.name))))evDays(ev).forEach(d=>hit.add(d))});
+  for(const row of Object.values(mo.memo||{}))for(const[d,tx]of Object.entries(row))if(tx&&String(tx).includes(kw))hit.add(+d);
+  (mo.ranges||[]).forEach(x=>{if(x.text.includes(kw))for(let d=x.from;d<=x.to;d++)hit.add(d)});
+  if(hit.size)break}
+ return{kw:kws[0],days:[...hit].filter(d=>d>=1&&d<=nDays()).sort((a,b)=>a-b)}}
+const shiftsSorted=()=>S.shifts.slice().sort((a,b)=>toMin(a.start)-toMin(b.start));
+
+/* ---------- 保存 ---------- */
+let db=null,dbUid=null,saveT=null,saving=false,dirty=false,lsOK=true;
+const saveLbl=t=>{$('#saveLbl').textContent=t};
+function save(){S.at=Date.now();try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){lsOK=false}dirty=true;clearTimeout(saveT);saveLbl('保存中…');saveT=setTimeout(flush,1200)}
+async function flush(){if(!db||!dbUid){saveLbl(lsOK?'このブラウザに保存しました':'保存できません（閉じると消えます）');return}
+ if(saving){clearTimeout(saveT);saveT=setTimeout(flush,800);return}
+ saving=true;dirty=false;
+ try{await db.doc(`data/users/${dbUid}/shift`).set({json:JSON.stringify(S),at:S.at});saveLbl('保存しました')}catch(e){saveLbl(lsOK?'このブラウザに保存しました':'保存に失敗しました')}
+ saving=false;if(dirty)flush()}
+function toast(t){const el=$('#toast');el.textContent=t;el.classList.add('on');clearTimeout(toast.t);toast.t=setTimeout(()=>el.classList.remove('on'),2600)}
+
+/* ---------- LINE文面の読み取り ---------- */
+const OFF=/休|やす|×|✕|❌|ｘ|NG|ng|無理|むり|ムリ|不可|出れな|出られな|入れな|はいれな|行けな|いけな|ダメ|だめ|用事|予定あり|予定が/;
+const WORK=/OK|ok|Ok|オッケ|○|〇|◯|⭕|出れ|出られ|入れ|はいれ|大丈夫|可能|いけ|行け|出勤|希望|お願い/;
+const ALL=/いつでも|全部|全日|毎日|どの日も|何日でも|全て|すべて/;
+const EXC=/以外|除いて|除く|のぞいて/;
+const TK='\\d{1,2}(?::\\d{2}|時(?:半|\\d{1,2}分)?)?';
+function tm(t){const m=t.match(/(\d{1,2})(?::(\d{2})|時(?:(半)|(\d{1,2})分)?)?/);if(!m)return null;const h=+m[1];if(h>30)return null;return `${p2(h)}:${p2(m[2]?+m[2]:m[3]?30:m[4]?+m[4]:0)}`}
+const norm=s=>s.replace(/[０-９Ａ-Ｚａ-ｚ：／，．＆]/g,c=>String.fromCharCode(c.charCodeAt(0)-0xFEE0)).replace(/　/g,' ')
+ .replace(/[～〜~―−‐－]/g,'~').replace(/(\d|時|半|分)\s*[ーｰ\-]\s*(?=\d)/g,'$1~').replace(/[（(][月火水木金土日祝・\s]+[)）]/g,' ');
+const nsp=s=>s.replace(/\s+/g,'');
+function findEmp(str){const t=nsp(str);if(t.length<2)return null;let best=null;
+ for(const e of S.emps){const full=nsp(e.name),sur=e.name.trim().split(/\s+/)[0];
+  if(t.includes(full)||(t.length>=2&&full.includes(t))||(sur.length>=2&&t.includes(sur))){if(!best||full.length>nsp(best.name).length)best=e}}
+ return best}
+function nameLine(line){for(const e of S.emps.slice().sort((a,b)=>nsp(b.name).length-nsp(a.name).length)){
+  for(const c of [nsp(e.name),e.name.trim().split(/\s+/)[0]]){if(c.length<1)continue;const t=nsp(line);
+   const m=t.match(new RegExp('^[【\\[]?'+c.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')+'[】\\]]?(です|より|さん)?([:：])?'));
+   if(m){const rest=t.slice(m[0].length);if(!rest||/^(です|より|さん)?[。!！]*$/.test(rest))return{e,rest:''};if(m[2]||/^[【\[]/.test(t))return{e,rest:line.replace(/^[^:：】\]]*[:：】\]]/,'').trim()}}}}
+ return null}
+function splitGroups(line){const parts=line.split(/[。！!？?]|[、,，]|\s{2,}/).map(s=>s.trim()).filter(Boolean);const g=[];let buf='';
+ for(const p of parts){buf=buf?buf+'、'+p:p;const t=norm(p);if(OFF.test(t)||WORK.test(t)||ALL.test(t)||/[:時]/.test(t)||EXC.test(t)){g.push(buf);buf=''}}
+ if(buf)g.push(buf);return g}
+function parseGroup(raw,nd,tmon){
+ let g=norm(raw);const r={dates:new Set(),s:null,e:null,sh:null,all:false,exc:false,status:null,wds:new Set(),skip:''};
+ r.status=OFF.test(g)?'o':(WORK.test(g)?'w':null);
+ r.all=ALL.test(g);r.exc=EXC.test(g);
+ const hasDateMark=/\d\s*日|\d\/\d|\d月\d/.test(g);
+ // 時間
+ g=g.replace(new RegExp(`(?<![\\d\\/月])(${TK})\\s*(?:~|から)\\s*(${TK})(?![\\d日\\/月])\\s*(?:まで)?`,'g'),(m,a,b)=>{
+   if(/[:時]/.test(a+b)||hasDateMark){r.s=tm(a);r.e=tm(b);if(r.s&&r.e&&toMin(r.e)<=toMin(r.s)&&toMin(r.e)<=12*60&&!/[:時]/.test(b)){r.e=p2(+r.e.slice(0,2)+12)+r.e.slice(2)}return ' '}return m});
+ g=g.replace(new RegExp(`(?<![\\d\\/月])(\\d{1,2}(?::\\d{2}|時(?:半|\\d{1,2}分)?))\\s*(から|~|以降|以後|〜)`,'g'),(m,a)=>{r.s=tm(a);return ' '});
+ g=g.replace(new RegExp(`(?<![\\d\\/月])(\\d{1,2}(?::\\d{2}|時(?:半|\\d{1,2}分)?))\\s*まで`,'g'),(m,a)=>{r.e=tm(a);return ' '});
+ g=g.replace(/(?<![\d\/月])(\d{1,2}(?::\d{2}|時(?:半|\d{1,2}分)?))(?!\s*日)/g,(m,a)=>{if(/[:時]/.test(a)){if(!r.s)r.s=tm(a);return ' '}return m});
+ if(/終日|一日中|1日中|通し|フル/.test(g)){r.s=r.e=null}
+ const add=(mo,d)=>{if(mo&&+mo!==tmon){r.skip='対象月以外の日付';return}d=+d;if(d>=1&&d<=nd)r.dates.add(d)};
+ const addR=(m1,a,m2,b)=>{if((m1&&+m1!==tmon)||(m2&&+m2!==tmon)){r.skip='対象月以外の日付';return}for(let d=+a;d<=+b;d++)add(0,d)};
+ g=g.replace(/(\d{1,2})\/(\d{1,2})\s*~\s*(?:(\d{1,2})\/)?(\d{1,2})/g,(m,a,b,c,d)=>{addR(a,b,c||a,d);return ' '});
+ g=g.replace(/(?:(\d{1,2})月)?(\d{1,2})日?\s*~\s*(?:(\d{1,2})月)?(\d{1,2})日/g,(m,a,b,c,d)=>{addR(a,b,c||a,d);return ' '});
+ g=g.replace(/(\d{1,2}(?:\s*[,、・と&]\s*\d{1,2})+)\s*日/g,(m,a)=>{a.split(/[^\d]+/).filter(Boolean).forEach(x=>add(0,x));return ' '});
+ g=g.replace(/(\d{1,2})\/(\d{1,2})/g,(m,a,b)=>{add(a,b);return ' '});
+ g=g.replace(/(?:(\d{1,2})月)?(\d{1,2})日(?!曜)/g,(m,a,b)=>{add(a,b);return ' '});
+ if(!r.dates.size){
+  g=g.replace(/(?<![\d:])(\d{1,2})\s*~\s*(\d{1,2})(?![\d:])/g,(m,a,b)=>{addR(0,a,0,b);return ' '});
+  g=g.replace(/(?<![\d:])(\d{1,2}(?:\s*[,、・]\s*\d{1,2})+)(?![\d:])/g,(m,a)=>{a.split(/[^\d]+/).filter(Boolean).forEach(x=>add(0,x));return ' '});
+  g=g.replace(/(?<![\d:\/])(\d{1,2})\s*(?=は|も|が|の|休|OK|ok|○|×|NG|お休)/g,(m,a)=>{add(0,a);return ' '});
+ }
+ // 曜日
+ if(/平日/.test(g))[1,2,3,4,5].forEach(w=>r.wds.add(w));
+ if(/週末|土日/.test(g)){r.wds.add(0);r.wds.add(6)}
+ for(const m of g.matchAll(/((?:[月火水木金土日][・、,と]?)+)曜/g))for(const c of m[1])if(WD.includes(c))r.wds.add(WD.indexOf(c));
+ if(/祝/.test(g)&&!/祝日以外/.test(g))r.hol=true;
+ // 枠名
+ if(!r.s&&!r.e){const ss=shiftsSorted();for(const sh of ss)if(sh.name&&raw.includes(sh.name))r.sh=sh.id;
+  if(!r.sh&&ss.length>1){if(/朝|午前|早/.test(g))r.sh=ss[0].id;else if(/夜|夕方|午後|遅|夕/.test(g))r.sh=ss[ss.length-1].id}}
+ return r}
+function parseText(text,forced){
+ const[,tmon]=ymParts(),nd=nDays();const out={},skipped=[];let cur=forced||null,ctx='w';let lastNoTime=null;
+ const put=(eid,d,it)=>{(out[eid]||={})[d]=it};const small={};
+ for(let line of text.split(/\r?\n/)){
+  line=line.trim();if(!line)continue;
+  if(/^\d{4}[\/.年]\d{1,2}[\/.月]\d{1,2}/.test(line)&&line.length<24)continue;
+  const ex=line.match(/^\d{1,2}:\d{2}\t([^\t]+)\t(.*)$/);
+  if(ex){if(!forced){const e=findEmp(ex[1]);cur=e?e.id:'?'+ex[1];ctx='w';lastNoTime=null}line=ex[2].trim().replace(/^"|"$/g,'');if(!line)continue}
+  else if(!forced){const nl=nameLine(line);if(nl){cur=nl.e.id;ctx='w';lastNoTime=null;if(!nl.rest)continue;line=nl.rest}}
+  for(const grp of splitGroups(line)){
+   const r=parseGroup(grp,nd,tmon);
+   let ds=[...r.dates];
+   if(r.wds.size||r.hol)days().forEach(d=>{if((r.wds.has(wdOf(d))||(r.hol&&holOf(d)))&&!ds.includes(d)&&!(isClosed(d)&&(r.status||ctx)!=='o'))ds.push(d)});
+   let viaEv=false;
+   if(!ds.length&&!r.all){const ev=eventLookup(grp);if(ev){if(ev.days.length){ds=ev.days;viaEv=true}else{skipped.push({line:grp,why:`「${ev.kw}」の日が見つかりません。設定の「毎月の予定」か、勤務表のメモ行に「${ev.kw}」を入れてください`});continue}}}
+   if(!ds.length&&!r.all){
+    if((r.s||r.e||r.sh)&&lastNoTime){lastNoTime.forEach(it=>{it.s=r.s;it.e=r.e;it.sh=r.sh});lastNoTime=null;continue}
+    if(r.status&&!/\d/.test(norm(grp))){ctx=r.status;continue}
+    if(/\d/.test(norm(grp))||r.skip)skipped.push({line:grp,why:r.skip||'日付が読み取れませんでした'});
+    continue}
+   if(!cur||String(cur).startsWith('?')){skipped.push({line:grp,why:cur?`「${cur.slice(1)}」は従業員に登録されていません`:'誰の希望か分かりません（上で名前を選んでください）'});continue}
+   if(viaEv||ds.length<=3)(small[cur]??=true);if(!viaEv&&ds.length>3)small[cur]=false;
+   let status=r.status||ctx;const its=[];
+   if(r.all&&!ds.length){
+    if(r.exc){days().forEach(d=>{if(!out[cur]?.[d]&&!isClosed(d))put(cur,d,{t:status==='o'?'o':'w',s:r.s,e:r.e,sh:r.sh})})}
+    else days().forEach(d=>{if(!isClosed(d)){const it={t:status,s:r.s,e:r.e,sh:r.sh};put(cur,d,it);its.push(it)}});
+   }else if(r.exc){
+    const opp=status==='o'?'w':'o';ds.forEach(d=>put(cur,d,{t:opp}));
+    days().forEach(d=>{if(!ds.includes(d)&&!isClosed(d)&&!out[cur]?.[d])put(cur,d,{t:status,s:r.s,e:r.e,sh:r.sh})});
+   }else ds.forEach(d=>{const it={t:status,s:r.s,e:r.e,sh:r.sh};put(cur,d,it);its.push(it)});
+   lastNoTime=(!r.s&&!r.e&&!r.sh&&status==='w')?its:null;
+  }
+ }
+  for(const k of Object.keys(out))if(Object.keys(out[k]).length>5)small[k]=false;
+ return{out,skipped,small}}
+function pvDefaults(){pvReplace={};for(const eid of Object.keys(parsed.out))pvReplace[eid]=!parsed.small?.[eid]&&Object.keys(parsed.out[eid]).length>5;pvPlan=Object.keys(M().plan).length>0}
+
+/* ---------- 自動振り分け ---------- */
+function rng(seed){let a=seed>>>0||1;return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296}}
+function cmp(a,b){for(let i=0;i<a.length;i++){if(a[i]<b[i])return -1;if(a[i]>b[i])return 1}return 0}
+function inDay(plan,eid,d){return !!plan[d]&&Object.values(plan[d]).some(a=>a.includes(eid))}
+function runLen(plan,eid,d){let n=1,x=d-1;while(x>=1&&inDay(plan,eid,x)){n++;x--}x=d+1;while(inDay(plan,eid,x)){n++;x++}return n}
+function autoAssign(){
+ const mo=M(),rl=R(),E=S.emps,D=days(),SH=S.shifts,rand=rng(mo.seed*7919+3);
+ const plan={},cnt={},granted={},wanted={},lost={},reasons={},tie={};
+ E.forEach(e=>{cnt[e.id]=0;granted[e.id]=0;lost[e.id]=0;reasons[e.id]=[];tie[e.id]=rand();wanted[e.id]=D.filter(d=>st(e,d)==='w'&&!isClosed(d)).length});
+ const ok=(e,d)=>!inDay(plan,e.id,d)&&cnt[e.id]<(+e.max||99)&&runLen(plan,e.id,d)<=(+e.consec||99)&&!(e.ng||[]).includes(wdOf(d));
+ const mb=e=>(rl.minFirst&&cnt[e.id]<(+e.min||0))?0:1;
+ const key=(e,tier)=>{const c=cnt[e.id];switch(rl.method){
+  case 'evenRate':return[tier,mb(e),granted[e.id]/(wanted[e.id]||1),c,tie[e.id]];
+  case 'priority':return[tier,-(+e.pri||0),mb(e),c,tie[e.id]];
+  case 'first':return[tier,M().reqs[e.id]?.at??1e9,mb(e),c,tie[e.id]];
+  case 'rotation':return[tier,-((+S.carry[e.id]||0)+lost[e.id]),mb(e),c,tie[e.id]];
+  case 'random':return[tier,rand()];
+  default:return[tier,mb(e),c,tie[e.id]]}};
+ const cand1=(e,d,sh)=>{const s=st(e,d);if(s==='w')return fits(req(e,d),sh)?0:-1;if(s===''&&rl.blank==='ok')return 1;return -1};
+ const assign=(d,sh,e,expl)=>{plan[d][sh.id].push(e.id);cnt[e.id]++;if(expl)granted[e.id]++};
+ for(const d of D){
+  plan[d]={};SH.forEach(sh=>plan[d][sh.id]=[]);if(isClosed(d))continue;
+  const contested=new Set();
+  const order=SH.map(sh=>({sh,n:need(d,sh),c:E.filter(e=>cand1(e,d,sh)>=0).length})).sort((a,b)=>(a.c-a.n)-(b.c-b.n));
+  for(const{sh,n}of order){if(n<=0)continue;
+   const el=E.filter(e=>cand1(e,d,sh)>=0&&ok(e,d)).map(e=>({e,k:key(e,cand1(e,d,sh))})).sort((a,b)=>cmp(a.k,b.k));
+   el.slice(0,n).forEach(x=>assign(d,sh,x.e,st(x.e,d)==='w'));el.slice(n).forEach(x=>contested.add(x.e.id))}
+  for(const e of E){if(st(e,d)!=='w'||inDay(plan,e.id,d))continue;let why;
+   if(contested.has(e.id)){why='希望が重なり見送り';lost[e.id]++}
+   else if((e.ng||[]).includes(wdOf(d)))why='出られない曜日に設定';
+   else if(!SH.some(sh=>fits(req(e,d),sh)))why='希望の時間に合う枠がない';
+   else if(cnt[e.id]>=(+e.max||99))why='月の上限日数に達した';
+   else if(runLen(plan,e.id,d)>(+e.consec||99))why='連勤の上限';
+   else why='この日は必要人数0';
+   reasons[e.id].push({d,why})}
+ }
+ // 不足の補充
+ if(rl.blank!=='no'||!rl.respectOff){
+  for(const d of D){if(isClosed(d))continue;
+   for(const sh of SH){const n=need(d,sh);
+    while(plan[d][sh.id].length<n){
+     const el=E.filter(e=>{const s=st(e,d);if(!ok(e,d))return false;if(s==='')return rl.blank!=='no';if(s==='o')return !rl.respectOff;return false})
+      .map(e=>({e,k:[st(e,d)==='o'?1:0,(cnt[e.id]<(+e.min||0))?0:1,cnt[e.id],-(+e.pri||0),tie[e.id]]})).sort((a,b)=>cmp(a.k,b.k));
+     if(!el.length)break;assign(d,sh,el[0].e,false)}}}}
+ mo.plan=plan;mo.lost=lost;mo.reasons=reasons;mo.ran=Date.now()}
+
+/* ---------- チェック ---------- */
+function check(){
+ const mo=M(),plan=mo.plan,out=[],bad=new Set(),short={},cnt={};let shortN=0;
+ S.emps.forEach(e=>cnt[e.id]=0);
+ for(const d of days()){const p=plan[d]||{};const seen={};
+  for(const sh of S.shifts){const a=p[sh.id]||[];const n=need(d,sh);
+   if(isClosed(d)&&a.length)out.push({m:`${dLabel(d)} は休業日ですが ${sh.name} に人が入っています`});
+   if(a.length<n){(short[d]||={})[sh.id]=n-a.length;shortN+=n-a.length;out.push({m:`${dLabel(d)} ${sh.name} があと${n-a.length}人足りません`})}
+   for(const eid of a){const e=emp(eid);if(!e)continue;
+    if(seen[eid]){bad.add(d+'|'+eid);out.push({m:`${dLabel(d)} ${e.name}さんが同じ日に2つの枠に入っています`})}seen[eid]=1;cnt[eid]++;
+    const s=st(e,d);if(s==='o'){bad.add(d+'|'+eid);out.push({m:`${dLabel(d)} ${e.name}さんは休み希望（×）の日です`})}
+    if((e.ng||[]).includes(wdOf(d))){bad.add(d+'|'+eid);out.push({m:`${dLabel(d)} ${e.name}さんの出られない曜日です`})}
+    if(s==='w'&&!R().partial&&!fits(req(e,d),sh))out.push({m:`${dLabel(d)} ${e.name}さんの希望時間と ${sh.name} の時間がちがいます`,i:1})}}}
+ for(const e of S.emps){
+  if(e.max&&cnt[e.id]>+e.max)out.push({m:`${e.name}さんの出勤が${cnt[e.id]}日で、上限${e.max}日を超えています`});
+  if(e.min&&cnt[e.id]<+e.min)out.push({m:`${e.name}さんの出勤が${cnt[e.id]}日で、最低${e.min}日に届いていません`});
+  if(e.consec){let run=[];for(const d of [...days(),999]){if(inDay(plan,e.id,d))run.push(d);else{if(run.length>+e.consec){run.forEach(x=>bad.add(x+'|'+e.id));out.push({m:`${e.name}さんが ${dLabel(run[0])}から${run.length}連勤です（上限${e.consec}）`})}run=[]}}}}
+ return{out,bad,short,shortN,cnt}}
+
+/* ---------- 画面: 設定 ---------- */
+function vSet(){
+ const r=R();
+ $('#v-set').innerHTML=`
+ <p class="lead">最初に一度だけ設定すれば、次の月からは「2 シフト希望を入れる」から始められます。変更はすぐに自動保存されます。</p>
+ <div class="card"><h2>従業員</h2><p class="hint">優先度は「優先順位で決める」方式で使います。最低・最高日数と連勤上限は、どの方式でも守るように振り分けます。出られない曜日は赤くなります。</p>
+ <div class="scroll"><table class="tbl stack"><thead><tr><th>色</th><th>名前</th><th>優先度</th><th>月の出勤日数（最低〜最高）</th><th>連勤上限</th><th>出られない曜日</th><th>勤務表の区切り線</th><th></th></tr></thead><tbody>
+ ${S.emps.map(e=>`<tr><td><input type="color" value="${esc(e.color)}" data-emp="${e.id}" data-f="color" aria-label="色" style="width:40px;height:34px;padding:0;border:0;background:none"></td>
+ <td><input type="text" value="${esc(e.name)}" data-emp="${e.id}" data-f="name" aria-label="名前" style="width:10em"></td>
+ <td><select data-emp="${e.id}" data-f="pri" aria-label="優先度">${[5,4,3,2,1].map(n=>`<option value="${n}" ${+e.pri===n?'selected':''}>${'★'.repeat(n)}${'☆'.repeat(5-n)}</option>`).join('')}</select></td>
+ <td style="white-space:nowrap"><input type="number" min="0" max="31" value="${e.min??0}" data-emp="${e.id}" data-f="min" aria-label="最低日数"> 〜 <input type="number" min="0" max="31" value="${e.max??22}" data-emp="${e.id}" data-f="max" aria-label="最高日数"> 日</td>
+ <td style="white-space:nowrap"><input type="number" min="1" max="31" value="${e.consec??5}" data-emp="${e.id}" data-f="consec" aria-label="連勤上限"> 日まで</td>
+ <td><div class="wk">${WD.map((w,i)=>`<button data-act="eng" data-id="${e.id}" data-w="${i}" class="${(e.ng||[]).includes(i)?'on':''}" aria-pressed="${(e.ng||[]).includes(i)}">${w}</button>`).join('')}</div></td>
+ <td><label style="font-size:13px;white-space:nowrap"><input type="checkbox" data-emp="${e.id}" data-f="sep" ${e.sep?'checked':''}> この人の上に線</label></td><td><button class="btn s d" data-act="edel" data-id="${e.id}">削除</button></td></tr>`).join('')||`<tr><td colspan="8" class="hint">まだ従業員がいません。下のボタンから追加してください。</td></tr>`}
+ </tbody></table></div>
+ <div class="row" style="margin-top:12px"><button class="btn p" data-act="eadd">＋ 従業員を追加</button><span class="hint" style="margin:0">名前はLINEの表示名と同じ（名字だけでも可）にすると、自動で見分けられます。</span></div></div>
+
+ <div class="card"><h2>勤務枠と必要人数</h2><p class="hint">1日の中の時間帯（早番・遅番など）と、曜日ごとに必要な人数です。特定の日だけ人数を変えたいときは、シフト表のカレンダーで日付の「編集」から変えられます。</p>
+ <div class="row" style="margin-bottom:10px"><span class="hint" style="margin:0">ひな形：</span><button class="btn s" data-act="preset" data-v="1">1日1枠</button><button class="btn s" data-act="preset" data-v="2">早番・遅番</button><button class="btn s" data-act="preset" data-v="3">早・中・遅</button></div>
+ <div class="scroll"><table class="tbl"><thead><tr><th>枠の名前</th><th>記号</th><th>時間</th>${WD.map((w,i)=>`<th class="${i===0?'su':i===6?'sa':''}" style="text-align:center">${w}</th>`).join('')}<th style="text-align:center" class="su">祝</th><th></th></tr></thead><tbody>
+ ${S.shifts.map(sh=>`<tr><td><input type="text" value="${esc(sh.name)}" data-sh="${sh.id}" data-f="name" style="width:6em" aria-label="枠の名前"></td><td><input type="text" value="${esc(sh.mark??shAbbr(sh))}" data-sh="${sh.id}" data-f="mark" style="width:3em;text-align:center" aria-label="勤務表での記号"></td>
+ <td style="white-space:nowrap"><input type="time" value="${esc(sh.start)}" data-sh="${sh.id}" data-f="start" aria-label="開始"> 〜 <input type="time" value="${esc(sh.end)}" data-sh="${sh.id}" data-f="end" aria-label="終了"></td>
+ ${[0,1,2,3,4,5,6,7].map(i=>`<td style="text-align:center"><input type="number" min="0" max="50" value="${sh.need[i]??0}" data-sh="${sh.id}" data-need="${i}" style="width:3.4em" aria-label="${i<7?WD[i]:'祝'}の必要人数" ${i<7&&S.closedW.includes(i)?'disabled title="休業曜日"':''}></td>`).join('')}
+ <td><button class="btn s d" data-act="shdel" data-id="${sh.id}" ${S.shifts.length<2?'disabled':''}>削除</button></td></tr>`).join('')}
+ </tbody></table></div>
+ <div class="row" style="margin-top:12px"><button class="btn" data-act="shadd">＋ 枠を追加</button></div></div>
+
+ <div class="grid2">
+ <div class="card"><h2>休業日</h2><p class="hint">毎週お休みの曜日を選んでください。下のカレンダーで日付をタップすると、その日だけ休業／営業を切り替えられます。</p>
+ <div class="row" style="margin-bottom:8px"><b style="font-size:14px">休業曜日</b><div class="wk cl">${WD.map((w,i)=>`<button data-act="cw" data-w="${i}" class="${S.closedW.includes(i)?'on':''}" aria-pressed="${S.closedW.includes(i)}">${w}</button>`).join('')}</div></div>
+ <label class="ck"><input type="checkbox" data-rule="holClosed" ${S.holClosed?'checked':''}><span>祝日は休業にする</span></label>
+ <label class="ck"><input type="checkbox" data-rule="holShift" ${S.holShift?'checked':''}><span>休業曜日が祝日のときは営業し、翌日を休業にする<br><small class="hint">博物館・施設によくある「祝日の翌日が休館」の形です。</small></span></label>
+ <p style="margin:6px 0 8px;font-weight:700">${ymParts()[0]}年${ymParts()[1]}月</p>
+ <div class="minical">${WD.map((w,i)=>`<div class="h ${i===0?'su':i===6?'sa':''}">${w}</div>`).join('')}${'<span></span>'.repeat(wdOf(1))}
+ ${days().map(d=>{const h=holOf(d),w=wdOf(d);return `<button data-act="cd" data-d="${d}" class="${isClosed(d)?'x':''} ${w===0||h?'su':w===6?'sa':''}" aria-pressed="${isClosed(d)}" title="${esc(h)}">${d}${h?`<small>${esc(h)}</small>`:''}</button>`}).join('')}</div>
+ <p class="hint">斜線の日が休業日です。</p></div>
+
+ <div class="card"><h2>振り分けのルール</h2><p class="hint">希望が重なって人数をオーバーしたとき、誰を入れるかの決め方です。</p>
+ <div class="methods">${METHODS.map(m=>`<label><input type="radio" name="method" value="${m.id}" ${r.method===m.id?'checked':''}><b>${m.t}</b><span>${m.d}</span></label>`).join('')}</div>
+ ${r.method==='rotation'?`<div class="mslot"><b>前月までに外れた回数</b><p class="hint">シフト表の画面で「外れた回数を翌月へ引き継ぐ」を押すと自動で足されます。手で直すこともできます。</p><div class="row">${S.emps.map(e=>`<label style="font-size:14px">${esc(e.name)} <input type="number" min="0" value="${+S.carry[e.id]||0}" data-carry="${e.id}"></label>`).join('')}</div></div>`:''}
+ <h3 style="font-size:16px;margin:14px 0 4px">希望が書かれていない日の扱い</h3>
+ <select data-rule="blank" style="width:100%">
+  <option value="fill" ${r.blank==='fill'?'selected':''}>人数が足りない日だけ入れる（おすすめ）</option>
+  <option value="ok" ${r.blank==='ok'?'selected':''}>出勤できる日として扱う（希望を出した人が優先）</option>
+  <option value="no" ${r.blank==='no'?'selected':''}>入れない（希望を出した日だけ）</option></select>
+ <label class="ck"><input type="checkbox" data-rule="respectOff" ${r.respectOff?'checked':''}><span>休み希望（×）の日は必ず休みにする<br><small class="hint">外すと、どうしても人が足りない日だけ×の人も入れます。</small></span></label>
+ <label class="ck"><input type="checkbox" data-rule="partial" ${r.partial?'checked':''}><span>希望時間が枠と一部だけ重なる場合も入れる（その日はその時間で勤務）<br><small class="hint">例：「10時〜15時」の希望で 9時〜15時 の早番に入れる。</small></span></label>
+ <label class="ck"><input type="checkbox" data-rule="minFirst" ${r.minFirst?'checked':''}><span>最低出勤日数に届いていない人を先に入れる</span></label>
+ <p class="hint">どの方式でも「1日1回まで」「出勤日数の上限」「連勤上限」「出られない曜日」は守ります。</p>
+ </div></div>
+ ${evSetHTML()}${sheetSetHTML()}
+ <div class="row"><button class="btn p big" data-act="tab" data-v="req">次へ：シフト希望を入れる →</button></div>`}
+
+/* ---------- 画面: 希望 ---------- */
+let parsed=null,pvReplace={},pvPlan=false;
+const itLabel=(d,it)=>`${dLabel(d)} ${it.t==='o'?'× 休み':'○'}${it.sh?' '+(S.shifts.find(s=>s.id===it.sh)?.name||''):''}${it.s||it.e?` ${it.s||''}〜${it.e||''}`:''}`;
+function vReq(){
+ const mo=M();const D=days();
+ const ordered=S.emps.slice().sort((a,b)=>(mo.reqs[a.id]?.at??1e9)-(mo.reqs[b.id]?.at??1e9));
+ const keep=$('#lineText')?.value??'';const keepWho=$('#who')?.value??'';
+ $('#v-req').innerHTML=`
+ <p class="lead">LINEで届いた希望をそのまま貼り付けて「読み取る」を押すだけです。読み取った結果を確認してから希望表に反映します。</p>
+ <div class="grid2">
+ <div class="card"><h2>LINEの文面を貼り付け</h2>
+  <p class="hint">複数人分をまとめて貼ってもOK（名前の行や「田中：」で区切られていれば自動で見分けます）。LINEのトーク履歴の書き出し（テキスト）にも対応しています。</p>
+  <div class="row" style="margin-bottom:8px"><label for="who" style="font-size:14px">誰の希望？</label><select id="who"><option value="">文中の名前で自動判定</option>${S.emps.map(e=>`<option value="${e.id}" ${keepWho===e.id?'selected':''}>${esc(e.name)}</option>`).join('')}</select></div>
+  <textarea id="lineText" placeholder="例）&#10;田中&#10;5日、6日、12〜14日入れます&#10;20日は10時〜15時でお願いします&#10;&#10;佐藤&#10;8日と15日は休みでお願いします。それ以外はいつでも大丈夫です">${esc(keep)}</textarea>
+  <div class="drop" id="imgZone"><input type="file" id="imgIn" accept="image/*" multiple hidden>
+   <div class="dropIn"><b>LINEのスクリーンショットでもOK</b><span>画像をここにドラッグ、コピーした画像を Ctrl+V（スマホは長押し→ペースト）、または</span><button class="btn s" data-act="imgpick">画像を選ぶ</button></div>
+   <div class="thumbs" id="thumbs">${thumbsHTML()}</div>
+   <p class="hint" id="imgNote" style="margin:6px 0 0"></p></div>
+  <div class="row" style="margin-top:10px"><button class="btn p" data-act="parse">読み取る</button><button class="btn" data-act="ai" id="aiBtn" hidden>${imgs.length?'画像から読み取る（AI）':'AIで読み取る'}</button><button class="btn s" data-act="sampletext">例文を入れる</button><button class="btn s" data-act="cleartext">消す</button></div>
+  <details style="margin-top:10px"><summary style="font-size:14px">読み取れる書き方の例</summary><p class="hint" style="font-size:13.5px">「5日」「1/5」「1月5日」「5,6,7日」「10〜15日」「毎週月曜」「土日」「平日」「いつでも」「8日以外OK」<br>時間：「10時〜15時」「10:00-15:00」「17時から」「15時まで」「早番」「夜だけ」<br>休み：「休み」「×」「NG」「無理」「入れません」などが入っていれば休み希望になります。</p></details>
+ </div>
+ <div class="card" id="pvCard"><h2>読み取り結果の確認</h2>${pvHTML()}</div>
+ </div>
+ <div class="card"><h2>希望表（${ymParts()[1]}月）</h2>
+  <p class="hint">マスをタップすると <b class="ok" style="color:var(--pri)">○ 出勤希望</b> → <b class="ng">× 休み希望</b> → 空欄 の順に切り替わります。受付順は「先着順」方式で使い、↑で入れ替えられます。</p>
+  ${S.emps.length?`<div class="scroll" style="max-height:70vh"><table class="rg"><thead><tr><th class="nm">受付順・名前</th>${D.map(d=>{const w=wdOf(d),h=holOf(d);return `<th class="${w===0||h?'su':w===6?'sa':''}"><span class="dn">${d}</span>${WD[w]}</th>`}).join('')}<th style="min-width:64px">○ / ×</th><th style="min-width:96px"></th></tr></thead><tbody>
+  ${ordered.map((e,i)=>{const rq=mo.reqs[e.id];const w=D.filter(d=>st(e,d)==='w').length,o=D.filter(d=>st(e,d)==='o').length;
+   return `<tr><td class="nm"><span class="sw" style="background:${esc(e.color)}"></span> ${rq?`<span class="num">${i+1}.</span>`:'<span class="hint" style="font-size:12px">未提出</span>'} ${esc(e.name)}</td>
+   ${D.map(d=>{const it=req(e,d);const cl=isClosed(d);return `<td class="c ${it?it.t:''} ${cl&&!it?'cl':''}"><button data-act="g" data-e="${e.id}" data-d="${d}" aria-label="${e.name} ${d}日">${it?(it.t==='w'?'○':'×'):''}${it&&(it.s||it.e)?`<small>${(it.s||'').replace(':00','')}-${(it.e||'').replace(':00','')}</small>`:it?.sh?`<small>${esc((S.shifts.find(s=>s.id===it.sh)?.name||'').slice(0,2))}</small>`:''}</button></td>`}).join('')}
+   <td class="num">${w} / ${o}</td><td><button class="btn s" data-act="gup" data-e="${e.id}" aria-label="受付順を上へ" ${!rq||i===0?'disabled':''}>↑</button> <button class="btn s d" data-act="gclr" data-e="${e.id}" ${rq?'':'disabled'}>消す</button></td></tr>`}).join('')}
+  </tbody></table></div>`:'<p class="hint">先に「1 設定」で従業員を登録してください。</p>'}
+ </div>
+ <div class="row"><button class="btn p big" data-act="gotoplan">次へ：シフト表をつくる →</button></div>`;
+ aiInit()}
+function pvHTML(){
+ if(!parsed)return `<p class="hint">左で「読み取る」を押すと、ここに人ごとの結果が出ます。まちがいはタップで直せます（○→×→削除）。</p>`;
+ const ids=Object.keys(parsed.out);
+ return `${ids.length?ids.map(eid=>{const e=emp(eid);const its=parsed.out[eid];const ds=Object.keys(its).map(Number).sort((a,b)=>a-b);const had=!!M().reqs[eid];
+  return `<div class="pv"><h3><span class="sw" style="background:${esc(e?.color)}"></span>${esc(e?.name)} <small class="hint" style="margin:0">○${ds.filter(d=>its[d].t==='w').length}日 ×${ds.filter(d=>its[d].t==='o').length}日</small>
+   ${had?`<label style="font-size:13px;font-weight:400;margin-left:auto"><input type="checkbox" data-pvrep="${eid}" ${pvReplace[eid]!==false?'checked':''}> 前の希望を全部消して置き換える</label>`:''}</h3>
+   <div class="tags">${ds.map(d=>`<button class="tag ${its[d].t}" data-act="pvc" data-e="${eid}" data-d="${d}">${esc(itLabel(d,its[d]))}</button>`).join('')||'<span class="hint">（なし）</span>'}</div></div>`}).join(''):'<p class="hint">日付を読み取れませんでした。書き方の例を参考にするか、下の希望表で直接入力してください。</p>'}
+  ${parsed.skipped.length?`<div class="skip"><b>読み取れなかった部分</b><br>${parsed.skipped.map(s=>`・「${esc(s.line)}」— ${esc(s.why)}`).join('<br>')}</div>`:''}
+  ${ids.length&&Object.keys(M().plan).length?`<label class="ck" style="margin-top:8px"><input type="checkbox" data-pvplan ${pvPlan?'checked':''}><span>作成済みのシフト表にもすぐ反映する<br><small class="hint">休みは外し、出勤・時間の変更はその日の枠に入れます。ほかの日はそのままです。</small></span></label>`:''}
+  ${ids.length?`<div class="row" style="margin-top:12px"><button class="btn p" data-act="pvapply">希望表に反映する</button><button class="btn s" data-act="pvcancel">やめる</button></div>`:''}`}
+function applyParsed(){
+ const mo=M();
+ for(const[eid,its]of Object.entries(parsed.out)){
+  const cur=mo.reqs[eid];const rep=pvReplace[eid]!==false;
+  if(!cur){mo.reqs[eid]={at:++mo.seq,items:{...its}}}
+  else cur.items=rep?{...its}:{...cur.items,...its}}
+ let ch=0;
+ if(pvPlan&&Object.keys(mo.plan).length){snap();
+  for(const[eid,its]of Object.entries(parsed.out))for(const[ds,it]of Object.entries(its)){const d=+ds;const p=(mo.plan[d]||={});
+   if(it.t==='o'){for(const k in p)if(p[k].includes(eid)){p[k]=p[k].filter(x=>x!==eid);ch++}}
+   else if(!inDay(mo.plan,eid,d)&&!isClosed(d)){const ss=shiftsSorted();let best=it.sh?ss.find(x=>x.id===it.sh):null;
+    if(!best){let bo=-1;for(const sh of ss){let a=toMin(sh.start),b=toMin(sh.end);const s0=it.s?toMin(it.s):a,e0=it.e?toMin(it.e):b;const o=Math.min(b,e0)-Math.max(a,s0);if(o>bo){bo=o;best=sh}}}
+    if(best){(p[best.id]||=[]).push(eid);ch++}}else if(inDay(mo.plan,eid,d))ch++}}
+ const n=Object.keys(parsed.out).length;parsed=null;pvReplace={};$('#lineText').value='';save();vReq();toast(`${n}人分の希望を反映しました${ch?`（シフト表の${ch}か所も更新）`:''}`)}
+let sampleFn=null;
+let imgs=[],imgOK=null;
+function thumbsHTML(){return imgs.map((b,i)=>`<span class="th"><img src="${b.url}" alt="スクリーンショット${i+1}"><button data-act="imgrm" data-i="${i}" aria-label="画像${i+1}を外す">×</button></span>`).join('')}
+function imgUI(){const t=$('#thumbs');if(t)t.innerHTML=thumbsHTML();const b=$('#aiBtn');if(b&&!b.disabled)b.textContent=imgs.length?'画像から読み取る（AI）':'AIで読み取る';
+ const n=$('#imgNote');if(n)n.textContent=imgs.length?(imgOK===false?'この画面では画像の読み取りが使えません。文字をコピーして貼り付けてください。':imgOK?`${imgs.length}枚の画像があります。「画像から読み取る（AI）」を押してください。`:'読み取りの準備中です…'):''}
+async function shrink(file){try{const bm=await createImageBitmap(file);const k=Math.min(1,1600/Math.max(bm.width,bm.height));const c=document.createElement('canvas');c.width=Math.round(bm.width*k);c.height=Math.round(bm.height*k);c.getContext('2d').drawImage(bm,0,0,c.width,c.height);
+ return await new Promise(r=>c.toBlob(b=>r(b||file),'image/jpeg',0.88))}catch(e){return file}}
+async function addImgs(files){const list=[...files].filter(f=>f&&/^image\//.test(f.type));if(!list.length)return false;
+ for(const f of list){if(imgs.length>=8){toast('画像は8枚までです');break}const b=await shrink(f);b.url=URL.createObjectURL(b);imgs.push(b)}imgUI();toast(`画像を${list.length}枚追加しました`);return true}
+async function aiInit(){const b=$('#aiBtn');if(!b)return;if(sampleFn){b.hidden=false;imgUI();return}
+ try{const s=await window.claude?.use?.('sample');if(s){sampleFn=s;try{imgOK=!!(await s.limits?.())?.images}catch(e){imgOK=false}const bb=$('#aiBtn');if(bb)bb.hidden=false}else imgOK=false}catch(e){imgOK=false}imgUI()}
+async function aiParse(){
+ const text=$('#lineText').value.trim();const useImg=imgs.length>0;if(!text&&!useImg){toast('文面か画像を入れてください');return}if(!sampleFn){toast('この画面ではAIの読み取りが使えません');return}if(useImg&&imgOK===false){toast('この画面では画像の読み取りが使えません');return}
+ const forced=$('#who').value;const[y,m]=ymParts();const b=$('#aiBtn');b.disabled=true;b.textContent='AIが読み取り中…';
+ try{
+  const prompt=`あなたはシフト希望の読み取り係です。${useImg?'添付画像はLINEのトーク画面のスクリーンショットです（文面が下にあればそれも含めて読んでください）。左側の吹き出しが従業員の発言で、グループトークでは吹き出しの近くの名前、1対1トークでは画面上部の名前が送り主です。右側の緑の吹き出しは管理者本人の発言なので希望として扱わないでください。吹き出し横の送信時刻（例 12:30）や既読表示はシフトの時間ではありません。':'以下はLINEで届いた従業員のシフト希望の文面です。'}${y}年${m}月（${nDays()}日まで）の希望を抽出してください。
+従業員: ${S.emps.map(e=>e.name).join(', ')}
+勤務枠: ${S.shifts.map(s=>`${s.name}(${s.start}-${s.end})`).join(', ')}
+休業日: ${days().filter(isClosed).join(',')||'なし'}
+この月の予定（「会議の日」のように日付なしで書かれていたら、名前が合う予定の日に当てはめてください）: ${days().map(d=>{const mo=M();const t=[...evOn(d).map(x=>x.name),...Object.values(mo.memo||{}).map(r=>r[d]).filter(Boolean),...(mo.ranges||[]).filter(x=>d>=x.from&&d<=x.to).map(x=>x.text)];return t.length?`${d}日:${t.join('/')}`:''}).filter(Boolean).join(', ')||'なし'}
+${forced?`この文面はすべて「${emp(forced).name}」の希望です。`:'名前は文中から判断してください。'}
+JSONだけを返してください: {"items":[{"name":"従業員名","day":日(数字),"type":"work"か"off","start":"HH:MM"かnull,"end":"HH:MM"かnull,"shift":"勤務枠名"かnull}]}
+「いつでも」「それ以外OK」などは休業日以外の該当日をすべて展開してください。対象月以外の日付は除外します。
+---
+${text}`;
+  const res=await sampleFn.json(prompt,useImg?{modelTier:'default',images:imgs}:{modelTier:'default'});
+  const out={},skipped=[];
+  for(const it of(res?.items||[])){const e=forced?emp(forced):findEmp(String(it.name||''));const d=+it.day;
+   if(!e){skipped.push({line:`${it.name} ${it.day}日`,why:'従業員に登録されていない名前'});continue}if(!(d>=1&&d<=nDays()))continue;
+   const sh=S.shifts.find(s=>s.name===it.shift);(out[e.id]||={})[d]={t:it.type==='off'?'o':'w',s:/^\d{1,2}:\d{2}$/.test(it.start||'')?it.start.padStart(5,'0'):null,e:/^\d{1,2}:\d{2}$/.test(it.end||'')?it.end.padStart(5,'0'):null,sh:sh?.id||null}}
+  parsed={out,skipped};pvDefaults();$('#pvCard').innerHTML='<h2>読み取り結果の確認（AI）</h2>'+pvHTML();if(!Object.keys(out).length)toast('希望を見つけられませんでした。画像が鮮明か確認してください');
+ }catch(e){toast(e?.code==='rate_limited'?'少し時間をおいてもう一度お試しください':'AIで読み取れませんでした。「読み取る」をお使いください')}
+ const bb=$('#aiBtn');if(bb){bb.disabled=false;imgUI()}}
+
+/* ---------- 画面: シフト表 ---------- */
+let sel=null,hist=[];
+function snap(){hist.push(JSON.stringify(M().plan));if(hist.length>80)hist.shift()}
+function vPlan(){
+ const mo=M(),ck=check(),has=Object.keys(mo.plan).length>0,r=R(),m=METHODS.find(x=>x.id===r.method);
+ const nReq=S.emps.filter(e=>mo.reqs[e.id]).length;
+ const tot=days().reduce((a,d)=>a+S.shifts.reduce((b,sh)=>b+need(d,sh),0),0);
+ const filled=tot-ck.shortN;
+ $('#v-plan').innerHTML=`
+ <div class="toolbar noprint"><button class="btn p big" data-act="auto">${has?'もう一度自動で振り分ける':'自動で振り分ける'}</button>
+  ${r.method==='random'&&has?'<button class="btn" data-act="reseed">抽選をやり直す</button>':''}
+  <button class="btn" data-act="undo" ${hist.length?'':'disabled'}>↶ 元に戻す</button>
+  <span class="sp"></span>
+  <div class="seg" role="group" aria-label="表示"><button data-act="view" data-v="cal" aria-pressed="${S.view==='cal'}">カレンダー</button><button data-act="view" data-v="sheet" aria-pressed="${S.view==='sheet'}">勤務表</button></div>
+  <button class="btn" data-act="copy">Excel用にコピー</button><button class="btn" data-act="xls">Excelで保存</button><button class="btn" data-act="csv" id="csvBtn">CSV</button></div>
+ <p class="hint noprint" style="margin-top:-4px">方式：<b>${esc(m?.t)}</b>（<a href="#" data-act="tab" data-v="set">設定で変更</a>）・希望提出 ${nReq}/${S.emps.length}人${mo.ran?` ・ 最終実行 ${new Date(mo.ran).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}`:''}</p>
+ ${has?`<div class="stat"><span class="${ck.shortN?'bad':'good'}"><b>${ck.shortN}</b>人分 不足</span><span><b>${filled}</b>/ ${tot} 枠うまり</span><span class="${ck.out.filter(x=>!x.i).length?'bad':'good'}"><b>${ck.out.filter(x=>!x.i).length}</b>件 要確認</span></div>`:''}
+ <div class="selbar" id="selbar"></div>
+ ${!has?`<div class="card"><h2>まだシフトがありません</h2><p class="hint">上の「自動で振り分ける」を押すと、設定と希望表をもとに${ymParts()[1]}月のシフトができあがります。あとから名前をタップして入れ替えたり、日付の「編集」で追加・削除したりできます。</p></div>`:
+ S.view==='cal'?calHTML(ck):sheetHTML(ck)}
+ ${has?`<div class="legend noprint"><span><span class="chip" style="--c:#1240e0">名前</span> 希望どおり</span><span><span class="chip x" style="--c:#1240e0">名前</span> 希望を出していない日（補充）</span><span><span class="chip bad" style="--c:#1240e0">名前</span> ルールに合わない</span><span>名前をタップ → 別の名前をタップで入れ替え、空いている枠をタップで移動。パソコンではドラッグでもOK。</span></div>`:''}
+ ${has?`<div class="grid2" style="margin-top:18px"><div class="card"><h2>従業員ごとのまとめ</h2>${sumHTML(ck)}</div>
+ <div class="card"><h2>確認が必要なこと</h2>${ck.out.length?`<ul class="warns">${ck.out.slice(0,60).map(w=>`<li class="${w.i?'i':''}">${esc(w.m)}</li>`).join('')}</ul>${ck.out.length>60?`<p class="hint">ほか${ck.out.length-60}件</p>`:''}`:'<p class="ok"><b>問題ありません。</b>すべての枠が埋まり、ルールも守られています。</p>'}
+ ${Object.values(mo.reasons||{}).some(a=>a.length)?`<details style="margin-top:10px"><summary>希望が通らなかった日と理由</summary><ul class="warns">${S.emps.flatMap(e=>(mo.reasons[e.id]||[]).filter(x=>!inDay(mo.plan,e.id,x.d)).map(x=>`<li class="i">${esc(e.name)}：${dLabel(x.d)} — ${esc(x.why)}</li>`)).join('')}</ul></details>`:''}
+ </div></div>`:''}`;
+ renderSel()}
+function chipHTML(d,sh,eid,ck){const e=emp(eid);if(!e)return'';const s=st(e,d);
+ const cls=[s!=='w'?'x':'',ck.bad.has(d+'|'+eid)?'bad':'',sel&&sel.d===d&&sel.sh===sh.id&&sel.e===eid?'sel':''].join(' ');
+ return `<button class="chip ${cls}" style="--c:${esc(e.color)}" draggable="true" data-act="chip" data-d="${d}" data-sh="${sh.id}" data-e="${eid}" title="${esc(e.name)}${s==='o'?'（休み希望）':s===''?'（希望なし）':''}">${esc(e.name.trim().split(/\s+/)[0])}${(()=>{const t=effT(e,d,sh);return t.irr?` <small>${esc(hm(t.s))}-${esc(hm(t.e))}</small>`:''})()}</button>`}
+function calHTML(ck){const mo=M(),ss=shiftsSorted();
+ return `<div class="cal">${WD.map((w,i)=>`<div class="wh ${i===0?'su':i===6?'sa':''}">${w}</div>`).join('')}${'<div class="day pad"></div>'.repeat(wdOf(1))}
+ ${days().map(d=>{const w=wdOf(d),h=holOf(d),cl=isClosed(d),p=mo.plan[d]||{};
+  return `<div class="day ${cl?'closed':''}" data-day="${d}"><div class="dh"><span class="dn ${w===0||h?'su':w===6?'sa':''}">${d}</span><span class="wdl ${w===0||h?'su':w===6?'sa':''}">(${WD[w]})</span><span class="hol">${esc([h,...evOn(d).map(x=>x.name)].filter(Boolean).join('・'))}</span><button class="ed noprint" data-act="dedit" data-d="${d}">編集</button></div>
+  ${cl&&!ss.some(sh=>(p[sh.id]||[]).length)?'<span class="cl-lbl">休業日</span>':ss.map(sh=>{const a=p[sh.id]||[],n=need(d,sh),lack=ck.short[d]?.[sh.id]||0;
+   return `<div class="slot ${lack?'short':''}" data-act="slot" data-d="${d}" data-sh="${sh.id}"><div class="sn"><span>${esc(sh.name)}</span><span class="${lack?'sh':''}">${lack?`あと${lack}人`:`${a.length}/${n}`}</span></div><div class="chips">${a.map(eid=>chipHTML(d,sh,eid,ck)).join('')}</div></div>`}).join('')}</div>`}).join('')}</div>`}
+
+const SC=()=>S.sheet;
+function wareki(y){return y>=2019?`令和${y===2019?'元':y-2018}年`:`平成${y-1988}年`}
+function sheetTitle(){const[y,m]=ymParts();const sc=SC();return `${sc.title?sc.title+'　':''}${sc.wareki?wareki(y):y+'年'} ${m}月 勤務表`}
+function dayBg(d){const c=SC().colors;if(isClosed(d))return c.closed;if(holOf(d))return c.hol;const w=wdOf(d);return(w===0||w===6)?c.we:''}
+function cellMark(sh){const m=SC().mark;return m==='circle'?'◯':m==='time'?`${sh.start.replace(/^0/,'').replace(':00','')}-${sh.end.replace(/^0/,'').replace(':00','')}`:shAbbr(sh)}
+function dayCount(d){const p=M().plan[d]||{};return new Set(Object.values(p).flat()).size}
+function lanes(rowId){const evs=(S.events||[]).filter(ev=>ev.row===rowId&&ev.name).flatMap(ev=>evDays(ev).map(d=>({id:'ev',from:d,to:d,text:ev.name,color:'#e4e8ff',ev:1})));const rs=[...(M().ranges||[]),...evs].filter(x=>x.row===rowId&&x.from<=nDays()||x.ev).sort((a,b)=>a.from-b.from);const L=[];for(const r of rs){let l=L.find(l=>l[l.length-1].to<r.from);if(!l){l=[];L.push(l)}l.push(r)}return L}
+const wdColor=d=>{const w=wdOf(d);return w===0||holOf(d)?'#c81e28':w===6?'#1240e0':'#111'};
+function keepX(fn){const w=document.querySelector('.kinWrap'),x=w?.scrollLeft||0,y=scrollY;fn();const w2=document.querySelector('.kinWrap');if(w2)w2.scrollLeft=x;scrollTo(0,y)}
+/* 勤務表の行を組み立てる（画面とExcelで共通） */
+function kinRows(ck,forXls){
+ const mo=M(),D=days(),sc=SC(),[,m]=ymParts();
+ const B=forXls?'border:1px solid #444;text-align:center;':'';
+ const sty=(d,extra='')=>{const c=dayBg(d);const s=B+(c?`background:${c};`:'')+extra;return s?` style="${esc(s)}"`:''};
+ const nmS=forXls?` style="${B}font-weight:bold;width:110px"`:'';
+ const out=[];
+ out.push(`<tr><th class="nm" rowspan="2"${nmS}>${m}月</th>${D.map(d=>`<th${sty(d)}>${d}</th>`).join('')}<th rowspan="2"${forXls?` style="${B}"`:' style="min-width:44px"'}>出勤<br>日数</th></tr>`);
+ out.push(`<tr>${D.map(d=>`<th class="wkd"${sty(d,`color:${wdColor(d)};`)}>${WD[wdOf(d)]}</th>`).join('')}</tr>`);
+ sc.rows.forEach((r,ri)=>{const L=lanes(r.id);const last=ri===sc.rows.length-1;
+  out.push(`<tr class="${last&&!L.length?'memoEnd':''}"><th class="nm"${L.length?` rowspan="${L.length+1}"`:''}${nmS}>${esc(r.name)}</th>${D.map(d=>forXls?`<td${sty(d,'font-size:8pt;height:30px;')}>${esc(mo.memo?.[r.id]?.[d]||'')}</td>`:`<td class="mm" contenteditable="true" data-memo="${r.id}" data-d="${d}"${sty(d)}>${esc(mo.memo?.[r.id]?.[d]||'')}</td>`).join('')}<td${forXls?` style="${B}"`:''}></td></tr>`);
+  L.forEach((l,li)=>{let h='',d=1;const nd=D.length;
+   while(d<=nd){const r2=l.find(x=>Math.max(1,x.from)===d);
+    if(r2){const to=Math.min(r2.to,nd);h+=forXls?`<td colspan="${to-d+1}" style="${B}background:${esc(r2.color)};font-size:8pt">${esc(r2.text)}</td>`:`<td class="bar" colspan="${to-d+1}"><span style="background:${esc(r2.color)}"> ${esc(r2.text)}${r2.ev?'':` <button class="noprint" data-act="rdel" data-id="${r2.id}" aria-label="${esc(r2.text)}を削除">×</button>`}</span></td>`;d=to+1}
+    else{h+=`<td${sty(d)}></td>`;d++}}
+   out.push(`<tr class="rng ${last&&li===L.length-1?'memoEnd':''}">${h}<td${forXls?` style="${B}"`:''}></td></tr>`)})});
+ for(const e of S.emps){let n=0;
+  const cells=D.map(d=>{const sh=S.shifts.find(s=>(mo.plan[d]?.[s.id]||[]).includes(e.id));const s=st(e,d);const bad=ck.bad.has(d+'|'+e.id);if(sh)n++;
+   const et=sh?effT(e,d,sh):null;const txt=sh?esc(sc.mark==='time'?`${hm(et.s)}-${hm(et.e)}`:cellMark(sh))+(sc.showIrr&&et.irr&&sc.mark!=='time'?`<br><small class="irr"${forXls?' style="font-size:7pt;font-weight:normal"':''}>${esc(hm(et.s))}-${esc(hm(et.e))}</small>`:''):(s==='o'&&sc.showOff?'休':'');
+   if(forXls)return `<td${sty(d,`font-weight:bold;${!sh&&s==='o'?'color:#c81e28;font-weight:normal;':''}`)}>${txt}</td>`;
+   return `<td class="st ${!sh&&s==='o'&&sc.showOff?'off':''}" data-act="sc" data-e="${e.id}" data-d="${d}"${sty(d,bad?'color:#c81e28;':'')} title="${esc(e.name)} ${d}日${sh?' '+esc(sh.name):''}">${txt}</td>`}).join('');
+  out.push(`<tr class="${e.sep?'sep':''}"><th class="nm"${forXls?` style="${B}${e.sep?'border-top:3px double #111;':''}font-weight:normal"`:''}>${esc(e.name)}</th>${cells}<td class="num"${forXls?` style="${B}"`:''}><b>${n}</b></td></tr>`)}
+ out.push(`<tr class="tot"><th class="nm"${nmS}>出勤人数</th>${D.map(d=>{const c=dayCount(d),nd=S.shifts.reduce((a,sh)=>a+need(d,sh),0);return `<td class="num ${c<nd?'lack':''}"${sty(d,c<nd&&forXls?'color:#c81e28;font-weight:bold;':'')} title="必要 ${nd}人">${c||(isClosed(d)?'':'0')}</td>`}).join('')}<td class="num"${forXls?` style="${B}"`:''}>${D.reduce((a,d)=>a+dayCount(d),0)}</td></tr>`);
+ return out}
+function sheetHTML(ck){const sc=SC(),D=days(),r=kinRows(ck,false);
+ return `<div class="kinWrap"><div class="kinHead"><b>${esc(sheetTitle())}</b><span>${esc(sc.legend)}</span></div><table class="kin"><thead>${r.slice(0,2).join('')}</thead><tbody>${r.slice(2).join('')}</tbody></table></div>
+ <div class="card noprint" style="margin-top:12px"><h2 style="font-size:16px">勤務表の使い方</h2><p class="hint" style="margin-bottom:0">従業員のマスをクリックすると ${shiftsSorted().map(sh=>esc(cellMark(sh))).join(' → ')} → 空欄 の順に切り替わります。${sc.rows.length?`メモ行（${sc.rows.map(r=>esc(r.name)).join('・')}）のマスはクリックして直接文字を入力できます。何日かにまたがる予定は下の「期間メモ」で帯にできます。`:''}タイトル・メモ行・色・記号・区切り線は「1 設定」の「勤務表の見た目」で変えられます。</p>
+ ${sc.rows.length?`<div class="rform"><b>期間メモを追加</b><select id="rRow" aria-label="行">${sc.rows.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('')}</select><input id="rFrom" type="number" min="1" max="${D.length}" placeholder="開始" style="width:4.6em" aria-label="開始日">日〜<input id="rTo" type="number" min="1" max="${D.length}" placeholder="終了" style="width:4.6em" aria-label="終了日">日<input id="rText" type="text" placeholder="例：めじるしチャーム" style="width:12em" aria-label="文字"><input id="rColor" type="color" value="#ffe55c" aria-label="帯の色" style="width:44px;height:40px;padding:0;border:0;background:none"><button class="btn p s" data-act="radd">追加</button></div>`:''}
+ <p class="hint" style="margin-bottom:0">印刷は「Excelで保存」したファイルから行うと、色と罫線つきでA4横1枚に収まります。</p></div>`}
+function evSetHTML(){const sc=SC();return `<div class="card"><h2>毎月の予定（会議など）</h2><p class="hint">毎月決まった日にある予定を登録しておくと、カレンダーと勤務表に表示され、LINEで「会議の日のみ9:45〜13:15」のように日付なしで書かれても、その日を探して反映します。単発の予定は勤務表のメモ行に書いても同じように探せます。</p>
+ ${(S.events||[]).map(ev=>`<div class="row" style="margin-bottom:8px"><input type="text" value="${esc(ev.name)}" data-ev="${ev.id}" data-f="name" placeholder="例：月例会議" style="width:9em" aria-label="予定の名前">
+  <select data-ev="${ev.id}" data-f="kind" aria-label="決まり方"><option value="nth" ${ev.kind!=='day'?'selected':''}>第◯◯曜日</option><option value="day" ${ev.kind==='day'?'selected':''}>毎月◯日</option></select>
+  ${ev.kind==='day'?`<input type="number" min="1" max="31" value="${+ev.day||1}" data-ev="${ev.id}" data-f="day" aria-label="日"> 日`:`<select data-ev="${ev.id}" data-f="n" aria-label="第何">${[1,2,3,4,5].map(n=>`<option value="${n}" ${String(ev.n)===String(n)?'selected':''}>第${n}</option>`).join('')}<option value="last" ${ev.n==='last'?'selected':''}>最終</option></select><select data-ev="${ev.id}" data-f="w" aria-label="曜日">${WD.map((w,i)=>`<option value="${i}" ${+ev.w===i?'selected':''}>${w}曜日</option>`).join('')}</select>`}
+  <select data-ev="${ev.id}" data-f="row" aria-label="勤務表で表示する行"><option value="">勤務表に表示しない</option>${sc.rows.map(r=>`<option value="${r.id}" ${ev.row===r.id?'selected':''}>「${esc(r.name)}」行に表示</option>`).join('')}</select>
+  <span class="hint" style="margin:0">今月：${evDays(ev).map(d=>dLabel(d)).join('、')||'なし'}</span>
+  <button class="btn s d" data-act="evdel" data-id="${ev.id}">削除</button></div>`).join('')||'<p class="hint">まだありません。</p>'}
+ <button class="btn s" data-act="evadd">＋ 予定を追加</button></div>`}
+function sheetSetHTML(){const sc=SC();return `<div class="card"><h2>勤務表の見た目</h2><p class="hint">「3 シフト表をつくる」の「勤務表」表示とExcel出力の見た目です。行が従業員、列が日付の、紙の勤務表と同じ形です。</p>
+ <div class="grid2"><div>
+ <label style="display:block;font-size:14px;margin-bottom:10px">表のタイトル（施設名・店名など）<br><input type="text" data-sheet="title" value="${esc(sc.title)}" style="width:100%" placeholder="例：〇〇科学館"></label>
+ <label class="ck"><input type="checkbox" data-sheet="wareki" ${sc.wareki?'checked':''}><span>和暦で表示する（例：令和9年 1月 勤務表）</span></label>
+ <label style="display:block;font-size:14px;margin-bottom:10px">凡例・注意書き（タイトルの右に表示）<br><input type="text" data-sheet="legend" value="${esc(sc.legend)}" style="width:100%" placeholder="例：○⇒団体見学　◎⇒団体見学（水処理センター有）"></label>
+ <label style="display:block;font-size:14px;margin-bottom:10px">出勤日のマスの表示<br><select data-sheet="mark" style="width:100%"><option value="shift" ${sc.mark==='shift'?'selected':''}>勤務枠の記号（勤務枠の表の「記号」）</option><option value="circle" ${sc.mark==='circle'?'selected':''}>◯ だけ</option><option value="time" ${sc.mark==='time'?'selected':''}>時間（9-15 など）</option></select></label>
+ <label class="ck"><input type="checkbox" data-sheet="showIrr" ${sc.showIrr?'checked':''}><span>いつもの時間と違う日だけ、記号の下に時間を小さく表示する<br><small class="hint">いつもの時間＝勤務枠の表の時間（例 9:15〜16:45）。記号を「○」にすると通常の日は○だけになります。</small></span></label>
+ <label class="ck"><input type="checkbox" data-sheet="showOff" ${sc.showOff?'checked':''}><span>休み希望の日に「休」と表示する</span></label>
+ <div class="row" style="font-size:14px">マスの色：<label>土日 <input type="color" data-scol="we" value="${esc(sc.colors.we)}"></label><label>休業日 <input type="color" data-scol="closed" value="${esc(sc.colors.closed)}"></label><label>祝日 <input type="color" data-scol="hol" value="${esc(sc.colors.hol)}"></label></div>
+ </div><div>
+ <b style="font-size:15px">メモ行（従業員の上に並ぶ行）</b><p class="hint">団体予約・イベントなど、日ごとに書き込みたい行です。中身は月ごとに勤務表の画面で入力します。</p>
+ ${sc.rows.map((r,i)=>`<div class="row" style="margin-bottom:6px"><input type="text" value="${esc(r.name)}" data-mrow="${r.id}" style="flex:1" aria-label="メモ行の名前"><button class="btn s" data-act="mrup" data-id="${r.id}" ${i?'':'disabled'} aria-label="上へ">↑</button><button class="btn s d" data-act="mrdel" data-id="${r.id}">削除</button></div>`).join('')||'<p class="hint">メモ行はありません。</p>'}
+ <button class="btn s" data-act="mradd">＋ メモ行を追加</button>
+ <p class="hint" style="margin-top:12px">従業員の間に線を引きたいときは、従業員の表の「この人の上に線」にチェックします。</p>
+ </div></div></div>`}
+
+function sumHTML(ck){const mo=M(),D=days();
+ return `<div class="scroll"><table class="tbl stack"><thead><tr><th>名前</th><th>出勤</th><th>○希望</th><th>通った</th><th>外れた</th><th>補充</th><th>状態</th></tr></thead><tbody>
+ ${S.emps.map(e=>{const c=ck.cnt[e.id]||0;const w=D.filter(d=>st(e,d)==='w');const got=w.filter(d=>inDay(mo.plan,e.id,d)).length;const extra=D.filter(d=>st(e,d)!=='w'&&inDay(mo.plan,e.id,d)).length;
+  const stt=(e.min&&c<+e.min)?`<span class="ng">最低${e.min}日に不足</span>`:(e.max&&c>+e.max)?`<span class="ng">上限${e.max}日超え</span>`:'<span class="ok">OK</span>';
+  return `<tr><td><span class="sw" style="background:${esc(e.color)}"></span> ${esc(e.name)}</td><td class="num"><b>${c}</b>日</td><td class="num">${w.length}</td><td class="num">${got}${w.length?`（${Math.round(got/w.length*100)}%）`:''}</td><td class="num">${w.length-got}</td><td class="num">${extra}</td><td>${stt}</td></tr>`}).join('')}
+ </tbody></table></div>${R().method==='rotation'?`<div class="row" style="margin-top:10px"><button class="btn s" data-act="carry">外れた回数を翌月へ引き継ぐ</button><span class="hint" style="margin:0">今月：${S.emps.map(e=>`${esc(e.name.split(/\s+/)[0])}${mo.lost?.[e.id]||0}`).join(' ')}</span></div>`:''}`}
+function renderSel(){const b=$('#selbar');if(!b)return;if(!sel){b.classList.remove('on');b.innerHTML='';return}
+ const e=emp(sel.e);b.classList.add('on');b.innerHTML=`<span><b>${esc(e?.name)}</b>（${dLabel(sel.d)} ${esc(S.shifts.find(s=>s.id===sel.sh)?.name)}）を選択中：入れ替える相手の名前、または移動先の枠をタップ</span><button data-act="seldel">この日から外す</button><button data-act="selx">キャンセル</button>`}
+function swap(a,b){const p=M().plan;snap();const A=p[a.d][a.sh],B=p[b.d][b.sh];const ia=A.indexOf(a.e),ib=B.indexOf(b.e);if(ia<0||ib<0)return;
+ if(a.d===b.d&&a.sh===b.sh)return;A[ia]=b.e;B[ib]=a.e;sel=null;save();vPlan();toast(`${emp(a.e).name}さんと${emp(b.e).name}さんを入れ替えました`)}
+function move(a,d,sh){const p=M().plan;const A=p[a.d][a.sh];p[d]||={};p[d][sh]||=[];const B=p[d][sh];if(B.includes(a.e)){sel=null;vPlan();return}snap();A.splice(A.indexOf(a.e),1);B.push(a.e);sel=null;save();vPlan();toast(`${emp(a.e).name}さんを${dLabel(d)}に移動しました`)}
+
+/* ---------- 日の編集ダイアログ ---------- */
+let dlgD=null;
+function openDay(d){dlgD=d;const mo=M(),cl=isClosed(d),ss=shiftsSorted();mo.plan[d]||={};
+ const wN=S.emps.filter(e=>st(e,d)==='w'),oN=S.emps.filter(e=>st(e,d)==='o');
+ $('#dlgIn').innerHTML=`<div class="row"><h3>${ymParts()[1]}月${d}日（${WD[wdOf(d)]}）${holOf(d)?`<small class="su" style="font-size:14px"> ${esc(holOf(d))}</small>`:''}</h3><button class="btn s" data-act="dclose" style="margin-left:auto">閉じる</button></div>
+ <label class="ck"><input type="checkbox" id="dCl" ${cl?'checked':''}><span>この日は休業日</span></label>
+ <p class="hint" style="margin:0">○希望：${wN.map(e=>esc(e.name)+(req(e,d).s||req(e,d).e?`(${req(e,d).s||''}〜${req(e,d).e||''})`:'')).join('、')||'なし'}<br>×休み希望：${oN.map(e=>esc(e.name)).join('、')||'なし'}</p>
+ ${ss.map(sh=>{const a=mo.plan[d][sh.id]||[];const n=need(d,sh);
+  const opts=S.emps.filter(e=>!a.includes(e.id)).map(e=>{const s=st(e,d),busy=inDay(mo.plan,e.id,d),ng=(e.ng||[]).includes(wdOf(d));return{e,g:s==='w'?0:s===''?1:2,l:`${s==='w'?'○ ':s==='o'?'× ':''}${e.name}${busy?'（他の枠に入っています）':''}${ng?'（出られない曜日）':''}${s==='o'?'（休み希望）':''}`}}).sort((x,y)=>x.g-y.g);
+  return `<div class="mslot"><div class="top"><b>${esc(sh.name)}</b><span class="hint" style="margin:0">${esc(sh.start)}〜${esc(sh.end)}</span>
+   <span class="need">必要 <button data-act="mneed" data-sh="${sh.id}" data-v="-1" aria-label="減らす">−</button><b class="num" style="min-width:1.5em;text-align:center">${n}</b><button data-act="mneed" data-sh="${sh.id}" data-v="1" aria-label="増やす">＋</button>人</span></div>
+   <div class="mlist">${a.map(eid=>{const e=emp(eid);return e?`<span class="chip ${st(e,d)!=='w'?'x':''}" style="--c:${esc(e.color)}">${esc(e.name)}<button data-act="mrm" data-sh="${sh.id}" data-e="${eid}" aria-label="${esc(e.name)}を外す">×</button></span>`:''}).join('')||'<span class="hint" style="margin:0">だれも入っていません</span>'}</div>
+   <select data-madd="${sh.id}" aria-label="${esc(sh.name)}に追加"><option value="">＋ 追加する人を選ぶ</option>${opts.map(o=>`<option value="${o.e.id}">${esc(o.l)}</option>`).join('')}</select>
+   ${mo.needOv[d]?.[sh.id]!=null?`<button class="btn s" data-act="mreset" data-sh="${sh.id}" style="margin-top:6px">人数を曜日の標準に戻す</button>`:''}</div>`}).join('')}`;
+ $('#dlg').classList.add('on')}
+function closeDay(){$('#dlg').classList.remove('on');dlgD=null;vPlan()}
+
+/* ---------- 共通描画 ---------- */
+function render(){
+ const[y,m]=ymParts();$('#monLbl').textContent=`${y}年${m}月`;
+ document.querySelectorAll('nav.steps button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===S.tab)));
+ for(const t of['set','req','plan'])$('#v-'+t).hidden=S.tab!==t;
+ $('#demo').innerHTML=demo?`<div class="banner"><span><b>サンプルのデータが入っています。</b>使い方を見たら、ボタンで消して自分のお店の内容を登録してください。</span><button class="btn s" data-act="democlear">サンプルを消して始める</button><button class="btn s" data-act="demokeep">このまま使う</button></div>`:'';
+ if(S.tab==='set')vSet();else if(S.tab==='req')vReq();else vPlan()}
+
+/* ---------- イベント ---------- */
+document.addEventListener('click',ev=>{
+ const t=ev.target.closest('[data-act]');if(!t)return;const a=t.dataset.act,mo=M();
+ if(t.tagName==='A')ev.preventDefault();
+ const d=+t.dataset.d;
+ switch(a){
+ case 'tab':S.tab=t.dataset.v;sel=null;save();render();scrollTo(0,0);break;
+ case 'mprev':case 'mnext':{const[y,m]=ymParts();const dt=new Date(y,m-1+(a==='mnext'?1:-1),1);S.ym=`${dt.getFullYear()}-${p2(dt.getMonth()+1)}`;parsed=null;sel=null;hist=[];save();render();break}
+ case 'eadd':S.emps.push({id:uid(),name:`従業員${S.emps.length+1}`,pri:3,min:0,max:22,consec:5,ng:[],color:COLORS[S.emps.length%COLORS.length]});save();vSet();
+  setTimeout(()=>{const ins=document.querySelectorAll('[data-f=name][data-emp]');ins[ins.length-1]?.select()},0);break;
+ case 'edel':{const e=emp(t.dataset.id);if(!t.dataset.sure){t.dataset.sure=1;t.textContent='本当に削除';setTimeout(()=>{t.dataset.sure='';t.textContent='削除'},3000);break}
+  S.emps=S.emps.filter(x=>x!==e);for(const mm of Object.values(S.months)){delete mm.reqs[e.id];for(const p of Object.values(mm.plan))for(const k in p)p[k]=p[k].filter(x=>x!==e.id)}save();vSet();toast(`${e.name}さんを削除しました`);break}
+ case 'eng':{const e=emp(t.dataset.id),w=+t.dataset.w;e.ng=(e.ng||[]).includes(w)?e.ng.filter(x=>x!==w):[...(e.ng||[]),w];save();vSet();break}
+ case 'cw':{const w=+t.dataset.w;S.closedW=S.closedW.includes(w)?S.closedW.filter(x=>x!==w):[...S.closedW,w];save();vSet();break}
+ case 'cd':{const was=isClosed(d);delete mo.closedD[d];if(isClosed(d)===was)mo.closedD[d]=!was;save();vSet();break}
+ case 'shadd':S.shifts.push({id:uid(),name:'新しい枠',start:'10:00',end:'16:00',need:[1,1,1,1,1,1,1,1]});save();vSet();break;
+ case 'shdel':{if(!t.dataset.sure){t.dataset.sure=1;t.textContent='本当に削除';setTimeout(()=>{t.dataset.sure='';t.textContent='削除'},3000);break}S.shifts=S.shifts.filter(s=>s.id!==t.dataset.id);save();vSet();break}
+ case 'preset':{const v=t.dataset.v;const mk=(name,start,end,n)=>({id:uid(),name,start,end,need:Array(8).fill(n)});
+  S.shifts=v==='1'?[{...mk('日勤','09:15','16:45',3),mark:'◯'}]:v==='2'?[mk('早番','09:00','15:00',2),mk('遅番','15:00','21:00',2)]:[mk('早番','07:00','13:00',2),mk('中番','11:00','17:00',2),mk('遅番','16:00','22:00',2)];save();vSet();toast('勤務枠を入れ替えました');break}
+ case 'parse':{const txt=$('#lineText').value;if(!txt.trim()){toast('文面を貼り付けてください');break}if(!S.emps.length){toast('先に従業員を登録してください');break}
+  parsed=parseText(txt,$('#who').value||null);pvDefaults();$('#pvCard').innerHTML='<h2>読み取り結果の確認</h2>'+pvHTML();if(innerWidth<900)$('#pvCard').scrollIntoView({behavior:'smooth'});break}
+ case 'ai':aiParse();break;
+ case 'imgpick':$('#imgIn').click();break;
+ case 'imgrm':{const b=imgs.splice(+t.dataset.i,1)[0];if(b)URL.revokeObjectURL(b.url);imgUI();break}
+ case 'sampletext':$('#lineText').value=SAMPLE;$('#who').value='';break;
+ case 'cleartext':$('#lineText').value='';break;
+ case 'pvc':{const its=parsed.out[t.dataset.e];const it=its[d];if(it.t==='w')it.t='o';else delete its[d];$('#pvCard').innerHTML='<h2>読み取り結果の確認</h2>'+pvHTML();break}
+ case 'pvapply':applyParsed();break;
+ case 'pvcancel':parsed=null;$('#pvCard').innerHTML='<h2>読み取り結果の確認</h2>'+pvHTML();break;
+ case 'g':{const eid=t.dataset.e;const r=mo.reqs[eid]||={at:++mo.seq,items:{}};const it=r.items[d];
+  if(!it)r.items[d]={t:'w'};else if(it.t==='w')r.items[d]={t:'o'};else delete r.items[d];
+  if(!Object.keys(r.items).length)delete mo.reqs[eid];save();const sy=scrollY,sx=document.querySelector('#v-req .scroll')?.scrollLeft;vReq();scrollTo(0,sy);const sc=document.querySelector('#v-req .scroll');if(sc)sc.scrollLeft=sx;break}
+ case 'gup':{const list=S.emps.filter(e=>mo.reqs[e.id]).sort((x,y)=>mo.reqs[x.id].at-mo.reqs[y.id].at);const i=list.findIndex(e=>e.id===t.dataset.e);if(i>0){const A=mo.reqs[list[i].id],B=mo.reqs[list[i-1].id];[A.at,B.at]=[B.at,A.at];save();vReq()}break}
+ case 'gclr':{if(!t.dataset.sure){t.dataset.sure=1;t.textContent='本当に消す';setTimeout(()=>{t.dataset.sure='';t.textContent='消す'},3000);break}delete mo.reqs[t.dataset.e];save();vReq();break}
+ case 'gotoplan':S.tab='plan';save();render();scrollTo(0,0);break;
+ case 'auto':{if(!S.emps.length){toast('先に従業員を登録してください');break}snap();autoAssign();sel=null;save();vPlan();const ck=check();toast(ck.shortN?`振り分けました。${ck.shortN}人分が不足しています`:'振り分けました。すべての枠が埋まりました');break}
+ case 'reseed':snap();mo.seed=(mo.seed||1)+1;autoAssign();save();vPlan();toast('抽選をやり直しました');break;
+ case 'undo':if(hist.length){mo.plan=JSON.parse(hist.pop());sel=null;save();vPlan();toast('元に戻しました')}break;
+ case 'view':S.view=t.dataset.v;sel=null;save();vPlan();break;
+ case 'copy':copyTSV();break;
+ case 'csv':saveCSV();break;
+ case 'sc':{const eid=t.dataset.e,p=(mo.plan[d]||={});snap();const ss=shiftsSorted();let ci=ss.findIndex(sh=>(p[sh.id]||[]).includes(eid));if(ci>=0){p[ss[ci].id]=p[ss[ci].id].filter(x=>x!==eid)}const nx=ss[ci+1];if(nx)(p[nx.id]||=[]).push(eid);save();keepX(vPlan);break}
+ case 'radd':{const row=$('#rRow').value,f=+$('#rFrom').value,to=+$('#rTo').value||f,tx=$('#rText').value.trim();if(!row||!f||!tx){toast('行・日付・文字を入れてください');break}(mo.ranges||=[]).push({id:uid(),row,from:Math.min(f,to),to:Math.max(f,to),text:tx,color:$('#rColor').value});save();keepX(vPlan);toast('期間メモを追加しました');break}
+ case 'rdel':mo.ranges=(mo.ranges||[]).filter(x=>x.id!==t.dataset.id);save();keepX(vPlan);break;
+ case 'evadd':S.events.push({id:uid(),name:'月例会議',kind:'nth',n:1,w:1,day:1,row:S.sheet.rows.find(r=>/イベント|予定/.test(r.name))?.id||''});save();vSet();break;
+ case 'evdel':S.events=S.events.filter(x=>x.id!==t.dataset.id);save();vSet();break;
+ case 'mradd':S.sheet.rows.push({id:uid(),name:'新しいメモ行'});save();vSet();break;
+ case 'mrdel':S.sheet.rows=S.sheet.rows.filter(r=>r.id!==t.dataset.id);save();vSet();break;
+ case 'mrup':{const a=S.sheet.rows,i=a.findIndex(r=>r.id===t.dataset.id);if(i>0){[a[i-1],a[i]]=[a[i],a[i-1]];save();vSet()}break}
+ case 'xls':saveXLS();break;
+ case 'carry':S.emps.forEach(e=>S.carry[e.id]=(+S.carry[e.id]||0)+(mo.lost?.[e.id]||0));save();toast('外れた回数を引き継ぎました（設定で確認できます）');break;
+ case 'chip':{ev.stopPropagation();const me={d,sh:t.dataset.sh,e:t.dataset.e};
+  if(!sel){sel=me;vPlanKeep()}else if(sel.d===me.d&&sel.sh===me.sh&&sel.e===me.e){sel=null;vPlanKeep()}else swap(sel,me);break}
+ case 'slot':if(sel){move(sel,d,t.dataset.sh)}else openDay(d);break;
+ case 'seldel':{const p=mo.plan[sel.d][sel.sh];snap();p.splice(p.indexOf(sel.e),1);sel=null;save();vPlanKeep();break}
+ case 'selx':sel=null;vPlanKeep();break;
+ case 'dedit':ev.stopPropagation();openDay(d);break;
+ case 'dclose':closeDay();break;
+ case 'mrm':{snap();const p=mo.plan[dlgD][t.dataset.sh];p.splice(p.indexOf(t.dataset.e),1);save();openDay(dlgD);break}
+ case 'mneed':{const sh=S.shifts.find(s=>s.id===t.dataset.sh);const n=Math.max(0,need(dlgD,sh)+(+t.dataset.v));(mo.needOv[dlgD]||={})[sh.id]=n;save();openDay(dlgD);break}
+ case 'mreset':delete mo.needOv[dlgD]?.[t.dataset.sh];save();openDay(dlgD);break;
+ case 'democlear':{const keep={ym:S.ym};S=blank();S.ym=keep.ym;demo=false;S.tab='set';hist=[];save();render();toast('サンプルを消しました。従業員の登録から始めましょう');break}
+ case 'demokeep':demo=false;S.demo=false;save();render();break;
+ }});
+function vPlanKeep(){const y=scrollY;vPlan();scrollTo(0,y)}
+document.addEventListener('input',ev=>{const t=ev.target;
+ if(t.dataset.emp){const e=emp(t.dataset.emp);const f=t.dataset.f;if(t.type==='checkbox'){e[f]=t.checked;save();return}e[f]=['min','max','consec','pri'].includes(f)?(t.value===''?'':+t.value):t.value;save()}
+ else if(t.dataset.sh&&t.dataset.f){const sh=S.shifts.find(s=>s.id===t.dataset.sh);sh[t.dataset.f]=t.value;save()}
+ else if(t.dataset.need){const sh=S.shifts.find(s=>s.id===t.dataset.sh);sh.need[+t.dataset.need]=+t.value||0;save()}
+ else if(t.dataset.carry){S.carry[t.dataset.carry]=+t.value||0;save()}
+ else if(t.dataset.memo){const mo=M();((mo.memo||={})[t.dataset.memo]||={})[t.dataset.d]=(t.innerText??t.textContent).trim();save()}
+ else if(t.dataset.sheet){const k=t.dataset.sheet;S.sheet[k]=t.type==='checkbox'?t.checked:t.value;save()}
+ else if(t.dataset.scol){S.sheet.colors[t.dataset.scol]=t.value;save()}
+ else if(t.dataset.ev){const ev=S.events.find(x=>x.id===t.dataset.ev);if(ev){ev[t.dataset.f]=t.value;save();if(t.tagName==='SELECT')vSet()}}
+ else if(t.dataset.mrow){const r=S.sheet.rows.find(x=>x.id===t.dataset.mrow);if(r){r.name=t.value;save()}}});
+document.addEventListener('change',ev=>{const t=ev.target;
+ if(t.name==='method'){S.rules.method=t.value;save();vSet()}
+ else if(t.dataset.rule){const k=t.dataset.rule;if(k==='holClosed'||k==='holShift'){S[k]=t.checked;save();vSet()}else{S.rules[k]=t.type==='checkbox'?t.checked:t.value;save()}}
+ else if(t.dataset.pvrep){pvReplace[t.dataset.pvrep]=t.checked}
+ else if(t.hasAttribute('data-pvplan')){pvPlan=t.checked}
+ else if(t.dataset.madd){if(!t.value)return;snap();const p=M().plan[dlgD];(p[t.dataset.madd]||=[]).push(t.value);save();openDay(dlgD)}
+ else if(t.id==='dCl'){const mo=M();delete mo.closedD[dlgD];if(isClosed(dlgD)!==t.checked)mo.closedD[dlgD]=t.checked;save();openDay(dlgD)}});
+document.addEventListener('change',ev=>{if(ev.target.id==='imgIn'){addImgs(ev.target.files);ev.target.value=''}});
+document.addEventListener('paste',ev=>{if(S.tab!=='req')return;const fs=[...(ev.clipboardData?.items||[])].filter(i=>i.kind==='file').map(i=>i.getAsFile());if(fs.some(f=>f&&/^image\//.test(f.type))){ev.preventDefault();addImgs(fs)}});
+document.addEventListener('dragover',ev=>{const z=ev.target.closest?.('#imgZone');if(z&&!sel){ev.preventDefault();z.classList.add('on')}});
+document.addEventListener('dragleave',ev=>{ev.target.closest?.('#imgZone')?.classList.remove('on')});
+document.addEventListener('drop',ev=>{const z=ev.target.closest?.('#imgZone');if(z&&!sel){ev.preventDefault();z.classList.remove('on');addImgs(ev.dataTransfer.files)}});
+$('#dlg').addEventListener('click',ev=>{if(ev.target.id==='dlg')closeDay()});
+document.addEventListener('keydown',ev=>{if(ev.key==='Escape'){if(dlgD!=null)closeDay();else if(sel){sel=null;vPlanKeep()}}});
+// ドラッグ
+document.addEventListener('dragstart',ev=>{const t=ev.target.closest?.('.chip[data-act=chip]');if(!t)return;sel={d:+t.dataset.d,sh:t.dataset.sh,e:t.dataset.e};ev.dataTransfer.setData('text/plain','x');ev.dataTransfer.effectAllowed='move'});
+document.addEventListener('dragover',ev=>{if(!sel)return;const s=ev.target.closest?.('.slot,.chip[data-act=chip]');if(s){ev.preventDefault();document.querySelectorAll('.tgt').forEach(x=>x.classList.remove('tgt'));s.closest('.slot')?.classList.add('tgt')}});
+document.addEventListener('drop',ev=>{if(!sel)return;const c=ev.target.closest?.('.chip[data-act=chip]'),s=ev.target.closest?.('.slot');ev.preventDefault();
+ if(c){const me={d:+c.dataset.d,sh:c.dataset.sh,e:c.dataset.e};if(me.e===sel.e&&me.d===sel.d&&me.sh===sel.sh){sel=null;vPlanKeep()}else swap(sel,me)}else if(s)move(sel,+s.dataset.d,s.dataset.sh)});
+document.addEventListener('dragend',()=>{document.querySelectorAll('.tgt').forEach(x=>x.classList.remove('tgt'))});
+
+/* ---------- 書き出し ---------- */
+function table(){const mo=M(),D=days();const rows=[[sheetTitle()],['',...D.map(d=>`${d}(${WD[wdOf(d)]})`),'出勤日数']];
+ for(const r of S.sheet.rows)rows.push([r.name,...D.map(d=>{const t=mo.memo?.[r.id]?.[d]||'';const rg=(mo.ranges||[]).filter(x=>x.row===r.id&&d>=x.from&&d<=x.to).map(x=>x.text);return [t,...rg].filter(Boolean).join(' ')}),'']);
+ for(const e of S.emps){let n=0;rows.push([e.name,...D.map(d=>{const sh=S.shifts.find(s=>(mo.plan[d]?.[s.id]||[]).includes(e.id));if(sh){n++;return cellMark(sh)}return isClosed(d)?'休業':st(e,d)==='o'?'休':''}),String(n)])}
+ rows.push(['出勤人数',...D.map(d=>String(dayCount(d))),'']);return rows}
+async function copyTSV(){const txt=table().map(r=>r.join('\t')).join('\n');try{await navigator.clipboard.writeText(txt);toast('コピーしました。Excelやスプレッドシートに貼り付けてください')}catch(e){toast('コピーできませんでした')}}
+async function saveCSV(){const csv='\ufeff'+table().map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+ try{const dl=await window.claude?.use?.('downloads');if(!dl)throw 0;const[y,m]=ymParts();await dl.save({filename:`シフト表_${y}年${m}月.csv`,data:new Blob([csv],{type:'text/csv'})});toast('CSVを保存しました')}
+ catch(e){try{await navigator.clipboard.writeText(csv.slice(1));toast('この画面では保存できないため、CSVの内容をコピーしました')}catch(_){toast('保存できませんでした')}}}
+
+async function saveXLS(){const[y,m]=ymParts(),ck=check(),D=days(),sc=SC();
+ const head='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"><!-'+'-[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>'+m+'月</x:Name><x:WorksheetOptions><x:Print><x:ValidPrinterInfo/><x:PaperSizeIndex>9</x:PaperSizeIndex><x:FitWidth>1</x:FitWidth><x:FitHeight>1</x:FitHeight></x:Print><x:FitToPage/><x:PageSetup><x:Layout x:Orientation="Landscape"/></x:PageSetup></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-'+'-><style>table{border-collapse:collapse}td,th{font-family:"Yu Gothic","Meiryo",sans-serif;font-size:10pt;mso-number-format:"\\@";white-space:normal}th{font-weight:normal}</style></head><body>';
+ const top=`<table><tr><td colspan="${Math.ceil((D.length+2)/2)}" style="font-size:14pt;font-weight:bold">${esc(sheetTitle())}</td><td colspan="${Math.floor((D.length+2)/2)}" style="font-size:9pt">${esc(sc.legend)}</td></tr><tr><td></td></tr>`;
+ const html=head+top+kinRows(ck,true).join('')+'</table></body></html>';
+ try{const dl=await window.claude?.use?.('downloads');if(!dl)throw 0;await dl.save({filename:`勤務表_${y}年${m}月.xls`,data:new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel'})});toast('Excelファイルを保存しました')}
+ catch(e){copyTSV()}}
+
+/* ---------- サンプル ---------- */
+const SAMPLE=`田中
+来月のシフト希望です！
+4日、5日、6日、11〜13日 出勤できます
+18日は10時〜15時でお願いします
+25日、26日も入れます
+
+佐藤
+休み希望です
+8日、15日、22日は休みでお願いします。それ以外はいつでも大丈夫です
+
+鈴木
+毎週月曜と金曜は入れます
+2日は×です
+
+高橋
+4〜9日は全部OK。夜だけ入れます
+16日、17日、23日、24日も夜ならいけます
+
+伊藤
+土日は入れます！平日は無理です`;
+function seedDemo(){S=blank();S.tab='plan';S.demo=true;
+ const names=[['田中 優子',5,8,20],['佐藤 健',3,8,18],['鈴木 美咲',3,4,15],['高橋 翔',2,4,12],['伊藤 さくら',2,0,10],['渡辺 大輔',1,0,10]];
+ S.emps=names.map(([name,pri,min,max],i)=>({id:uid(),name,pri,min,max,consec:5,ng:i===5?[0]:[],color:COLORS[i]}));
+ S.closedW=[3];S.holClosed=true;
+ S.shifts=[{id:uid(),name:'早番',start:'09:00',end:'15:00',need:[2,1,1,1,1,1,2,2]},{id:uid(),name:'遅番',start:'15:00',end:'21:00',need:[2,1,1,1,1,2,2,2]}];
+ S.sheet.title='サンプル店';S.sheet.legend='○＝団体予約あり';
+ const mo=M();const{out}=parseText(SAMPLE,null);for(const[eid,its]of Object.entries(out))mo.reqs[eid]={at:++mo.seq,items:its};
+ const R0=S.sheet.rows;mo.memo={[R0[0].id]:{8:'○',15:'◎',22:'○○'},[R0[2].id]:{7:'月例会議',14:'MTG'}};mo.ranges=[{id:uid(),row:R0[1].id,from:12,to:19,text:'WS受付',color:'#dfe6f7'},{id:uid(),row:R0[2].id,from:16,to:18,text:'冬のワークショップ',color:'#ffe55c'}];
+ S.emps[4].sep=true;
+ autoAssign();demo=true}
+
+/* ---------- 起動 ---------- */
+let local=null;try{local=JSON.parse(localStorage.getItem(LS)||'null')}catch(e){lsOK=false}
+if(local&&local.v){S=local;fixS();demo=!!S.demo}else seedDemo();
+render();
+(async()=>{try{
+ const cl=window.claude;if(!cl?.use){saveLbl(lsOK?'このブラウザに保存されます':'保存できません');return}
+ const[d,u]=await Promise.all([cl.use('db'),cl.use('user')]);
+ if(!d||!u){saveLbl(lsOK?'このブラウザに保存されます':'保存できません');return}
+ const id=await u.id();if(!id){saveLbl('このブラウザに保存されます');return}
+ db=d;dbUid=id;
+ const timer=setTimeout(()=>saveLbl('保存先に接続できません（このブラウザには保存されます）'),10000);
+ const snapDoc=await db.doc(`data/users/${id}/shift`).get();clearTimeout(timer);
+ if(snapDoc.exists){const body=snapDoc.data();const remote=JSON.parse(body.json||'null');
+  if(remote&&remote.v&&(!local||!local.v||(remote.at||0)>(local.at||0))){S=remote;fixS();demo=!!S.demo;sel=null;hist=[];parsed=null;render()}}
+ if(!snapDoc.exists||(S.at||0)>((snapDoc.data()||{}).at||0)){if(S.at)flush();else saveLbl('自動保存されます')}else saveLbl('保存されています')
+}catch(e){saveLbl(lsOK?'このブラウザに保存されます':'保存できません')}})();
+}
+</script>
+</body>
+</html>
