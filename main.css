@@ -671,8 +671,8 @@ ul, ol { list-style: none; }
   /* スマホでは折り返しを許可（PC用のnowrapは @media (min-width:901px) 側で指定） */
   white-space: normal;
 }
-/* 折り返し時に意味のまとまりを保つ（例:「いなくても。」を分割させない） */
-.nobr { white-space: nowrap; }
+/* 意味のまとまりを保つnowrapはPC(min-width:901px)のみ。スマホ・タブレットは折り返して見切れを防ぐ */
+.nobr { white-space: normal; }
 
 .hero__body {
   font-size: 15px;
@@ -3309,6 +3309,7 @@ a.news-item__title:hover { color: var(--primary); }
   .hero__title-lead {
     white-space: nowrap;
   }
+  .nobr { white-space: nowrap; }
   .hero__body {
     font-size: 16px;
     max-width: 460px;
