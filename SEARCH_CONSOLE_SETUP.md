@@ -32,15 +32,27 @@ Google Search Console（サーチコンソール＝略して「サチコ」）�
 ## ステップ3：所有権の確認
 - 上記の方法で「確認」が成功すれば、所有権確認は完了です。
 
-## ステップ4：サイトマップを送信
+## ステップ4：サイトマップを送信（**2本**送信します）
+このサイトはサイトマップが **2本** あります。両方送信してください。
+
+| サイトマップ | 内容 | 送信する値 |
+| --- | --- | --- |
+| 事業サイト（A@Web Works本体） | トップ・about・services・pricing・works・contact など | `sitemap.xml` |
+| スタッフ田村の部屋（/tamura/） | 田村の部屋トップ・コラム | `tamura/sitemap.xml` |
+
 1. 左メニュー「サイトマップ」を開く
-2. 「新しいサイトマップの追加」に `sitemap.xml` と入力して送信
+2. 「新しいサイトマップの追加」に **`sitemap.xml`** と入力して送信
    - 正式には `https://a-webworks.jp/sitemap.xml`
-3. ステータスが「成功しました」になればOK（反映に時間がかかる場合あり）
+3. つづけて **`tamura/sitemap.xml`** と入力して送信
+   - 正式には `https://a-webworks.jp/tamura/sitemap.xml`
+4. どちらもステータスが「成功しました」になればOK（反映に時間がかかる場合あり）
+
+> `robots.txt` にも両方のサイトマップを記載済みのため、Googleは自動でも見つけられますが、手動で2本送信しておくと確実です。
 
 ## ステップ5：インデックス登録をリクエスト（任意・早めたいとき）
-- 上部の検索窓にコラムのURL（例：`https://a-webworks.jp/column/memory-8gb-16gb/`）を入力
-- 「URL検査」→「インデックス登録をリクエスト」
+- 上部の検索窓にページのURLを入力し、「URL検査」→「インデックス登録をリクエスト」
+  - 事業サイトの例：`https://a-webworks.jp/`、`https://a-webworks.jp/works.html`
+  - 田村の部屋・コラムの例：`https://a-webworks.jp/tamura/`、`https://a-webworks.jp/tamura/column/memory-8gb-16gb/`
 
 ---
 
