@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="ja">
+<html lang="ja" class="pop">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>シフト自動作成</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: 楽しく、やさしく、迷わない。お店のみんなで使うシフト帳
 IDEA: 付箋とシールを貼ったカラフルなシフト手帳
@@ -13,7 +13,12 @@ PICTURE: 名前シールが並ぶ月のカレンダーが主役、見出しに�
 COLOUR and TYPE: ひまわりイエローの帯、コーラルピンクのボタン、ミントと空色の差し色。丸ゴシック M PLUS Rounded 1c
 LAYOUT: 帯 → 3ステップの丸いタブ → シール風のカード。760px 未満は日ごとのリストに */
 :root{color-scheme:light dark;
---bg:light-dark(#fff9ef,#1d1630);--card:light-dark(#ffffff,#2a2142);--ink:light-dark(#2e2540,#fff4fa);--mut:light-dark(#7a6f8f,#c9bcdc);
+--bg:light-dark(#f6f7f9,#14161b);--card:light-dark(#ffffff,#1d2027);--ink:light-dark(#1f2328,#ececf0);--mut:light-dark(#646b76,#a2a7b1);
+--zone:light-dark(#f0f2f5,#262a33);--line:light-dark(#dfe2e7,#343843);--pri:light-dark(#2f5fb3,#8fb0ec);--priBg:#2f5fb3;--priSh:#2f5fb3;
+--mint:#5f9f8f;--sky:#6c8fc7;--sun2:#e8e8e8;
+--bad:light-dark(#c0392b,#ff8a80);--badBg:light-dark(#fbeceb,#3a2020);--ok:light-dark(#2e7d5b,#7fd3a8);--warn:light-dark(#9a6200,#ffc15e);
+--sun:light-dark(#c0392b,#ff8a80);--sat:light-dark(#2f5fb3,#8fb0ec)}
+html.pop{--bg:light-dark(#fff9ef,#1d1630);--card:light-dark(#ffffff,#2a2142);--ink:light-dark(#2e2540,#fff4fa);--mut:light-dark(#7a6f8f,#c9bcdc);
 --zone:light-dark(#fff1d2,#3a2d55);--line:light-dark(#f2dfc0,#4b3c6c);--pri:light-dark(#f0457a,#ff8fb0);--priBg:#ff5c8a;--priSh:#d93a68;
 --mint:#2ec4a6;--sky:#4cb8ff;--sun2:#ffd23f;
 --bad:light-dark(#e0284f,#ff7d97);--badBg:light-dark(#ffe8ee,#4a2034);--ok:light-dark(#139c80,#5fe3c4);--warn:light-dark(#b86a00,#ffc15e);
@@ -209,75 +214,116 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 .kin small.irr{display:block;font-size:9px;font-weight:400;line-height:1;letter-spacing:-.02em}
 .chip small{font-size:10px;opacity:.8}
 .rform{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-top:12px;font-size:14px}
-
 /* ---- ポップなデザイン ---- */
-header{background-color:var(--sun2);color:#2e2540;padding:16px max(4vw,16px);
+html.pop header{background-color:var(--sun2);color:var(--headInk,#2e2540);padding:16px max(4vw,16px);
  background-image:radial-gradient(circle at 12% 30%,#fff7 0 6px,transparent 7px),radial-gradient(circle at 38% 80%,#ff5c8a 0 5px,transparent 6px),radial-gradient(circle at 58% 22%,#2ec4a6 0 6px,transparent 7px),radial-gradient(circle at 72% 75%,#4cb8ff 0 4px,transparent 5px),radial-gradient(circle at 90% 30%,#fff9 0 8px,transparent 9px),radial-gradient(circle at 26% 12%,#4cb8ff 0 3px,transparent 4px);
  border-bottom:3px solid #2e2540}
-header h1{font-size:26px;font-weight:800;display:flex;align-items:center;gap:10px;letter-spacing:.04em}
-.mascot{width:44px;height:44px;flex:none;transform:rotate(-6deg)}
-@media(prefers-reduced-motion:no-preference){.mascot{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:rotate(4deg) translateY(-3px)}}}
-.mon b{font-family:"M PLUS Rounded 1c";font-weight:800;color:#2e2540}
-.mon button{background:#fff;border:2.5px solid #2e2540;color:#2e2540;border-radius:50%;box-shadow:0 3px 0 #2e2540}
-.mon button:active{transform:translateY(2px);box-shadow:0 1px 0 #2e2540}
-#saveLbl{background:#fff;border:2px solid #2e2540;border-radius:999px;padding:3px 12px;font-size:12.5px;opacity:1;font-weight:700}
-nav.steps{background:var(--card);border-bottom:2px solid var(--line);gap:8px;padding:8px max(2vw,8px)}
-nav.steps button{border-radius:999px;border:2.5px solid transparent;min-height:52px}
-nav.steps button .n{width:30px;height:30px;font-family:"M PLUS Rounded 1c";font-weight:800;color:#fff}
-nav.steps button:nth-child(1) .n{background:var(--mint)}nav.steps button:nth-child(2) .n{background:var(--priBg)}nav.steps button:nth-child(3) .n{background:var(--sky)}
-nav.steps button[aria-selected=true]{border-color:var(--ink);background:var(--zone);border-bottom-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
-nav.steps button[aria-selected=true] .n{background:var(--priBg)}
-nav.steps button:nth-child(1)[aria-selected=true] .n{background:var(--mint)}nav.steps button:nth-child(3)[aria-selected=true] .n{background:var(--sky)}
-.card{border:2.5px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line)}
-.card h2{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
-.card h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--priBg);box-shadow:16px 0 0 -2px var(--sun2),30px 0 0 -4px var(--mint);margin-right:26px;flex:none}
-.btn{border:2.5px solid var(--line);border-radius:999px;font-weight:700;padding:9px 18px;transition:transform .08s}
-.btn:hover{border-color:var(--pri)}
-.btn:active{transform:translateY(2px)}
-.btn.p{background:var(--priBg);border-color:var(--priBg);color:#fff;box-shadow:0 4px 0 var(--priSh)}
-.btn.p:active{box-shadow:0 1px 0 var(--priSh)}
-.btn.big{font-size:18px;padding:12px 30px}
-input[type=text],input[type=number],input[type=time],select,textarea{border:2px solid var(--line);border-radius:12px}
-textarea{border-radius:16px;background:light-dark(#fffdf8,#2a2142)}
-.methods label{border:2.5px solid var(--line);border-radius:18px}
-.methods label:has(input:checked){border-color:var(--pri);background:light-dark(#ffeef4,#43284a);box-shadow:0 4px 0 var(--pri)}
-.methods input{accent-color:var(--priBg)}
-label.ck input{accent-color:var(--priBg)}
-.wk button{border-radius:50%;border-width:2px;font-weight:700}
-.wk button.on{background:var(--priBg);border-color:var(--priBg)}
-.wk.cl button.on{background:#8a7fa0;border-color:#8a7fa0}
-.minical button{border-radius:12px;border-width:2px;font-family:"M PLUS Rounded 1c";font-weight:700}
-.banner{border:2.5px dashed var(--priBg);border-radius:18px;background:light-dark(#fff0f5,#3b2440)}
-.seg{border:2.5px solid var(--line);border-radius:999px}
-.seg button[aria-pressed=true]{background:var(--sun2);color:#2e2540;font-weight:800}
-.cal{border:2.5px solid var(--line);border-radius:20px;overflow:hidden}
-.cal .wh{background:var(--zone);font-weight:800}
-.dh .dn{font-size:20px}
-.dh .ed{border-radius:999px;border-width:2px}
-.slot{border-radius:12px;background:light-dark(#fff6e3,#33284d)}
-.slot.short{background:var(--badBg);outline:2px dashed var(--bad)}
-.chip{border:0;border-radius:999px;padding:2px 9px 2px 7px;background:color-mix(in srgb,var(--c) 22%,var(--card));font-weight:700;display:inline-flex;align-items:center;gap:4px}
-.chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
-.chip.x{outline:2px dashed color-mix(in srgb,var(--c) 60%,transparent)}
-.chip.sel{background:var(--c);color:#fff}.chip.sel::before{background:#fff}
-.mlist .chip{padding:3px 4px 3px 9px}
-.selbar{border-radius:999px;padding:10px 18px}
-.selbar button{border-radius:999px}
-.stat>span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px}
-.stat b{font-family:"M PLUS Rounded 1c";font-weight:800}
-.tag{border-width:2px;font-weight:700}
-.rg{border-radius:14px}
-.rg th{background:var(--zone)}
-.rg td.c.w{background:light-dark(#e3f7f2,#1f3d3a)}.rg td.c.w button{color:var(--ok)}
-.drop{border:2.5px dashed var(--mint);border-radius:18px;background:light-dark(#f2fcf9,#223a3a)}
-.th img{border-radius:12px;border-width:2px}
-.panel{border-radius:24px;border:2.5px solid var(--line)}
-.mslot{border:2px solid var(--line);border-radius:16px}
-.need button{border-radius:50%;border-width:2px;font-weight:800}
-#toast{border-radius:999px;background:#2e2540;color:#fff;font-weight:700;padding:12px 22px;box-shadow:0 6px 18px rgba(46,37,64,.25)}
-.warns li::before{background:var(--priBg)}
-.kinWrap{border:2.5px solid var(--line);border-radius:20px}
-.sw{border-radius:50%}
+html.pop header h1{font-size:26px;font-weight:800;display:flex;align-items:center;gap:10px;letter-spacing:.04em}
+html.pop .mascot{width:44px;height:44px;flex:none;transform:rotate(-6deg)}
+@media(prefers-reduced-motion:no-preference){html.pop .mascot{animation:bob 3.2s ease-in-out infinite}@keyframes bob{50%{transform:rotate(4deg) translateY(-3px)}}}
+html.pop .mon b{font-family:"M PLUS Rounded 1c";font-weight:800;color:var(--headInk,#2e2540)}
+html.pop .mon button{background:#fff;border:2.5px solid #2e2540;color:#2e2540;border-radius:50%;box-shadow:0 3px 0 #2e2540}
+html.pop .mon button:active{transform:translateY(2px);box-shadow:0 1px 0 #2e2540}
+html.pop #saveLbl{background:#fff;border:2px solid #2e2540;border-radius:999px;padding:3px 12px;font-size:12.5px;opacity:1;font-weight:700}
+html.pop nav.steps{background:var(--card);border-bottom:2px solid var(--line);gap:8px;padding:8px max(2vw,8px)}
+html.pop nav.steps button{border-radius:999px;border:2.5px solid transparent;min-height:52px}
+html.pop nav.steps button .n{width:30px;height:30px;font-family:"M PLUS Rounded 1c";font-weight:800;color:#fff}
+html.pop nav.steps button:nth-child(1) .n{background:var(--mint)}html.pop nav.steps button:nth-child(2) .n{background:var(--priBg)}html.pop nav.steps button:nth-child(3) .n{background:var(--sky)}
+html.pop nav.steps button[aria-selected=true]{border-color:var(--ink);background:var(--zone);border-bottom-color:var(--ink);box-shadow:0 3px 0 var(--ink)}
+html.pop nav.steps button[aria-selected=true] .n{background:var(--priBg)}
+html.pop nav.steps button:nth-child(1)[aria-selected=true] .n{background:var(--mint)}html.pop nav.steps button:nth-child(3)[aria-selected=true] .n{background:var(--sky)}
+html.pop .card{border:2.5px solid var(--line);border-radius:22px;box-shadow:0 6px 0 var(--line)}
+html.pop .card h2{font-size:20px;font-weight:800;display:flex;align-items:center;gap:8px}
+html.pop .card h2::before{content:"";width:12px;height:12px;border-radius:50%;background:var(--priBg);box-shadow:16px 0 0 -2px var(--sun2),30px 0 0 -4px var(--mint);margin-right:26px;flex:none}
+html.pop .btn{border:2.5px solid var(--line);border-radius:999px;font-weight:700;padding:9px 18px;transition:transform .08s}
+html.pop .btn:hover{border-color:var(--pri)}
+html.pop .btn:active{transform:translateY(2px)}
+html.pop .btn.p{background:var(--priBg);border-color:var(--priBg);color:#fff;box-shadow:0 4px 0 var(--priSh)}
+html.pop .btn.p:active{box-shadow:0 1px 0 var(--priSh)}
+html.pop .btn.big{font-size:18px;padding:12px 30px}
+html.pop input[type=text],html.pop input[type=number],html.pop input[type=time],html.pop select,html.pop textarea{border:2px solid var(--line);border-radius:12px}
+html.pop textarea{border-radius:16px;background:light-dark(#fffdf8,#2a2142)}
+html.pop .methods label{border:2.5px solid var(--line);border-radius:18px}
+html.pop .methods label:has(input:checked){border-color:var(--pri);background:light-dark(color-mix(in srgb,var(--priBg) 10%,#fff),#43284a);box-shadow:0 4px 0 var(--pri)}
+html.pop .methods input{accent-color:var(--priBg)}
+html.pop label.ck input{accent-color:var(--priBg)}
+html.pop .wk button{border-radius:50%;border-width:2px;font-weight:700}
+html.pop .wk button.on{background:var(--priBg);border-color:var(--priBg)}
+html.pop .wk.cl button.on{background:#8a7fa0;border-color:#8a7fa0}
+html.pop .minical button{border-radius:12px;border-width:2px;font-family:"M PLUS Rounded 1c";font-weight:700}
+html.pop .banner{border:2.5px dashed var(--priBg);border-radius:18px;background:light-dark(color-mix(in srgb,var(--priBg) 8%,#fff),#3b2440)}
+html.pop .seg{border:2.5px solid var(--line);border-radius:999px}
+html.pop .seg button[aria-pressed=true]{background:var(--sun2);color:#2e2540;font-weight:800}
+html.pop .cal{border:2.5px solid var(--line);border-radius:20px;overflow:hidden}
+html.pop .cal .wh{background:var(--zone);font-weight:800}
+html.pop .dh .dn{font-size:20px}
+html.pop .dh .ed{border-radius:999px;border-width:2px}
+html.pop .slot{border-radius:12px;background:light-dark(color-mix(in srgb,var(--sun2) 16%,#fff),#33284d)}
+html.pop .slot.short{background:var(--badBg);outline:2px dashed var(--bad)}
+html.pop .chip{border:0;border-radius:999px;padding:2px 9px 2px 7px;background:color-mix(in srgb,var(--c) 22%,var(--card));font-weight:700;display:inline-flex;align-items:center;gap:4px}
+html.pop .chip::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--c);flex:none}
+html.pop .chip.x{outline:2px dashed color-mix(in srgb,var(--c) 60%,transparent)}
+html.pop .chip.sel{background:var(--c);color:#fff}html.pop .chip.sel::before{background:#fff}
+html.pop .mlist .chip{padding:3px 4px 3px 9px}
+html.pop .selbar{border-radius:999px;padding:10px 18px}
+html.pop .selbar button{border-radius:999px}
+html.pop .stat>span{background:var(--card);border:2px solid var(--line);border-radius:999px;padding:4px 14px}
+html.pop .stat b{font-family:"M PLUS Rounded 1c";font-weight:800}
+html.pop .tag{border-width:2px;font-weight:700}
+html.pop .rg{border-radius:14px}
+html.pop .rg th{background:var(--zone)}
+html.pop .rg td.c.w{background:light-dark(#e3f7f2,#1f3d3a)}html.pop .rg td.c.w button{color:var(--ok)}
+html.pop .drop{border:2.5px dashed var(--mint);border-radius:18px;background:light-dark(#f2fcf9,#223a3a)}
+html.pop .th img{border-radius:12px;border-width:2px}
+html.pop .panel{border-radius:24px;border:2.5px solid var(--line)}
+html.pop .mslot{border:2px solid var(--line);border-radius:16px}
+html.pop .need button{border-radius:50%;border-width:2px;font-weight:800}
+html.pop #toast{border-radius:999px;background:#2e2540;color:#fff;font-weight:700;padding:12px 22px;box-shadow:0 6px 18px rgba(46,37,64,.25)}
+html.pop .warns li::before{background:var(--priBg)}
+html.pop .kinWrap{border:2.5px solid var(--line);border-radius:20px}
+html.pop .sw{border-radius:50%}
+
+/* ---- シンプルなデザイン ---- */
+html.pfont body{font-family:"Noto Sans JP",system-ui,sans-serif}
+html.pfont .num,html.pfont .dn,html.pfont .mon b,html.pfont .minical button,html.pfont .stat b,html.pfont nav.steps button .n{font-family:"Noto Sans JP",sans-serif}
+html.rfont body{font-family:"M PLUS Rounded 1c","Hiragino Maru Gothic ProN",system-ui,sans-serif}
+html.nodots header{background-image:none!important}
+html.nomascot .mascot{display:none}
+html.pop.flat .card{border-radius:12px;box-shadow:none}
+html.pop.flat .btn,html.pop.flat nav.steps button,html.pop.flat .seg,html.pop.flat .stat>span,html.pop.flat .selbar,html.pop.flat #toast{border-radius:12px}
+html.pop.flat .btn.p,html.pop.flat nav.steps button[aria-selected=true],html.pop.flat .methods label:has(input:checked){box-shadow:none}
+html.pop.flat .chip{border-radius:6px}html.pop.flat .cal,html.pop.flat .kinWrap{border-radius:12px}
+html.simple.headcolor header{background:var(--priBg);color:#fff;border-bottom:0}
+html.simple.headcolor .mon b{color:#fff}html.simple.headcolor .mon button{background:#ffffff26;border-color:#ffffff66;color:#fff}html.simple.headcolor #saveLbl{color:#ffffffdd}
+.dz{display:grid;gap:16px}.dz h3{font-size:15.5px;margin:0 0 8px}
+.themes{display:flex;flex-wrap:wrap;gap:8px}
+.themes button{display:flex;align-items:center;gap:8px;border:2px solid var(--line);background:var(--card);border-radius:999px;padding:5px 14px 5px 6px;min-height:44px;font-weight:700;font-size:14px}
+.themes button[aria-pressed=true]{border-color:var(--ink);box-shadow:0 0 0 2px var(--ink) inset}
+.themes .sw2{display:inline-flex}.themes .sw2 i{width:22px;height:22px;border-radius:50%;border:2px solid #fff;box-shadow:0 0 0 1px #0002}.themes .sw2 i+i{margin-left:-8px}
+.cpick{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:center;font-size:14px}
+.cpick label{display:flex;align-items:center;gap:8px}
+.cpick input[type=color]{width:46px;height:38px;padding:0;border:2px solid var(--line);border-radius:10px;background:none}
+.toggles{display:grid;grid-template-columns:repeat(auto-fill,minmax(220px,1fr));gap:0 16px}
+html.simple header{background:var(--card);color:var(--ink);border-bottom:1px solid var(--line)}
+html.simple header h1{display:flex;align-items:center;gap:8px}
+html.simple .mascot{display:none}
+html.simple .mon b{font-family:"Noto Sans JP";font-weight:700}
+html.simple .mon button{background:var(--zone);border:1px solid var(--line);color:var(--ink)}
+html.simple #saveLbl{color:var(--mut)}
+html.simple nav.steps button .n{background:var(--zone);color:var(--pri)}
+html.simple nav.steps button[aria-selected=true] .n{background:var(--priBg);color:#fff}
+html.simple .card{border-radius:12px}
+html.simple .seg button[aria-pressed=true]{background:var(--zone);color:var(--pri)}
+html.simple .methods label:has(input:checked){border-color:var(--pri);background:var(--zone)}
+.looks{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:12px}
+.looks button{text-align:left;border:2.5px solid var(--line);border-radius:16px;background:var(--card);padding:12px;display:flex;flex-direction:column;gap:8px}
+.looks button[aria-pressed=true]{border-color:var(--pri);box-shadow:0 0 0 3px color-mix(in srgb,var(--pri) 25%,transparent)}
+.looks .pv1,.looks .pv2{height:64px;border-radius:10px;display:flex;align-items:center;gap:8px;padding:0 12px}
+.looks .pv1{background:#ffd23f radial-gradient(circle at 80% 30%,#ff5c8a 0 5px,transparent 6px);border:2px solid #2e2540;color:#2e2540;font:800 16px "M PLUS Rounded 1c",sans-serif}
+.looks .pv1 i{width:56px;height:24px;border-radius:999px;background:#ff5c8a;box-shadow:0 3px 0 #d93a68;margin-left:auto}
+.looks .pv2{background:#fff;border:1px solid #dfe2e7;color:#1f2328;font:700 15px "Noto Sans JP",sans-serif}
+.looks .pv2 i{width:56px;height:24px;border-radius:6px;background:#2f5fb3;margin-left:auto}
+.looks small{color:var(--mut);font-size:13px}
 </style>
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
@@ -341,8 +387,27 @@ let S=null,demo=false;
 function nextYM(){const t=new Date();const d=new Date(t.getFullYear(),t.getMonth()+1,1);return `${d.getFullYear()}-${p2(d.getMonth()+1)}`}
 function blank(){return{v:1,at:0,ym:nextYM(),tab:'set',view:'cal',emps:[],shifts:[{id:uid(),name:'早番',start:'09:00',end:'15:00',need:[2,2,2,2,2,2,2,2]},{id:uid(),name:'遅番',start:'15:00',end:'21:00',need:[2,2,2,2,2,2,2,2]}],
  closedW:[],holClosed:false,holShift:false,sheet:sheetDef(),events:[],rules:{method:'evenDays',blank:'fill',respectOff:true,partial:true,minFirst:true},carry:{},months:{}}}
+const POP_T={sunflower:{n:'ひまわり',head:'#ffd23f',pri:'#ff5c8a',bg:'#fff9ef'},sakura:{n:'さくら',head:'#ffc2d4',pri:'#e8457a',bg:'#fff5f8'},mint:{n:'ミント',head:'#8fe3cf',pri:'#ff7a59',bg:'#f2fbf8'},soda:{n:'ソーダ',head:'#8fd3ff',pri:'#ff8a3d',bg:'#f3faff'},grape:{n:'ぶどう',head:'#cdb8ff',pri:'#7b5cff',bg:'#f8f5ff'},lemon:{n:'レモン',head:'#fff07a',pri:'#13a58a',bg:'#fffdf0'},peach:{n:'ピーチ',head:'#ffcfa8',pri:'#f2654b',bg:'#fff8f2'}};
+const SIM_T={blue:{n:'ブルー',pri:'#2f5fb3',head:'#ffffff',bg:'#f6f7f9'},green:{n:'グリーン',pri:'#2e7d5b',head:'#ffffff',bg:'#f5f8f6'},navy:{n:'ネイビー',pri:'#1f3a5f',head:'#ffffff',bg:'#f5f6f8'},gray:{n:'グレー',pri:'#4b5563',head:'#ffffff',bg:'#f6f6f7'},pink:{n:'ピンク',pri:'#c2497a',head:'#ffffff',bg:'#fbf7f9'},brown:{n:'ブラウン',pri:'#8a5a3b',head:'#ffffff',bg:'#f9f7f4'},orange:{n:'オレンジ',pri:'#d0661f',head:'#ffffff',bg:'#fbf8f5'}};
+function lookDef(){return{pop:{theme:'sunflower',pri:'',head:'',bg:'',dots:true,mascot:true,round:true,rfont:true},simple:{theme:'blue',pri:'',head:'',bg:'',headColor:false,rfont:false}}}
+function inkOn(hex){const n=parseInt(hex.slice(1),16),r=n>>16&255,g=n>>8&255,b=n&255;return(0.299*r+0.587*g+0.114*b)/255>0.6?'#2e2540':'#ffffff'}
+function lookNow(){const L=S.look==='simple'?'simple':'pop';S.lookCfg||=lookDef();const c=S.lookCfg[L]||lookDef()[L];const TT=L==='pop'?POP_T:SIM_T;const T=TT[c.theme]||Object.values(TT)[0];return{L,c,T,pri:c.pri||T.pri,head:c.head||T.head,bg:c.bg||T.bg}}
+function applyLook(){const{L,c,pri,head,bg}=lookNow();const el=document.documentElement,st=el.style;
+ el.className=[L,c.rfont?'rfont':'pfont',L==='pop'&&!c.dots?'nodots':'',L==='pop'&&!c.mascot?'nomascot':'',L==='pop'&&!c.round?'flat':'',L==='simple'&&c.headColor?'headcolor':''].filter(Boolean).join(' ');
+ st.setProperty('--priBg',pri);st.setProperty('--priSh',`color-mix(in srgb,${pri} 72%,#000)`);st.setProperty('--pri',`light-dark(color-mix(in srgb,${pri} 88%,#000),color-mix(in srgb,${pri} 55%,#fff))`);
+ st.setProperty('--sun2',head);st.setProperty('--headInk',inkOn(head));st.setProperty('--bg',`light-dark(${bg},${L==='pop'?'#1d1630':'#14161b'})`);
+ if(L==='pop'){st.setProperty('--zone',`light-dark(color-mix(in srgb,${head} 30%,#fff),#3a2d55)`);st.setProperty('--line',`light-dark(color-mix(in srgb,${head} 40%,#ece6dc),#4b3c6c)`)}
+ else{st.setProperty('--zone',`light-dark(color-mix(in srgb,${pri} 7%,#f2f3f5),#262a33)`);st.setProperty('--line','light-dark(#dfe2e7,#343843)')}}
+function designHTML(){const{L,c,pri,head,bg}=lookNow();const TT=L==='pop'?POP_T:SIM_T;
+ const tg=(k,label,sub)=>`<label class="ck"><input type="checkbox" data-lt="${k}" ${c[k]?'checked':''}><span>${label}${sub?`<br><small class="hint">${sub}</small>`:''}</span></label>`;
+ return `<div class="card"><h2>デザイン</h2><p class="hint">画面の見た目を自由に変えられます。選んだ内容は保存され、次回もそのままです。勤務表とExcelの中身はどれでも同じです。</p>
+ <div class="dz"><div><h3>1. 雰囲気</h3><div class="looks"><button data-act="look" data-v="pop" aria-pressed="${L==='pop'}"><span class="pv1">ポップ<i></i></span><b>ポップでかわいい</b><small>明るい色と丸い形で、楽しく使えます</small></button>
+ <button data-act="look" data-v="simple" aria-pressed="${L==='simple'}"><span class="pv2">シンプル<i></i></span><b>シンプル</b><small>色や飾りを控えめにした、落ち着いた見た目です</small></button></div></div>
+ <div><h3>2. 色のテーマ</h3><div class="themes">${Object.entries(TT).map(([k,t])=>`<button data-act="theme" data-v="${k}" aria-pressed="${c.theme===k&&!c.pri&&!c.head&&!c.bg}"><span class="sw2"><i style="background:${L==='pop'?t.head:t.pri}"></i><i style="background:${L==='pop'?t.pri:t.bg}"></i></span>${t.n}</button>`).join('')}</div></div>
+ <div><h3>3. 色を自分で選ぶ</h3><div class="cpick"><label><input type="color" data-lc="pri" value="${pri}"> ボタン・強調の色</label>${L==='pop'||c.headColor?'':''}${L==='pop'?`<label><input type="color" data-lc="head" value="${head}"> 上の帯の色</label>`:''}<label><input type="color" data-lc="bg" value="${bg}"> 背景の色</label><button class="btn s" data-act="lookreset">テーマの色に戻す</button></div></div>
+ <div><h3>4. 飾り・文字</h3><div class="toggles">${L==='pop'?tg('dots','上の帯に水玉を入れる')+tg('mascot','キャラクターを表示する')+tg('round','角を丸く、ボタンに影をつける','外すと少しすっきりします')+tg('rfont','丸い文字を使う'):tg('headColor','上の帯をボタンの色で塗る')+tg('rfont','丸い文字を使う','やわらかい印象になります')}</div></div></div></div>`}
 function sheetDef(){return{title:'',wareki:true,legend:'',mark:'shift',showOff:true,showIrr:true,colors:{we:'#f4c8de',closed:'#a3a3a3',hol:'#8fbbe8'},rows:[{id:uid(),name:'団体予約'},{id:uid(),name:'WS受付関連'},{id:uid(),name:'イベントなど'}]}}
-function fixS(){if(S.shifts?.length===1){const sh=S.shifts[0];if(sh.mark==null||sh.mark===''||sh.mark===(sh.name||'').slice(0,1))sh.mark='◯'}S.events||=[];if(S.sheet&&S.sheet.showIrr==null)S.sheet.showIrr=true;S.sheet||=sheetDef();S.sheet.colors||=sheetDef().colors;S.sheet.rows||=[];S.emps.forEach(e=>{e.ng||=[]})}
+function fixS(){S.look||='pop';S.lookCfg||=lookDef();S.lookCfg.pop={...lookDef().pop,...S.lookCfg.pop};S.lookCfg.simple={...lookDef().simple,...S.lookCfg.simple};if(S.shifts?.length===1){const sh=S.shifts[0];if(sh.mark==null||sh.mark===''||sh.mark===(sh.name||'').slice(0,1))sh.mark='◯'}S.events||=[];if(S.sheet&&S.sheet.showIrr==null)S.sheet.showIrr=true;S.sheet||=sheetDef();S.sheet.colors||=sheetDef().colors;S.sheet.rows||=[];S.emps.forEach(e=>{e.ng||=[]})}
 function M(){return S.months[S.ym]||={reqs:{},plan:{},needOv:{},closedD:{},seq:0,seed:1,lost:{},reasons:{},ran:0}}
 const R=()=>S.rules;
 const emp=id=>S.emps.find(e=>e.id===id);
@@ -542,6 +607,7 @@ function vSet(){
  const r=R();
  $('#v-set').innerHTML=`
  <p class="lead">最初に一度だけ設定すれば、次の月からは「2 シフト希望を入れる」から始められます。変更はすぐに自動保存されます。</p>
+ ${designHTML()}
  <div class="card"><h2>従業員</h2><p class="hint">優先度は「優先順位で決める」方式で使います。最低・最高日数と連勤上限は、どの方式でも守るように振り分けます。出られない曜日は赤くなります。</p>
  <div class="scroll"><table class="tbl stack"><thead><tr><th>色</th><th>名前</th><th>優先度</th><th>月の出勤日数（最低〜最高）</th><th>連勤上限</th><th>出られない曜日</th><th>勤務表の区切り線</th><th></th></tr></thead><tbody>
  ${S.emps.map(e=>`<tr><td><input type="color" value="${esc(e.color)}" data-emp="${e.id}" data-f="color" aria-label="色" style="width:40px;height:34px;padding:0;border:0;background:none"></td>
@@ -810,7 +876,7 @@ function openDay(d){dlgD=d;const mo=M(),cl=isClosed(d),ss=shiftsSorted();mo.plan
 function closeDay(){$('#dlg').classList.remove('on');dlgD=null;vPlan()}
 
 /* ---------- 共通描画 ---------- */
-function render(){
+function render(){applyLook();
  const[y,m]=ymParts();$('#monLbl').textContent=`${y}年${m}月`;
  document.querySelectorAll('nav.steps button').forEach(b=>b.setAttribute('aria-selected',String(b.dataset.v===S.tab)));
  for(const t of['set','req','plan'])$('#v-'+t).hidden=S.tab!==t;
@@ -861,6 +927,9 @@ document.addEventListener('click',ev=>{
  case 'sc':{const eid=t.dataset.e,p=(mo.plan[d]||={});snap();const ss=shiftsSorted();let ci=ss.findIndex(sh=>(p[sh.id]||[]).includes(eid));if(ci>=0){p[ss[ci].id]=p[ss[ci].id].filter(x=>x!==eid)}const nx=ss[ci+1];if(nx)(p[nx.id]||=[]).push(eid);save();keepX(vPlan);break}
  case 'radd':{const row=$('#rRow').value,f=+$('#rFrom').value,to=+$('#rTo').value||f,tx=$('#rText').value.trim();if(!row||!f||!tx){toast('行・日付・文字を入れてください');break}(mo.ranges||=[]).push({id:uid(),row,from:Math.min(f,to),to:Math.max(f,to),text:tx,color:$('#rColor').value});save();keepX(vPlan);toast('期間メモを追加しました');break}
  case 'rdel':mo.ranges=(mo.ranges||[]).filter(x=>x.id!==t.dataset.id);save();keepX(vPlan);break;
+ case 'look':S.look=t.dataset.v;fixS();save();render();toast(S.look==='simple'?'シンプルなデザインにしました':'ポップなデザインにしました');break;
+ case 'theme':{const c=S.lookCfg[S.look==='simple'?'simple':'pop'];c.theme=t.dataset.v;c.pri=c.head=c.bg='';save();applyLook();vSet();break}
+ case 'lookreset':{const c=S.lookCfg[S.look==='simple'?'simple':'pop'];c.pri=c.head=c.bg='';save();applyLook();vSet();toast('テーマの色に戻しました');break}
  case 'evadd':S.events.push({id:uid(),name:'月例会議',kind:'nth',n:1,w:1,day:1,row:S.sheet.rows.find(r=>/イベント|予定/.test(r.name))?.id||''});save();vSet();break;
  case 'evdel':S.events=S.events.filter(x=>x.id!==t.dataset.id);save();vSet();break;
  case 'mradd':S.sheet.rows.push({id:uid(),name:'新しいメモ行'});save();vSet();break;
@@ -890,6 +959,8 @@ document.addEventListener('input',ev=>{const t=ev.target;
  else if(t.dataset.memo){const mo=M();((mo.memo||={})[t.dataset.memo]||={})[t.dataset.d]=(t.innerText??t.textContent).trim();save()}
  else if(t.dataset.sheet){const k=t.dataset.sheet;S.sheet[k]=t.type==='checkbox'?t.checked:t.value;save()}
  else if(t.dataset.scol){S.sheet.colors[t.dataset.scol]=t.value;save()}
+ else if(t.dataset.lc){if(/^#[0-9a-f]{6}$/i.test(t.value)){S.lookCfg[S.look==='simple'?'simple':'pop'][t.dataset.lc]=t.value;applyLook();save()}}
+ else if(t.dataset.lt){S.lookCfg[S.look==='simple'?'simple':'pop'][t.dataset.lt]=t.checked;applyLook();save()}
  else if(t.dataset.ev){const ev=S.events.find(x=>x.id===t.dataset.ev);if(ev){ev[t.dataset.f]=t.value;save();if(t.tagName==='SELECT')vSet()}}
  else if(t.dataset.mrow){const r=S.sheet.rows.find(x=>x.id===t.dataset.mrow);if(r){r.name=t.value;save()}}});
 document.addEventListener('change',ev=>{const t=ev.target;
