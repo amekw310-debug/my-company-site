@@ -3,3 +3,4 @@ Allow: /
 Disallow: /index-aweb-works.html
 
 Sitemap: https://a-webworks.jp/sitemap.xml
+Sitemap: https://a-webworks.jp/tamura/sitemap.xml

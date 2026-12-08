@@ -1,0 +1,302 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>スタッフ田村の部屋｜パソコンショップエムズスタッフのWeb・AI・PC奮闘記</title><meta name="description" content="パソコンショップエムズで働くスタッフ田村の個人ページ。PC・Web制作・SNS運用・AI活用・自作ツールなど、仕事で試したことや制作物を紹介しています。"><link rel="canonical" href="https://a-webworks.jp/tamura/"><meta property="og:title" content="スタッフ田村の部屋｜パソコンショップエムズスタッフ"><meta property="og:description" content="パソコンショップエムズで働くスタッフ田村の個人ページ。PC・Web・SNS・AI・自作ツールなど、試したことや作ったものを紹介しています。"><meta property="og:type" content="website"><meta property="og:url" content="https://a-webworks.jp/tamura/"><meta property="og:image" content="https://a-webworks.jp/images/room/logo.webp"><meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="/room.css">
+<link rel="stylesheet" href="/column.css">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap">
+<style>
+:root{
+  --hp-ink:#2b2320; --hp-ink2:#5a4f49; --hp-accent:#c35b45; --hp-accent-deep:#a9472f;
+  --hp-mark:#f4c9bd; --hp-sage:#7f9472; --hp-cream:#faf6f0; --hp-surface:#fffdf9; --hp-line:#ecdfd6;
+  --hp-head:"Noto Sans JP",system-ui,sans-serif;
+}
+body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
+main{overflow-x:clip}
+.hp-sec{padding:76px 0;scroll-margin-top:16px}
+.hp-sec.white{background:var(--hp-surface)}
+.hp-eyebrow{font-family:var(--hp-head);font-weight:800;font-size:14px;letter-spacing:.06em;color:var(--hp-accent);margin:0 0 10px}
+.hp-eyebrow .num{color:var(--hp-sage);margin-right:8px}
+.hp-h2{font-family:var(--hp-head);font-weight:900;font-size:clamp(26px,4.4vw,42px);line-height:1.3;letter-spacing:.01em;color:var(--hp-ink);margin:0 0 16px}
+.hp-h2 mark{background:linear-gradient(transparent 56%, var(--hp-mark) 56%);color:inherit;padding:0 .06em;border-radius:2px}
+.hp-lead{font-size:16px;line-height:1.95;color:var(--hp-ink2);max-width:640px}
+.hp-lead b{color:var(--hp-accent-deep)}
+.hp-btn{display:inline-flex;align-items:center;gap:12px;background:var(--hp-accent);color:#fff;font-family:var(--hp-head);font-weight:800;font-size:16px;padding:15px 28px;border-radius:50px;box-shadow:0 10px 24px -10px rgba(170,71,47,.6);transition:transform .12s, background .2s;text-decoration:none}
+.hp-btn:hover{background:var(--hp-accent-deep);transform:translateY(-1px)}
+.hp-btn span{transition:transform .2s}.hp-btn:hover span{transform:translateX(3px)}
+.hp-btn2{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--hp-sage);color:#45573c;background:#fff;font-family:var(--hp-head);font-weight:800;font-size:15px;padding:13px 24px;border-radius:50px;text-decoration:none}
+.hp-btn2:hover{background:#eef2ea}
+
+/* ===== HERO（本人紹介型） ===== */
+.t-hero{position:relative;overflow:hidden;background:radial-gradient(1000px 520px at 84% 10%, #eaf0e4, transparent 60%), linear-gradient(180deg,#fbf7f2 0%, #f4efe7 100%);padding:40px 0 58px}
+.t-hero .wrap{display:grid;grid-template-columns:1.12fr .88fr;gap:44px;align-items:center}
+.t-badge{display:inline-flex;align-items:center;gap:8px;background:var(--hp-sage);color:#fff;font-family:var(--hp-head);font-weight:800;font-size:13.5px;letter-spacing:.03em;padding:8px 16px;border-radius:50px}
+.t-hero h1{font-family:var(--hp-head);font-weight:900;line-height:1.22;letter-spacing:.01em;color:var(--hp-ink);margin:16px 0 0;font-size:clamp(30px,5.4vw,52px)}
+.t-hero h1 .lead-ms{display:block;font-size:.42em;font-weight:800;color:var(--hp-accent-deep);letter-spacing:.02em;margin-bottom:6px}
+.t-sub{font-size:16.5px;line-height:1.9;color:var(--hp-ink2);margin:18px 0 0;max-width:560px}
+.t-note{display:flex;gap:10px;background:#fff;border:1px dashed var(--hp-sage);border-radius:14px;padding:13px 16px;font-size:13.5px;line-height:1.75;color:#4a6049;margin:20px 0 0;max-width:560px}
+.t-note::before{content:"👋";font-size:16px;flex:none}
+.t-hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
+.t-heroart{background:#f4e4dc;border-radius:38px 38px 22px 38px;padding:22px;overflow:hidden}
+.t-heroart img{width:100%;display:block}
+@media(max-width:860px){.t-hero .wrap{grid-template-columns:1fr;gap:24px}.t-heroart{max-width:300px;margin:0 auto}}
+
+/* ===== 01 はじめまして ===== */
+.hp-split{display:grid;grid-template-columns:.9fr 1.1fr;gap:44px;align-items:center}
+.portrait2{background:#f4e4dc;border-radius:50% 50% 30px 30px;padding:22px 22px 0;max-width:300px;margin:auto;overflow:hidden}
+.portrait2 img{width:100%;display:block}
+.hp-check{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:11px}
+.hp-check li{position:relative;padding-left:32px;font-size:15px;color:var(--hp-ink);line-height:1.7}
+.hp-check li::before{content:"";position:absolute;left:0;top:2px;width:21px;height:21px;border-radius:50%;background:var(--hp-sage);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l4 4 10-10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:15px;background-repeat:no-repeat;background-position:center}
+@media(max-width:860px){.hp-split{grid-template-columns:1fr;gap:26px}}
+
+/* ===== 02 やっていること ===== */
+.doing{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.doing .d{background:var(--hp-surface);border:1px solid var(--hp-line);border-radius:18px;padding:22px 22px 20px;box-shadow:0 14px 30px -26px rgba(120,70,50,.5)}
+.doing .d .ic{font-size:24px;line-height:1}
+.doing .d h3{font-family:var(--hp-head);font-weight:800;font-size:16.5px;margin:10px 0 6px;color:var(--hp-ink)}
+.doing .d p{font-size:13.5px;line-height:1.8;color:var(--hp-ink2);margin:0}
+@media(max-width:760px){.doing{grid-template-columns:1fr 1fr;gap:12px}}
+@media(max-width:430px){.doing{grid-template-columns:1fr}}
+
+/* ===== 03 作ったもの・試したもの ===== */
+.made{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
+.made .m{background:var(--hp-surface);border:1px solid var(--hp-line);border-radius:18px;overflow:hidden;box-shadow:0 14px 30px -24px rgba(120,70,50,.5);display:flex;flex-direction:column}
+.made .m .ph{aspect-ratio:16/10;overflow:hidden}
+.made .m .ph img{width:100%;height:100%;object-fit:cover;display:block}
+.made .m .mb{padding:16px 18px 18px}
+.made .m h3{font-family:var(--hp-head);font-weight:800;font-size:16px;margin:0 0 6px;color:var(--hp-ink)}
+.made .m p{font-size:13px;line-height:1.75;color:var(--hp-ink2);margin:0}
+@media(max-width:760px){.made{grid-template-columns:1fr}}
+
+/* ===== 05 体験ツール ===== */
+.cards{display:grid;gap:20px}
+.cards.try4{grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}
+.work{background:var(--hp-surface);border:1px solid var(--hp-line);border-radius:20px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 16px 34px -26px rgba(120,70,50,.55)}
+.work-art{height:190px;overflow:hidden}
+.work-art img{width:100%;height:100%;object-fit:cover;display:block}
+.work-body{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
+.work-body small{font-family:var(--hp-head);font-weight:800;font-size:12px;color:var(--hp-accent)}
+.work-body h3{font-family:var(--hp-head);font-weight:900;font-size:18px;margin:6px 0 8px;color:var(--hp-ink)}
+.work-body p{font-size:13.5px;line-height:1.75;color:var(--hp-ink2);margin:0 0 16px}
+.work-body .more{align-self:flex-start;display:inline-flex;align-items:center;gap:8px;background:var(--hp-accent);color:#fff;padding:11px 20px;border-radius:50px;font-family:var(--hp-head);font-weight:800;font-size:14.5px;margin-top:auto;text-decoration:none;box-shadow:0 8px 20px -10px rgba(170,71,47,.6);transition:transform .12s,filter .2s}
+.work-body .more:hover{filter:brightness(1.05);transform:translateY(-1px)}
+.tools-note{font-size:13px;color:var(--hp-ink2);margin:20px 0 0}
+
+/* ===== 04 コラム ===== */
+.hp-colbanner{margin:26px 0 6px;border-radius:24px;overflow:hidden;aspect-ratio:16/5;box-shadow:0 18px 40px -30px rgba(120,70,50,.55)}
+.hp-colbanner img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
+@media(max-width:760px){.hp-colbanner{aspect-ratio:16/8;border-radius:18px}}
+
+/* ===== 06 エムズで ===== */
+.ems-card{background:#eef2ea;border-radius:24px;padding:30px 32px;display:grid;grid-template-columns:auto 1fr;gap:26px;align-items:center}
+.ems-card .ems-ic{width:116px;height:116px;border-radius:20px;background:#fff;display:grid;place-items:center;font-size:52px;flex:none}
+.ems-card h3{font-family:var(--hp-head);font-weight:900;font-size:21px;margin:0 0 8px;color:var(--hp-ink)}
+.ems-card p{font-size:14.5px;line-height:1.9;color:var(--hp-ink2);margin:0 0 8px}
+.ems-days{font-weight:900;color:var(--hp-accent-deep)}
+@media(max-width:560px){.ems-card{grid-template-columns:1fr;text-align:center;padding:26px 22px;gap:16px}.ems-card .ems-ic{margin:auto;width:92px;height:92px;font-size:42px}}
+
+/* ===== 07 A@Web導線 ===== */
+.wp-band{background:#fff;border:1px solid var(--hp-line);border-radius:24px;padding:36px 34px;text-align:center;box-shadow:0 20px 44px -30px rgba(120,70,50,.5)}
+.wp-band .eyebrow{font-family:var(--hp-head);font-weight:800;font-size:13px;letter-spacing:.14em;color:var(--hp-sage)}
+.wp-band h3{font-family:var(--hp-head);font-weight:900;font-size:clamp(21px,3.6vw,30px);color:var(--hp-ink);margin:8px 0 12px}
+.wp-band p{font-size:15px;line-height:1.95;color:var(--hp-ink2);max-width:620px;margin:0 auto 22px}
+
+/* 個人運営の明示 */
+.t-disclaimer{font-size:12.5px;color:var(--hp-ink2);line-height:1.85;background:var(--hp-surface);border:1px solid var(--hp-line);border-radius:12px;padding:14px 16px;margin-top:24px}
+.t-disclaimer b{color:var(--hp-ink)}
+</style>
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PWDC3SLBV3"></script>
+<script>
+  window.dataLayer = window.dataLayer || [];
+  function gtag(){dataLayer.push(arguments);}
+  gtag('js', new Date());
+  gtag('config', 'G-PWDC3SLBV3');
+</script></head>
+<body class="hp">
+<a class="skip" href="#main">本文へ</a>
+<header class="header"><div class="wrap nav">
+  <a href="/tamura/" class="brand"><img src="/images/room/logo.webp" alt="スタッフ田村の部屋"></a>
+  <nav aria-label="メインメニュー">
+    <a href="#hello">はじめまして</a>
+    <a href="#doing">やっていること</a>
+    <a href="/tamura/column/">コラム</a>
+    <a href="#tools">ツール</a>
+    <a href="/">A@Web Works</a>
+  </nav>
+</div></header>
+
+<main id="main">
+
+  <!-- HERO：本人紹介型 -->
+  <section class="t-hero"><div class="wrap">
+    <div class="t-head">
+      <span class="t-badge">🏠 パソコンショップエムズ スタッフ</span>
+      <h1><span class="lead-ms">パソコンショップエムズ</span>スタッフ田村の部屋</h1>
+      <p class="t-sub">普段はパソコンショップエムズで働きながら、ホームページ制作・SNS運用・AI活用など、仕事に役立ちそうなことを、いろいろ試しています。</p>
+      <div class="t-note">エムズの公式サイトから来てくださった方へ。こちらは<b>スタッフ田村が個人で運営しているページ</b>です。お店の広告ではありません。</div>
+      <div class="t-hero-cta">
+        <a class="hp-btn" href="#doing">どんなことをしているか見る <span>→</span></a>
+        <a class="hp-btn2" href="#tools">作ったツールをさわる</a>
+      </div>
+    </div>
+    <div class="t-heroart">
+      <img src="/images/room/hello.webp" alt="あいさつする田村のキャラクター">
+    </div>
+  </div></section>
+
+  <!-- 01 はじめまして -->
+  <section id="hello" class="hp-sec"><div class="wrap hp-split">
+    <div class="portrait2"><img src="/images/room/point.webp" alt="田村のキャラクター" loading="lazy"></div>
+    <div>
+      <p class="hp-eyebrow"><span class="num">01</span>はじめまして</p>
+      <h2 class="hp-h2">エムズで働く、<mark>田村です。</mark></h2>
+      <p class="hp-lead">パソコンショップエムズのスタッフとして働いています。普段お店にいるスタッフが、こんなこともやっています——という距離感で見ていただけたらうれしいです。</p>
+      <ul class="hp-check">
+        <li>パソコンショップで接客・販売・お困りごと解決</li>
+        <li>中古パソコンやPC関連のご案内</li>
+        <li>お店のInstagram運用・販促物づくり</li>
+        <li>ホームページ・Web まわりのお手伝い</li>
+      </ul>
+    </div>
+  </div></section>
+
+  <!-- 02 こんなことをしています -->
+  <section id="doing" class="hp-sec white"><div class="wrap">
+    <p class="hp-eyebrow"><span class="num">02</span>こんなことをしています</p>
+    <h2 class="hp-h2">仕事に使える形で、<br>いろいろ試しています。</h2>
+    <p class="hp-lead">「プロですごいでしょ」ではなく、実際に手を動かして試しながら、仕事で使える形にしています。</p>
+    <div class="doing">
+      <div class="d"><div class="ic">🖥️</div><h3>ホームページ制作</h3><p>小さなお店や個人向けのサイトづくり。スマホ対応や公開後の更新まで。</p></div>
+      <div class="d"><div class="ic">📷</div><h3>SNS運用</h3><p>Instagramなどの投稿づくり・運用。お店の発信をお手伝いしています。</p></div>
+      <div class="d"><div class="ic">🤖</div><h3>AI活用</h3><p>AIを使って、日々の作業をラクにする工夫を試しています。</p></div>
+      <div class="d"><div class="ic">🧰</div><h3>自作ツール</h3><p>「これ自動でできたら」を、自分用の小さな便利ツールにしています。</p></div>
+      <div class="d"><div class="ic">💻</div><h3>PC関連</h3><p>パソコン選びや設定、トラブルのご相談など、お店での経験を活かして。</p></div>
+      <div class="d"><div class="ic">🎨</div><h3>デザイン・販促物</h3><p>POPやチラシなど、お店で使う販促物のデザインもつくっています。</p></div>
+    </div>
+  </div></section>
+
+  <!-- 03 作ったもの・試したもの -->
+  <section id="made" class="hp-sec"><div class="wrap">
+    <p class="hp-eyebrow"><span class="num">03</span>作ったもの・試したもの</p>
+    <h2 class="hp-h2">実際に、作ってみました。</h2>
+    <p class="hp-lead">仕事や暮らしの「めんどくさい」を、形にしてみたものです。下の「体験ツール」では、実際にさわって試せます。</p>
+    <div class="made">
+      <div class="m"><div class="ph"><img src="/images/thumb-kseq.webp" alt="ホームページ制作の実績イメージ" loading="lazy"></div><div class="mb"><h3>ホームページ制作</h3><p>お店や事業のサイトを制作。実績はA@Web Worksのページで紹介しています。</p></div></div>
+      <div class="m"><div class="ph"><img src="/images/usecase/fukuro.webp" alt="封筒で袋分けして家計を管理するイメージ" loading="lazy"></div><div class="mb"><h3>給与振り分けツール</h3><p>手取りを入れるだけで、固定費や項目ごとに自動で振り分け。</p></div></div>
+      <div class="m"><div class="ph"><img src="/images/usecase/inu.webp" alt="愛犬とカレンダーで予定を管理するイメージ" loading="lazy"></div><div class="mb"><h3>愛犬の管理ツール</h3><p>お世話の予定や記念日、行きつけのカフェまで、まるごと管理。</p></div></div>
+      <div class="m"><div class="ph"><img src="/images/usecase/shift.webp" alt="タブレットでシフト表を確認するイメージ" loading="lazy"></div><div class="mb"><h3>シフト自動作成ツール</h3><p>勤務希望を貼り付けるだけで、月のシフト表を自動で作成。</p></div></div>
+      <div class="m"><div class="ph"><img src="/images/usecase/column.webp" alt="AIやWebについて学ぶイメージ" loading="lazy"></div><div class="mb"><h3>AIで仕事を効率化</h3><p>AIを使った文章づくりや作業の時短を、実際に試してコラムで発信。</p></div></div>
+      <div class="m"><div class="ph"><img src="/images/usecase/kids.webp" alt="予定管理のイメージ" loading="lazy"></div><div class="mb"><h3>SNS投稿・販促づくり</h3><p>お店のSNS投稿や販促物を、見やすく伝わる形でつくっています。</p></div></div>
+    </div>
+  </div></section>
+
+  <!-- 05 体験ツール -->
+  <section id="tools" class="hp-sec white"><div class="wrap">
+    <p class="hp-eyebrow"><span class="num">04</span>体験ツール</p>
+    <h2 class="hp-h2">ちょっと、さわってみてください。</h2>
+    <p class="hp-lead">登録不要・無料・スマホOK。本物のサンプルなので、言葉で読むより1回さわるほうが早いはずです。</p>
+    <div class="cards try4">
+      <article class="work">
+        <div class="work-art"><img src="/images/usecase/fukuro.webp" alt="封筒で袋分けして家計を管理するイメージ" loading="lazy"></div>
+        <div class="work-body">
+          <small>自主制作 / 便利ツール</small>
+          <h3>給与振り分けツール</h3>
+          <p>手取りを入れるだけで、固定費や項目ごとに自動で振り分け。家計のめんどうな計算をなくします。</p>
+          <a class="more" href="/tamura/tools/kyuyo-fukuro.html">さわってみる →</a>
+        </div>
+      </article>
+      <article class="work">
+        <div class="work-art"><img src="/images/usecase/inu.webp" alt="愛犬とカレンダーで予定を管理するイメージ" loading="lazy"></div>
+        <div class="work-body">
+          <small>自主制作 / 便利ツール</small>
+          <h3>愛犬の管理ツール</h3>
+          <p>お迎え費用の返済、記念日やお世話の予定、行きつけのカフェまで。愛犬との暮らしをまるごと管理。</p>
+          <a class="more" href="/tamura/tools/wanko-techo.html">さわってみる →</a>
+        </div>
+      </article>
+      <article class="work">
+        <div class="work-art"><img src="/images/usecase/shift.webp" alt="タブレットでシフト表を確認するイメージ" loading="lazy"></div>
+        <div class="work-body">
+          <small>自主制作 / 便利ツール</small>
+          <h3>シフト自動作成ツール</h3>
+          <p>勤務希望を貼り付けるだけ。必要人数や公平ルールに合わせて、月のシフト表を自動で組みます。</p>
+          <a class="more" href="/tamura/tools/shift-maker.html">さわってみる →</a>
+        </div>
+      </article>
+    </div>
+    <p class="tools-note">※ ほかのツールも、準備ができ次第こちらで公開していきます。</p>
+  </div></section>
+
+  <!-- 04 コラム -->
+  <section id="column" class="hp-sec"><div class="wrap">
+    <p class="hp-eyebrow"><span class="num">05</span>コラム</p>
+    <h2 class="hp-h2">試したこと、勉強したこと。</h2>
+    <p class="hp-lead">パソコンの知識、AI活用、Web制作、SNS、仕事で試したこと、奮闘日記まで。初心者にも分かりやすく、少しずつ書いていきます。</p>
+    <div class="hp-colbanner"><img src="/images/usecase/column.webp" alt="くつろぎながらコラムを読むイメージ" loading="lazy"></div>
+    <!-- COLUMN_LATEST:START -->
+      <div class="c-cards"><article class="c-card">
+  <a class="c-thumb" href="/tamura/column/homepage-small-business/"><img src="/images/room/works.webp" alt="ホームページ制作のイメージ" loading="lazy"></a>
+  <div class="c-body">
+    <a class="c-cat" href="/tamura/column/web-sns/">ホームページ制作・SNS活用</a>
+    <h3 class="c-ttl"><a href="/tamura/column/homepage-small-business/">小さなお店・個人にホームページは必要？メリットと小さく始める方法</a></h3>
+    <p class="c-desc">SNSがあればホームページは不要？小さなお店や個人にとってのホームページのメリットと、費用をおさえて小さく始める方法を、初心者にも分かりやすく解説します。</p>
+    <div class="c-meta"><time datetime="2026-12-06">2026年12月6日</time></div>
+  </div>
+</article><article class="c-card">
+  <a class="c-thumb" href="/tamura/column/memory-8gb-16gb/"><img src="/images/room/study.webp" alt="パソコンのメモリについて学ぶイメージ" loading="lazy"></a>
+  <div class="c-body">
+    <a class="c-cat" href="/tamura/column/pc/">パソコンのお役立ち情報</a>
+    <h3 class="c-ttl"><a href="/tamura/column/memory-8gb-16gb/">パソコンのメモリは8GBと16GB、どっちを選べばいい？初心者向けに解説</a></h3>
+    <p class="c-desc">パソコンのメモリ（RAM）は8GBと16GBのどちらを選べばいい？用途別の目安や、後悔しない選び方を初心者にも分かりやすく解説します。中古パソコン選びの注意点も。</p>
+    <div class="c-meta"><time datetime="2026-12-06">2026年12月6日</time></div>
+  </div>
+</article></div>
+      <!-- COLUMN_LATEST:END -->
+    <div style="text-align:center;margin-top:30px"><a class="hp-btn" href="/tamura/column/">コラム一覧を見る <span>→</span></a></div>
+  </div></section>
+
+  <!-- 06 エムズで私を見つけたら -->
+  <section id="ems" class="hp-sec white"><div class="wrap">
+    <p class="hp-eyebrow"><span class="num">06</span>エムズで私を見つけたら</p>
+    <div class="ems-card">
+      <div class="ems-ic">🐾</div>
+      <div>
+        <h3>お店で見かけたら、気軽にどうぞ。</h3>
+        <!-- 勤務曜日：ここを変更してください -->
+        <p><span class="ems-days">月・木</span>を中心に、パソコンショップエムズで勤務しています。</p>
+        <!-- /勤務曜日 -->
+        <p>パソコンのことはもちろん、ホームページやSNSについて気になることがあれば、お店で見かけたときに声をかけてもらっても大丈夫です。</p>
+      </div>
+    </div>
+    <p class="t-disclaimer">※ このページは、パソコンショップエムズのスタッフ田村が<b>個人で運営</b>しています。ここで紹介しているホームページ制作・SNS運用・ツールなどは、<b>田村個人（A@Web Works）の活動</b>であり、パソコンショップエムズの公式サービスではありません。お店の商品・修理などの公式な窓口とは分けて承っています。</p>
+  </div></section>
+
+  <!-- 07 Web制作・SNS運用について -->
+  <section id="web-partner" class="hp-sec"><div class="wrap">
+    <div class="wp-band">
+      <p class="eyebrow">07 / FOR WEB &amp; SNS</p>
+      <h3>ホームページ・SNSのご相談について</h3>
+      <p>個人では <b>A@Web Works</b> として、ホームページ制作やSNS運用のご相談も受けています。「うちにも必要かな？」という段階からで大丈夫です。くわしくは、事業サイトをご覧ください。</p>
+      <a class="hp-btn" href="/">A@Web Works を見る <span>→</span></a>
+    </div>
+  </div></section>
+
+</main>
+
+<footer><div class="wrap footer">
+  <img src="/images/room/logo.webp" alt="スタッフ田村の部屋" loading="lazy">
+  <div>
+    <p>パソコンショップエムズ スタッフ田村の部屋（個人運営）</p>
+    <div class="links">
+      <a href="/">A@Web Works（事業サイト）</a>
+      <a href="https://x.com/aweb0310" target="_blank" rel="noopener noreferrer">X ↗</a>
+      <a href="https://www.instagram.com/a.at.webworks/" target="_blank" rel="noopener noreferrer">Instagram ↗</a>
+      <a href="https://note.com/limber_pipit4642" target="_blank" rel="noopener noreferrer">note ↗</a>
+      <!-- エムズ公式サイトのURLが決まったら、下のコメントを外してhrefに設定してください（外部リンク）
+      <a href="（エムズ公式サイトのURL）" target="_blank" rel="noopener noreferrer">パソコンショップエムズ 公式 ↗</a>
+      -->
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </div>
+    <small>© 2026 A@Web Works（田村）</small>
+  </div>
+</div></footer>
+</body></html>

@@ -1,386 +1,899 @@
-<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>その“めんどくさい”、AIでなくせます。｜便利ツール＆ホームページ制作 - A@Web Works</title><meta name="description" content="毎日の「めんどくさい」を、AIでつくる“あなた専用の便利ツール”で解決。家計・ペット管理などの無料ツールを今すぐ体験できます。ホームページ制作も。運営：パソコンショップエムズ 田村。"><link rel="canonical" href="https://a-webworks.jp/"><meta property="og:title" content="その“めんどくさい”、AIでなくせます。"><meta property="og:description" content="毎日の面倒を、AIでつくる“あなた専用の道具”で解決。無料ツールを今すぐ体験できます。"><meta property="og:image" content="https://a-webworks.jp/images/room/logo.webp"><meta property="og:url" content="https://a-webworks.jp/">
-<link rel="stylesheet" href="room.css">
-<link rel="stylesheet" href="column.css">
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;800;900&display=swap">
-<style>
-:root{
-  --hp-ink:#2b2320; --hp-ink2:#5a4f49; --hp-accent:#c35b45; --hp-accent-deep:#a9472f;
-  --hp-mark:#f4c9bd; --hp-sage:#7f9472; --hp-cream:#faf6f0; --hp-surface:#fffdf9; --hp-line:#ecdfd6;
-  --hp-head:"Noto Sans JP",system-ui,sans-serif;
-}
-/* ベースのフォントを少し引き締める */
-body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
-.hp main, main{overflow-x:clip}
-.hp-sec{padding:84px 0;scroll-margin-top:16px}
-.hp-sec.white{background:var(--hp-surface)}
-.hp-eyebrow{font-family:var(--hp-head);font-weight:800;font-size:14px;letter-spacing:.06em;color:var(--hp-accent);margin:0 0 10px}
-.hp-h2{font-family:var(--hp-head);font-weight:900;font-size:clamp(28px,4.6vw,46px);line-height:1.28;letter-spacing:.01em;color:var(--hp-ink);margin:0 0 18px}
-.hp-h2 mark,.hp-h1 mark{background:linear-gradient(transparent 56%, var(--hp-mark) 56%);color:inherit;padding:0 .06em;border-radius:2px}
-.hp-lead{font-size:16.5px;line-height:1.95;color:var(--hp-ink2);max-width:640px}
-.hp-lead b{color:var(--hp-accent-deep)}
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4A4A4A">
+  <title>建設業・中小企業のホームページ制作｜A@Web Works</title>
+  <meta name="description" content="社内にWeb担当者がいない中小企業・地域事業者・個人事業主のWebまわりをまとめてサポート。建設業での実務経験を活かし、ホームページ制作・リニューアルから公開後の更新・保守・SNS運用まで継続してお手伝いします。ご相談・お見積りは無料です。">
+  <meta name="robots" content="index, follow">
+  <script>document.documentElement.classList.add('js');</script>
 
-/* ===== HERO ===== */
-.hp-hero{position:relative;overflow:hidden;background:radial-gradient(1100px 560px at 86% 16%, #f7ddd1, transparent 60%), linear-gradient(180deg,#fbf7f2 0%, #f6ede5 100%);padding:40px 0 68px}
-.hp-hero-grid{display:grid;grid-template-columns:1.12fr .88fr;grid-template-areas:"head art" "foot art";column-gap:48px;row-gap:14px;align-items:start}
-.hp-hero-head{grid-area:head;align-self:end}
-.hp-hero-art{grid-area:art;align-self:center}
-.hp-hero-foot{grid-area:foot;align-self:start}
-.hp-hero-foot .hp-cta{margin-top:12px}
-.hp-kicker{display:inline-flex;align-items:center;gap:7px;background:var(--hp-ink);color:#fff;font-family:var(--hp-head);font-weight:800;font-size:15px;letter-spacing:.03em;padding:9px 18px;border-radius:50px}
-.hp-h1{font-family:var(--hp-head);font-weight:900;font-size:clamp(40px,8.4vw,86px);line-height:1.1;letter-spacing:.005em;color:var(--hp-ink);margin:20px 0 0}
-.hp-hero .hp-lead{margin:20px 0 0;font-size:17px}
-.hp-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:28px}
-.hp-btn{display:inline-flex;align-items:center;gap:12px;background:var(--hp-accent);color:#fff;font-family:var(--hp-head);font-weight:800;font-size:16px;padding:15px 28px;border-radius:50px;box-shadow:0 10px 24px -10px rgba(170,71,47,.6);transition:transform .12s, background .2s}
-.hp-btn:hover{background:var(--hp-accent-deep);transform:translateY(-1px)}
-.hp-btn span{transition:transform .2s}.hp-btn:hover span{transform:translateX(3px)}
-.hp-btn2{display:inline-flex;align-items:center;gap:8px;border:2px solid var(--hp-sage);color:#45573c;background:#fff;font-family:var(--hp-head);font-weight:800;font-size:15px;padding:13px 24px;border-radius:50px}
-.hp-btn2:hover{background:#eef2ea}
-.hp-microtrust{font-size:12.5px;color:var(--hp-ink2);margin:16px 0 0}
-.hp-hero-art{position:relative}
-.hp-hero-art img{width:100%;border-radius:30px 30px 30px 60px;box-shadow:0 30px 60px -30px rgba(120,70,50,.5)}
-.hp-float{position:absolute;background:#fff;border-radius:14px;padding:9px 14px;font-weight:800;font-family:var(--hp-head);font-size:13px;color:var(--hp-ink);box-shadow:0 12px 28px -12px rgba(90,50,40,.45);display:flex;align-items:center;gap:7px}
-.hp-float.f1{top:14px;left:-10px}
-.hp-float.f2{bottom:22px;right:-6px}
-.hp-float b{color:var(--hp-accent);font-size:15px}
+  <!-- Google Analytics -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PWDC3SLBV3"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-PWDC3SLBV3');
+  </script>
 
-/* ===== PROBLEM (あるある) ===== */
-.hp-pains{display:grid;grid-template-columns:repeat(2,1fr);gap:20px;margin-top:30px}
-.hp-pain{background:var(--hp-surface);border:1px solid var(--hp-line);border-radius:22px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 18px 38px -28px rgba(120,70,50,.6)}
-.hp-pain .media{position:relative;aspect-ratio:16/9;overflow:hidden}
-.hp-pain .media::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(180deg,rgba(250,246,240,.05),rgba(250,246,240,.18))}
-.hp-pain .media img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
-.hp-pain:hover .media img{transform:scale(1.05)}
-.hp-pain .media::after{content:attr(data-no);position:absolute;top:12px;left:12px;width:34px;height:34px;border-radius:50%;background:var(--hp-accent);color:#fff;font-family:var(--hp-head);font-weight:900;font-size:16px;display:grid;place-items:center;box-shadow:0 6px 14px -6px rgba(170,71,47,.8);z-index:2}
-.hp-pain .body{padding:18px 22px 20px}
-.hp-pain b{display:block;font-family:var(--hp-head);font-weight:900;font-size:18px;color:var(--hp-ink);line-height:1.5;letter-spacing:.01em}
-.hp-pain span{display:block;font-size:14px;color:var(--hp-ink2);line-height:1.75;margin-top:6px}
-.hp-bridge{font-family:var(--hp-head);font-weight:900;font-size:clamp(20px,3vw,28px);color:var(--hp-ink);text-align:center;margin:34px 0 0}
-.hp-bridge b{color:var(--hp-accent)}
-@media(max-width:760px){.hp-pains{grid-template-columns:1fr;gap:16px}.hp-pain .media{aspect-ratio:16/9}}
-/* 体験ツール：4枚対応グリッド */
-.cards.try4{grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}
-.cards.try4 .work{display:flex;flex-direction:column}
-.cards.try4 .work-body{display:flex;flex-direction:column;flex:1}
-.cards.try4 .more{align-self:flex-start;display:inline-flex !important;align-items:center;gap:8px;background:var(--hp-accent);color:#fff !important;padding:11px 20px;border-radius:50px;font-family:var(--hp-head);font-weight:800;font-size:14.5px;margin-top:auto !important;text-decoration:none;box-shadow:0 8px 20px -10px rgba(170,71,47,.6);transition:transform .12s,filter .2s}
-.cards.try4 .work-body p{margin-bottom:16px}
-.cards.try4 .more:hover{filter:brightness(1.05);transform:translateY(-1px)}
-/* ツールカードの用途アイキャッチ */
-.work-art.ec{padding:0;display:block;height:200px}
-.ec-svg{width:100%;height:100%;display:block}
-.work-art.ec img{width:100%;height:100%;object-fit:cover;display:block}
-/* 「こんなのお願いできる？」の実例写真カード */
-.hp-exs{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:28px}
-.hp-ex{margin:0;background:var(--hp-surface);border:1px solid var(--hp-line);border-radius:18px;overflow:hidden;box-shadow:0 14px 30px -22px rgba(120,70,50,.5)}
-.hp-ex .ph{aspect-ratio:16/10;overflow:hidden}
-.hp-ex img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .4s}
-.hp-ex:hover img{transform:scale(1.04)}
-.hp-ex figcaption{display:flex;align-items:center;gap:8px;font-family:var(--hp-head);font-weight:800;font-size:14.5px;color:var(--hp-ink);padding:14px 16px}
-.hp-ex figcaption::before{content:"🔧";font-size:14px}
-@media(max-width:760px){.hp-exs{grid-template-columns:1fr}}
-/* 新着コラムのバナー */
-.hp-colbanner{margin:26px 0 4px;border-radius:24px;overflow:hidden;aspect-ratio:16/5;box-shadow:0 18px 40px -30px rgba(120,70,50,.55)}
-.hp-colbanner img{width:100%;height:100%;object-fit:cover;object-position:50% 30%;display:block}
-@media(max-width:760px){.hp-colbanner{aspect-ratio:16/8;border-radius:18px;margin:20px 0 2px}}
+  <!-- ===== Google Search Console 所有権確認タグ（ここに貼り付け） ===== -->
+  <!-- <meta name="google-site-verification" content="ここにcontent値を入れてください"> -->
 
-/* ===== SOLUTION ===== */
-.hp-split{display:grid;grid-template-columns:1.05fr .95fr;gap:48px;align-items:center}
-.hp-check{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:12px}
-.hp-check li{position:relative;padding-left:34px;font-size:15.5px;color:var(--hp-ink);line-height:1.7}
-.hp-check li::before{content:"";position:absolute;left:0;top:2px;width:22px;height:22px;border-radius:50%;background:var(--hp-sage);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l4 4 10-10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:16px;background-repeat:no-repeat;background-position:center}
-.hp-solart{background:#f4e4dc;border-radius:40px 40px 24px 40px;padding:26px;overflow:hidden}
-.hp-solart img{width:100%}
+  <link rel="canonical" href="https://a-webworks.jp/">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='7' fill='%234A4A4A'/%3E%3Cpolygon points='13,3 19,3 8,29 1,29' fill='white'/%3E%3Cpolygon points='13,3 19,3 31,29 24,29' fill='white'/%3E%3Ctext x='16' y='27' text-anchor='middle' font-size='10' font-style='italic' font-family='Georgia%2Cserif' fill='%23FF6F8F'%3Ea%3C%2Ftext%3E%3C%2Fsvg%3E">
 
-/* ===== TRY (demo) ===== */
-.hp-lead2{font-size:16px;color:var(--hp-ink2);margin:0 0 6px}
-.try-note{display:inline-flex;align-items:center;gap:8px;background:#eef2ea;color:#45573c;font-weight:800;font-size:13px;padding:6px 14px;border-radius:50px;margin-bottom:4px}
+  <!-- Open Graph -->
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="建設業・中小企業のホームページ制作｜A@Web Works">
+  <meta property="og:description" content="社内にWeb担当者がいない中小企業・地域事業者・個人事業主のWebまわりをサポート。建設業での実務経験を活かし、ホームページ制作・リニューアルから更新・保守・SNS運用まで継続してお手伝いします。">
+  <meta property="og:url" content="https://a-webworks.jp/">
+  <meta property="og:image" content="https://a-webworks.jp/images/thumb-korea-cafe.jpg">
+  <meta property="og:image:width" content="1280">
+  <meta property="og:image:height" content="720">
+  <meta property="og:locale" content="ja_JP">
+  <meta property="og:site_name" content="A@Web Works">
 
-/* ===== IDEAS ===== */
-.hp-ideas{display:flex;flex-wrap:wrap;gap:10px;margin-top:26px}
-.hp-ideas span{background:var(--hp-surface);border:1.5px solid var(--hp-line);border-radius:50px;padding:10px 18px;font-weight:700;font-size:14.5px;color:var(--hp-ink)}
-.hp-ideas span::before{content:"🔧 ";font-size:13px}
-.hp-ideacta{text-align:center;margin-top:36px}
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="建設業・中小企業のホームページ制作｜A@Web Works">
+  <meta name="twitter:description" content="社内にWeb担当者がいない中小企業・地域事業者・個人事業主のWebまわりをサポート。建設業での実務経験を活かし、ホームページ制作・リニューアルから更新・保守・SNS運用まで継続してお手伝いします。">
+  <meta name="twitter:image" content="https://a-webworks.jp/images/thumb-korea-cafe.jpg">
 
-/* ===== MAKER ===== */
-.hp-maker .hp-split{align-items:center}
-.hp-maker .portrait2{background:#f4e4dc;border-radius:50% 50% 30px 30px;padding:22px 22px 0;max-width:320px;margin:auto;overflow:hidden}
-.hp-maker-social{display:flex;flex-wrap:wrap;gap:8px 16px;margin:16px 0 6px}
-.hp-maker-social a{font-size:13px;font-weight:700;color:var(--hp-accent-deep);text-decoration:underline;text-underline-offset:3px}
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="preload" as="image" href="images/thumb-kseq.webp" type="image/webp">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;500&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="main.css?v=123">
 
-/* ===== できること／料金 ===== */
-.pillars{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:30px}
-.pillar{background:var(--hp-surface);border:1px solid var(--hp-line);border-radius:20px;padding:26px}
-.pillar .pn{font-family:var(--hp-head);font-size:12px;letter-spacing:.14em;font-weight:800;color:var(--hp-accent)}
-.pillar h3{font-family:var(--hp-head);font-weight:800;font-size:18px;margin:10px 0 8px;color:var(--hp-ink)}
-.pillar p{font-size:14px;margin:0;line-height:1.85;color:var(--hp-ink2)}
-.price-teaser{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px;background:#f4e4dc;border-radius:22px;padding:26px 30px;margin-top:26px}
-.price-teaser b{font-family:var(--hp-head);font-weight:900;font-size:18px;color:var(--hp-ink)}
-.price-teaser small{display:block;font-size:13px;color:var(--hp-ink2);margin-top:3px}
+  <!-- 構造化データ -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "ProfessionalService",
+    "name": "A@Web Works",
+    "description": "社内にWeb担当者がいない中小企業・地域事業者・個人事業主のWebまわりをサポート。建設業での実務経験を活かし、ホームページ制作・リニューアルから更新・保守・SNS運用まで継続してお手伝いします。",
+    "url": "https://a-webworks.jp/",
+    "image": "https://a-webworks.jp/images/thumb-korea-cafe.jpg",
+    "priceRange": "¥98,000〜",
+    "areaServed": { "@type": "Country", "name": "Japan" },
+    "knowsLanguage": "ja",
+    "founder": { "@type": "Person", "name": "天海" },
+    "hasOfferCatalog": {
+      "@type": "OfferCatalog",
+      "name": "Webサービス",
+      "itemListElement": [
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ホームページ制作", "description": "建設業を中心に、中小企業・個人事業主向けの伝わるホームページ制作" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "ホームページリニューアル", "description": "古い・スマホ非対応のホームページを見やすく作り直し" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "SNS運用（Instagram）", "description": "写真を活かしたInstagram投稿代行・月次レポート" } },
+        { "@type": "Offer", "itemOffered": { "@type": "Service", "name": "更新・保守サポート", "description": "公開後の更新・改善・運用の継続サポート" } }
+      ]
+    }
+  }
+  </script>
+</head>
+<body>
 
-/* ===== 最終CTA ===== */
-.hp-final{background:linear-gradient(135deg,#c35b45,#a9472f);color:#fff;text-align:center;padding:76px 0}
-.hp-final h2{font-family:var(--hp-head);font-weight:900;font-size:clamp(26px,4.4vw,42px);line-height:1.35;margin:0 0 16px;color:#fff}
-.hp-final p{color:#ffeae3;font-size:16px;max-width:560px;margin:0 auto 26px;line-height:1.9}
-.hp-final .hp-btn{background:#fff;color:var(--hp-accent-deep);box-shadow:0 14px 30px -12px rgba(0,0,0,.4)}
-.hp-final .hp-btn:hover{background:#fff4f0}
-.hp-final .fine{color:#ffdccf;margin-top:18px;font-size:12px}
+<!-- ロゴマスター定義（ヘッダー・フッター・ウォーターマーク共通） -->
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <defs>
+    <symbol id="logo-mark-shape" viewBox="0 0 90 100">
+      <polygon points="40,8 50,8 22,90 6,90" fill="#7A7570"/>
+      <polygon points="40,8 50,8 84,90 68,90" fill="#7A7570"/>
+      <text x="45" y="76" text-anchor="middle" font-size="46" font-style="italic" font-weight="700" font-family="Georgia,'Times New Roman',serif" fill="#FF6F8F">a</text>
+    </symbol>
+  </defs>
+</svg>
 
-@media(max-width:860px){
-  .hp-hero-grid{grid-template-columns:1fr;grid-template-areas:"head" "art" "foot";gap:22px}
-  .hp-split{grid-template-columns:1fr;gap:28px}
-  .hp-hero-art{max-width:420px;margin:2px auto;width:100%}
-  .hp-sec{padding:56px 0}
-  .pillars{grid-template-columns:1fr}
-  .hp-pains{grid-template-columns:1fr}
-}
-@media(max-width:760px){
-  .price-teaser{padding:22px}
-  .hp-float.f1{left:0}.hp-float.f2{right:0}
-}
-@media(max-width:560px){
-  /* ヒーロー：ファーストビューにCTAを近づける */
-  .hp-hero{padding:26px 0 46px}
-  .hp-h1{margin-top:14px}
-  .hp-hero .hp-lead{font-size:16px;margin-top:14px}
-  .hp-hero-art{max-width:260px}
-  .hp-cta{margin-top:20px}
-  /* あるある：2列コンパクトで「悩み」を短く見せる */
-  .hp-pains{grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
-  .hp-pain{border-radius:16px}
-  .hp-pain .media{aspect-ratio:4/3}
-  .hp-pain .media::after{width:26px;height:26px;font-size:13px;top:8px;left:8px}
-  .hp-pain .body{padding:11px 12px 13px}
-  .hp-pain b{font-size:13.5px;line-height:1.45;letter-spacing:0}
-  .hp-pain span{font-size:11.5px;line-height:1.6;margin-top:4px}
-  /* 体験ツールCTAは横幅いっぱいで押しやすく */
-  .cards.try4 .more{align-self:stretch;justify-content:center;font-size:15px;padding:13px 20px}
-}
-</style>
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-PWDC3SLBV3"></script>
+<!-- スプラッシュスクリーン（同タブ内初回のみ表示） -->
+<div id="splash" aria-hidden="true">
+  <svg class="splash__logo" viewBox="0 0 90 100" xmlns="http://www.w3.org/2000/svg">
+    <use href="#logo-mark-shape"/>
+  </svg>
+  <div class="splash__text">
+    <p class="splash__name">A@Web Works</p>
+    <p class="splash__sub">事業につながる Web制作 / SNS運用 / 社外Web担当</p>
+  </div>
+  <div class="splash__bar"></div>
+</div>
 <script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-  gtag('config', 'G-PWDC3SLBV3');
-</script></head>
-<body class="hp">
-<a class="skip" href="#main">本文へ</a>
-<header class="header"><div class="wrap nav">
-  <a href="index.html" class="brand"><img src="images/room/logo.webp" alt="A@Web Works"></a>
-  <nav aria-label="メインメニュー">
-    <a href="#try">ツール</a>
-    <a href="column/">コラム</a>
-    <a href="services.html">できること</a>
-    <a href="pricing.html">料金</a>
-    <a href="#about">田村について</a>
-    <a href="#contact">ご相談</a>
+(function(){
+  var s=document.getElementById('splash');
+  if(!s)return;
+  if(sessionStorage.getItem('splashShown')){s.remove();return;}
+  sessionStorage.setItem('splashShown','1');
+  document.documentElement.style.setProperty('overflow','hidden');
+  setTimeout(function(){
+    s.classList.add('splash--out');
+    setTimeout(function(){
+      s.remove();
+      document.documentElement.style.removeProperty('overflow');
+    },800);
+  },2000);
+})();
+</script>
+
+<!-- 背景ウォーターマーク -->
+<div class="bg-watermark" aria-hidden="true" role="presentation">
+  <svg class="bg-watermark__img" viewBox="0 0 90 132" xmlns="http://www.w3.org/2000/svg">
+    <use href="#logo-mark-shape" width="90" height="100"/>
+    <text x="45" y="120" text-anchor="middle" font-size="11.5" font-family="'Noto Sans JP',Arial,sans-serif" font-weight="300" fill="#7A7570" letter-spacing="1">A@Web Works</text>
+  </svg>
+</div>
+
+<!-- 背景：ゆるく波打つ格子（CSS格子＋SVG feTurbulence歪み・案2 鮮やかピンク）。旧・花びら/点/ブロブは廃止 -->
+<svg class="wbg-defs" width="0" height="0" aria-hidden="true" focusable="false">
+  <filter id="wgrid-move" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.009 0.011" numOctaves="2" seed="7" result="n">
+      <animate attributeName="baseFrequency" dur="28s" repeatCount="indefinite" calcMode="spline"
+        values="0.009 0.011;0.012 0.008;0.008 0.012;0.009 0.011" keyTimes="0;0.34;0.68;1"
+        keySplines="0.4 0 0.6 1;0.4 0 0.6 1;0.4 0 0.6 1"/>
+    </feTurbulence>
+    <feDisplacementMap in="SourceGraphic" in2="n" scale="20" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+  <filter id="wgrid-static" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+    <feTurbulence type="fractalNoise" baseFrequency="0.01 0.01" numOctaves="2" seed="7" result="n2"/>
+    <feDisplacementMap in="SourceGraphic" in2="n2" scale="18" xChannelSelector="R" yChannelSelector="G"/>
+  </filter>
+</svg>
+<div class="wbg" aria-hidden="true" role="presentation"><div class="wbg__grid"></div></div>
+
+<a href="#main" class="skip-link">本文へジャンプ</a>
+
+<!-- ========== ヘッダー ========== -->
+<header class="header" id="top">
+  <div class="container header__inner">
+    <a href="/" class="logo">
+      <svg class="logo__img" viewBox="0 0 90 100" aria-hidden="true"><use href="#logo-mark-shape"/></svg>
+      <span class="logo__name">
+        <span class="logo__text">A@Web Works</span>
+        <span class="logo__sub">事業につながる Web制作 / SNS運用 / 社外Web担当</span>
+      </span>
+    </a>
+    <nav class="nav" id="nav" aria-label="メインナビゲーション">
+      <a href="/about.html" class="nav__link"><span class="nav__en">ABOUT</span><span class="nav__ja">自己紹介</span></a>
+      <a href="/values.html" class="nav__link"><span class="nav__en">CONCEPT</span><span class="nav__ja">こだわり</span></a>
+      <a href="/services.html" class="nav__link"><span class="nav__en">SERVICE</span><span class="nav__ja">サービス</span></a>
+      <a href="/pricing.html" class="nav__link"><span class="nav__en">PRICE</span><span class="nav__ja">料金</span></a>
+      <a href="/works.html" class="nav__link"><span class="nav__en">WORKS</span><span class="nav__ja">制作実績</span></a>
+      <a href="/news.html" class="nav__link"><span class="nav__en">NEWS</span><span class="nav__ja">お知らせ</span></a>
+      <a href="/contact.html" class="nav__link nav__link--cta"><span class="nav__en">CONTACT</span><span class="nav__ja">お問い合わせ</span></a>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="メニューを開く" aria-expanded="false" aria-controls="nav-mobile">
+      <span></span>
+      <span></span>
+      <span></span>
+    </button>
+  </div>
+  <nav class="nav-mobile" id="nav-mobile" aria-label="モバイルナビゲーション">
+    <a href="/"><span class="nmenu__en">TOP</span><span class="nmenu__ja">トップ</span></a>
+    <a href="about.html"><span class="nmenu__en">ABOUT</span><span class="nmenu__ja">自己紹介</span></a>
+    <a href="values.html"><span class="nmenu__en">CONCEPT</span><span class="nmenu__ja">こだわり</span></a>
+    <a href="services.html"><span class="nmenu__en">SERVICE</span><span class="nmenu__ja">サービス</span></a>
+    <a href="pricing.html"><span class="nmenu__en">PRICING</span><span class="nmenu__ja">料金</span></a>
+    <a href="/works.html"><span class="nmenu__en">WORKS</span><span class="nmenu__ja">実績</span></a>
+    <a href="news.html"><span class="nmenu__en">NEWS</span><span class="nmenu__ja">お知らせ</span></a>
+    <a href="/contact.html"><span class="nmenu__en">CONTACT</span><span class="nmenu__ja">お問い合わせ</span></a>
   </nav>
-</div></header>
+</header>
 
 <main id="main">
 
-  <!-- ① フック：引き込む -->
-  <section class="hp-hero"><div class="wrap hp-hero-grid">
-    <div class="hp-hero-head">
-      <span class="hp-kicker">💡 発想を、ちょっと変えるだけ。</span>
-      <h1 class="hp-h1">やらなくていいこと、<br><mark>増やしませんか？</mark></h1>
-      <p class="hp-lead">毎日の「めんどくさい」は、AIでつくる<b>“あなた専用の道具”</b>におまかせ。むずかしい操作はなし。まずは無料で、さわってみてください。</p>
+  <!-- ========== ① ヒーローセクション ========== -->
+  <section class="hero" id="hero">
+
+    <!-- 背景: ゆるく波打つ格子（FVは濃いめ・動き）＋文字背後は読みやすさスクリム -->
+    <div class="hero__bg" aria-hidden="true">
+      <div class="hero__grid"></div>
+      <div class="hero__orb hero__orb--1"></div>
+      <div class="hero__orb hero__orb--2"></div>
+      <div class="hero__scrim"></div>
     </div>
-    <div class="hp-hero-art">
-      <img src="images/room/hero.webp" alt="AIと便利ツールで毎日をラクにするイメージ">
-      <span class="hp-float f1">⌨️ めんどう、ゼロへ</span>
-      <span class="hp-float f2">今すぐ <b>無料</b> で試せる</span>
-    </div>
-    <div class="hp-hero-foot">
-      <div class="hp-cta">
-        <a class="hp-btn" href="#try">無料でさわってみる <span>→</span></a>
-        <a class="hp-btn2" href="contact.html">自分専用ツールを相談</a>
+
+    <div class="container hero__inner">
+
+      <!-- キャッチコピー・説明文 -->
+      <div class="hero__copy">
+        <p class="hero__eyebrow">
+          <span class="hero__eyebrow-dot"></span>
+          建設会社でのWeb実務経験 × AI・デジタル技術
+        </p>
+        <div class="hero__en">Web &times; Tools &times; Digital</div>
+        <h1 class="hero__title">
+          <span class="hero__title-lead"><span class="nobr">「こんなのがあったら便利」を、</span></span><br>
+          <span class="hero__accent"><span class="nobr">カタチに。</span></span>
+        </h1>
+        <p class="hero__body">
+          <span class="nobr">WebとAIの力で、</span><span class="nobr">暮らしと仕事を</span><br>
+          <span class="nobr">もっと自分らしく、</span><span class="nobr">もっと便利に。</span>
+        </p>
+        <p class="hero__body"><strong><span class="nobr">ホームページ制作・</span><span class="nobr">オリジナルツール制作・</span><span class="nobr">SNSサポートで、</span><span class="nobr">日々の小さな困りごとを</span><span class="nobr">解決します。</span></strong></p>
+        <p class="hero__body hero__body--industries">
+          個人の方から、個人事業主・中小企業まで。あなたに合ったデジタルの活用方法を、一緒に考えます。
+        </p>
       </div>
-      <p class="hp-microtrust">つくっているのは、パソコンショップエムズの田村です／初回相談・お見積り無料</p>
-    </div>
-  </div></section>
 
-  <!-- ② あるある（共感） -->
-  <section class="hp-sec"><div class="wrap">
-    <p class="hp-eyebrow">まずは、よくある話。</p>
-    <h2 class="hp-h2">こんな“めんどくさい”、<br>ありませんか？</h2>
-    <div class="hp-pains">
-      <div class="hp-pain"><div class="media" data-no="1"><img src="images/usecase/pain-kakei.webp" alt="家計簿づけに頭を悩ませる様子" loading="lazy"></div><div class="body"><b>毎月の家計、電卓とにらめっこ</b><span>固定費の計算、振り分け、またやり直し…</span></div></div>
-      <div class="hp-pain"><div class="media" data-no="2"><img src="images/usecase/pain-pet.webp" alt="愛犬の通院予定のカレンダーを前に慌てる様子" loading="lazy"></div><div class="body"><b>ペットの通院・予防、うっかり忘れ</b><span>次の予防はいつ？記念日もちゃんと残したい</span></div></div>
-      <div class="hp-pain"><div class="media" data-no="3"><img src="images/usecase/pain-input.webp" alt="パソコンでの入力・集計作業に疲れている様子" loading="lazy"></div><div class="body"><b>毎回おなじ入力・集計のくり返し</b><span>コピペと手計算、地味に時間をうばわれる</span></div></div>
-      <div class="hp-pain"><div class="media" data-no="4"><img src="images/usecase/pain-shop.webp" alt="お店でホームページ・SNSの更新に悩むスタッフ" loading="lazy"></div><div class="body"><b>お店のHP・SNS、手が回らない</b><span>更新したいのに、やり方がわからない</span></div></div>
-    </div>
-    <p class="hp-bridge">——その“ひと手間”、じつは<b>なくせます。</b></p>
-  </div></section>
-
-  <!-- ③ ソリューション（そんなことできるの？） -->
-  <section class="hp-sec white"><div class="wrap hp-split">
-    <div>
-      <p class="hp-eyebrow">“なにいってるの？”と思った方へ</p>
-      <h2 class="hp-h2">その作業、<mark>“あなた専用の道具”</mark>が、肩代わりします。</h2>
-      <p class="hp-lead">AIを使えば、あなたの「こうだったらいいのに」にぴったり合わせた便利ツールがつくれます。市販のアプリでは“帯に短し”だった、細かいところまで。</p>
-      <ul class="hp-check">
-        <li>入れるだけ・押すだけ。むずかしい操作はいりません</li>
-        <li>スマホでもパソコンでも、そのまま使えます</li>
-        <li>あなたの使い方に合わせて、あとから直せます</li>
-      </ul>
-    </div>
-    <div class="hp-solart"><img src="images/room/idea.webp" alt="ひらめいた表情のちびキャラ" loading="lazy"></div>
-  </div></section>
-
-  <!-- ④ 体験（お、本当だ） -->
-  <section id="try" class="hp-sec"><div class="wrap">
-    <span class="try-note">✓ ぜんぶ無料・登録不要・スマホOK</span>
-    <p class="hp-eyebrow">ウソだと思うなら、どうぞ。</p>
-    <h2 class="hp-h2">実際に、さわってみてください。</h2>
-    <p class="hp-lead2">“本物のサンプル”です。言葉で説明するより、1回さわるほうが早いはず。</p>
-    <div class="cards try4">
-      <article class="work">
-        <div class="work-art ec"><img src="images/usecase/fukuro.webp" alt="封筒で袋分けして家計を管理するイメージ" loading="lazy"></div>
-        <div class="work-body">
-          <small>自主制作 / 便利ツール</small>
-          <h3>給与振り分けツール</h3>
-          <p>手取りを入れるだけで、固定費や項目ごとに自動で振り分け。家計のめんどうな計算をなくします。</p>
-          <a class="more" href="tools/kyuyo-fukuro.html" style="display:block;margin-top:4px">実際に使ってみる →</a>
+      <!-- デバイスモックアップ（実在の制作実績を合成） -->
+      <div class="hero__visual">
+        <div class="hdevs">
+          <span class="hdev__tag hdev__tag--a">実在の制作実績 <b>K.seq</b></span>
+          <div class="hdev hdev--laptop">
+            <div class="hdev__bar" aria-hidden="true"><i></i><i></i><i></i></div>
+            <picture><source srcset="images/thumb-kseq.webp" type="image/webp"><img src="images/thumb-kseq.jpg" alt="制作実績 K.seq のデスクトップ画面" width="900" height="568" loading="eager" fetchpriority="high"></picture>
+            <div class="hdev__base" aria-hidden="true"></div>
+          </div>
+          <div class="hdev hdev--phone">
+            <div class="hdev__notch" aria-hidden="true"></div>
+            <picture><source srcset="images/naganawa-site.webp" type="image/webp"><img src="images/naganawa-site.jpg" alt="制作実績 長縄工務店 のスマートフォン画面" width="760" height="1162" loading="eager"></picture>
+          </div>
+          <span class="hdev__tag hdev__tag--b">スマホ最適化 <b>長縄工務店</b></span>
         </div>
-      </article>
-      <article class="work">
-        <div class="work-art ec"><img src="images/usecase/inu.webp" alt="愛犬（トイプードル）とカレンダーで予定を管理するイメージ" loading="lazy"></div>
-        <div class="work-body">
-          <small>自主制作 / 便利ツール</small>
-          <h3>愛犬の管理ツール</h3>
-          <p>お迎え費用の返済、記念日やお世話の予定、行きつけのカフェまで。愛犬との暮らしをまるごと管理。</p>
-          <a class="more" href="tools/wanko-techo.html" style="display:block;margin-top:4px">実際に使ってみる →</a>
-        </div>
-      </article>
-      <article class="work">
-        <div class="work-art ec"><img src="images/usecase/shift.webp" alt="タブレットでシフト表を確認するお店のスタッフ" loading="lazy"></div>
-        <div class="work-body">
-          <small>自主制作 / 便利ツール</small>
-          <h3>シフト自動作成ツール</h3>
-          <p>勤務希望を貼り付けるだけ。必要人数や公平ルールに合わせて、月のシフト表を自動で組みます。</p>
-          <a class="more" href="tools/shift-maker.html" style="display:block;margin-top:4px">実際に使ってみる →</a>
-        </div>
-      </article>
-      <article class="work">
-        <div class="work-art"><img class="screen" src="images/thumb-kseq.webp" alt="K.seqのホームページ制作実績" loading="lazy"></div>
-        <div class="work-body">
-          <small>Web制作</small>
-          <h3>ホームページ制作</h3>
-          <p>小さなお店・個人の魅力が伝わるサイトを制作。スマホ対応や公開後の更新もおまかせ。</p>
-          <a class="more" href="works.html">制作実績を見る →</a>
-        </div>
-      </article>
-    </div>
-  </div></section>
-
-  <!-- ⑤ こんなのもお願いできる？（お願いしたい） -->
-  <section class="hp-sec white"><div class="wrap">
-    <p class="hp-eyebrow">たとえば、こんなものも。</p>
-    <h2 class="hp-h2">「こんなの、お願いできる？」<br>——たぶん、<mark>できます。</mark></h2>
-    <p class="hp-lead">“自分の困りごと専用”だからこそ、ぴったりハマる。思いつくままに、どうぞ。</p>
-    <div class="hp-exs">
-      <figure class="hp-ex"><div class="ph"><img src="images/usecase/diet.webp" alt="体重計とヘルシーな食事、メジャー" loading="lazy"></div><figcaption>ダイエット・体重管理</figcaption></figure>
-      <figure class="hp-ex"><div class="ph"><img src="images/usecase/kids.webp" alt="ランドセルや習い事の道具とカレンダー" loading="lazy"></div><figcaption>子どもの習い事・学校行事の管理</figcaption></figure>
-      <figure class="hp-ex"><div class="ph"><img src="images/usecase/kakei.webp" alt="電卓とノート、財布で家計をつける様子" loading="lazy"></div><figcaption>お小遣い・家計の管理</figcaption></figure>
-    </div>
-    <div class="hp-ideas">
-      <span>毎日の日記・記録</span>
-      <span>予約・来店の管理</span>
-      <span>常連さんのメモ帳</span>
-      <span>シフト表づくり</span>
-      <span>在庫・仕入れメモ</span>
-      <span>料金の自動見積り</span>
-      <span>イベントの受付フォーム</span>
-      <span>推し活・趣味の記録</span>
-      <span>お店のホームページ</span>
-      <span>SNSの投稿づくり</span>
-    </div>
-    <div class="hp-ideacta"><a class="hp-btn" href="contact.html">自分専用ツールを相談する <span>→</span></a></div>
-  </div></section>
-
-  <!-- ⑥ つくり手（安心） -->
-  <section id="about" class="hp-sec hp-maker"><div class="wrap hp-split">
-    <div class="portrait2"><img src="images/room/point.webp" alt="あいさつする田村のちびキャラ" loading="lazy"></div>
-    <div>
-      <p class="hp-eyebrow">つくっているのは…</p>
-      <h2 class="hp-h2">パソコンショップエムズの、田村です。</h2>
-      <p class="hp-lead">普段はパソコンショップエムズ（月・木勤務）で、中古パソコンの販売やお困りごと解決、お店のSNS運用をしています。その中で感じた「これ、もっとラクにできたら」をきっかけに、AIで便利ツールやホームページをつくるようになりました。</p>
-      <p class="hp-lead">「作って終わり」ではなく、公開したあとも一緒に育てていくこと。AIに任せきりにせず、人の手で確認しながら進めることを大切にしています。</p>
-      <div class="hp-maker-social">
-        <a href="https://x.com/aweb0310" target="_blank" rel="noopener noreferrer">X（旧Twitter）</a>
-        <a href="https://www.instagram.com/a.at.webworks/" target="_blank" rel="noopener noreferrer">Instagram</a>
-        <a href="https://note.com/limber_pipit4642" target="_blank" rel="noopener noreferrer">note</a>
       </div>
-      <a class="more" href="about.html">田村のこと・これまでの活動 →</a>
-      <p class="fine note">※勤務先での販売・修理などの業務と、個人での制作活動は分けて行っています。</p>
-    </div>
-  </div></section>
 
-  <!-- ⑥.5 新着コラム -->
-  <section id="column" class="hp-sec"><div class="wrap">
-    <p class="hp-eyebrow">COLUMN</p>
-    <h2 class="hp-h2">新着コラム</h2>
-    <p class="hp-lead">パソコンの知識、副業・働き方、ホームページ制作、AI活用まで。暮らしと仕事に役立つ情報を、初心者にも分かりやすく発信しています。</p>
-    <div class="hp-colbanner"><img src="images/usecase/column.webp" alt="ソファでくつろぎながらコラムを読む女性" loading="lazy"></div>
-    <!-- COLUMN_LATEST:START -->
-      <div class="c-cards"><article class="c-card">
-  <a class="c-thumb" href="/column/homepage-small-business/"><img src="/images/room/works.webp" alt="ホームページ制作のイメージ" loading="lazy"></a>
-  <div class="c-body">
-    <a class="c-cat" href="/column/web-sns/">ホームページ制作・SNS活用</a>
-    <h3 class="c-ttl"><a href="/column/homepage-small-business/">小さなお店・個人にホームページは必要？メリットと小さく始める方法</a></h3>
-    <p class="c-desc">SNSがあればホームページは不要？小さなお店や個人にとってのホームページのメリットと、費用をおさえて小さく始める方法を、初心者にも分かりやすく解説します。</p>
-    <div class="c-meta"><time datetime="2026-12-06">2026年12月6日</time></div>
-  </div>
-</article><article class="c-card">
-  <a class="c-thumb" href="/column/memory-8gb-16gb/"><img src="/images/room/study.webp" alt="パソコンのメモリについて学ぶイメージ" loading="lazy"></a>
-  <div class="c-body">
-    <a class="c-cat" href="/column/pc/">パソコンのお役立ち情報</a>
-    <h3 class="c-ttl"><a href="/column/memory-8gb-16gb/">パソコンのメモリは8GBと16GB、どっちを選べばいい？初心者向けに解説</a></h3>
-    <p class="c-desc">パソコンのメモリ（RAM）は8GBと16GBのどちらを選べばいい？用途別の目安や、後悔しない選び方を初心者にも分かりやすく解説します。中古パソコン選びの注意点も。</p>
-    <div class="c-meta"><time datetime="2026-12-06">2026年12月6日</time></div>
-  </div>
-</article></div>
-      <!-- COLUMN_LATEST:END -->
-    <div style="text-align:center;margin-top:30px"><a class="hp-btn" href="column/">コラム一覧を見る <span>→</span></a></div>
-  </div></section>
+      <!-- 3つの特徴 -->
+      <div class="hero__stats">
+        <div class="hstat">
+          <span class="hstat__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+          </span>
+          <span class="hstat__val">Web制作</span>
+          <span class="hstat__key">サイト制作・更新</span>
+        </div>
+        <span class="hstat__sep"></span>
+        <div class="hstat">
+          <span class="hstat__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg>
+          </span>
+          <span class="hstat__val">ツール制作</span>
+          <span class="hstat__key">困りごとを形に</span>
+        </div>
+        <span class="hstat__sep"></span>
+        <div class="hstat">
+          <span class="hstat__icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l16-6v14L3 13z"/><path d="M8 13v5a2 2 0 0 0 4 0v-3"/></svg>
+          </span>
+          <span class="hstat__val">デジタル支援</span>
+          <span class="hstat__key">SNS・情報発信</span>
+        </div>
+      </div>
 
-  <!-- ⑦ できること＋料金 -->
-  <section class="hp-sec white"><div class="wrap">
-    <p class="hp-eyebrow">できること</p>
-    <h2 class="hp-h2">こんなこと、お手伝いできます。</h2>
-    <div class="pillars">
-      <div class="pillar"><span class="pn">01 / TOOL</span><h3>便利ツール制作</h3><p>毎回の計算や入力・管理を自動化。「あなた専用」の小さな道具をつくります。</p></div>
-      <div class="pillar"><span class="pn">02 / WEB</span><h3>ホームページ制作</h3><p>小さなお店・個人のためのサイト。スマホ対応や、公開後の更新までサポート。</p></div>
-      <div class="pillar"><span class="pn">03 / SNS</span><h3>SNS・広報サポート</h3><p>Instagramなどの運用や、お店・活動の発信づくりをお手伝いします。</p></div>
-    </div>
-    <div class="price-teaser">
-      <div><b>初回のご相談・お見積りは無料です。</b><small>まずは「何ができるの？」から、お気軽にどうぞ。</small></div>
-      <a class="hp-btn" href="pricing.html">料金・メニューを見る <span>→</span></a>
-    </div>
-  </div></section>
+      <!-- CTAボタン -->
+      <div class="hero__cta">
+        <a href="#works" class="cta-primary">制作実績を見る</a>
+        <a href="/contact.html" class="cta-ghost">無料で相談する<svg class="ui-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+        <p class="hero__cta-note">初回30分無料｜相談内容が決まっていなくてもOK</p>
+      </div>
 
-  <!-- ⑧ 最終CTA -->
-  <section id="contact" class="hp-final"><div class="wrap">
-    <h2>あなたの「めんどくさい」を、<br>教えてください。</h2>
-    <p>その“ひと手間”を、ちょうどいい道具にしてお返しします。オリジナルツールも、ホームページも。初回相談・お見積りは無料です。</p>
-    <a class="hp-btn" href="contact.html">アイデア・制作を相談する <span>→</span></a>
-    <p class="fine">個人の制作活動に関する窓口です。勤務先（パソコンショップ）の販売・修理等の窓口とは異なります。</p>
-  </div></section>
+    </div>
+
+    <div class="hero__scroll">
+      <span>Scroll</span>
+      <div class="hero__scroll-line"></div>
+    </div>
+
+  </section>
+
+  <!-- ========== WORKS（制作実績・企業での実務経験） ========== -->
+  <section class="section works" id="works">
+    <div class="sec-grid sec-grid--tr" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">WORKS</p>
+        <h2 class="section-title">見てほしいのは、見た目より“考えたこと”。</h2>
+        <p class="section-desc">課題に対して、どのように考え、形にしたかをご紹介します。</p>
+      </div>
+
+      <div class="works-redesign">
+        <p class="worktag">ホームページ制作実績</p>
+
+        <!-- K.seq：実サイトを大きく -->
+        <div class="hpwork reveal">
+          <div class="hpwork__media">
+            <div class="hpwork__chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+            <a href="https://amekw310-debug.github.io/estimation-site/" target="_blank" rel="noopener noreferrer" aria-label="K.seq STRUCTURAL ESTIMATION の公開サイトを開く">
+              <picture><source srcset="images/thumb-kseq.webp" type="image/webp"><img src="images/thumb-kseq.jpg" alt="K.seq STRUCTURAL ESTIMATION 公開サイトのスクリーンショット" width="900" height="568" loading="lazy" decoding="async"></picture>
+            </a>
+          </div>
+          <div class="hpwork__t">
+            <span class="hpwork__cat">Webサイト制作実績</span>
+            <h3>K.seq STRUCTURAL ESTIMATION</h3>
+            <dl>
+              <div><dt>業種</dt><dd>建築積算事業</dd></div>
+              <div><dt>担当範囲</dt><dd>サイト構成・デザイン・実装・スマホ対応・公開</dd></div>
+              <div><dt>公開方法</dt><dd>GitHub Pages</dd></div>
+            </dl>
+            <p class="hpwork__permit">※掲載許可を取得済みの制作案件です。</p>
+            <a href="https://amekw310-debug.github.io/estimation-site/" target="_blank" rel="noopener noreferrer" class="work-card__link">サイトを見る<svg class="ui-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+
+        <!-- 長縄工務店：実サイトを大きく（反転レイアウト） -->
+        <div class="hpwork reveal">
+          <div class="hpwork__media">
+            <div class="hpwork__chrome" aria-hidden="true"><i></i><i></i><i></i></div>
+            <a href="works.html" aria-label="株式会社 長縄工務店の実績を見る">
+              <picture><source srcset="images/naganawa-thumb.webp" type="image/webp"><img src="images/naganawa-thumb.jpg" alt="株式会社 長縄工務店 公式サイトの画面" width="640" height="510" loading="lazy" decoding="async"></picture>
+            </a>
+          </div>
+          <div class="hpwork__t">
+            <span class="hpwork__cat">勤務先での実務経験</span>
+            <h3>株式会社 長縄工務店｜ホームページリニューアル・Web運用</h3>
+            <p class="hpwork__chips"><span>HPリニューアル・更新</span><span>SNS運用</span><span>採用広報</span><span>資料制作</span><span>Web運用</span></p>
+            <a href="works.html" class="work-card__link">実績を詳しく見る<svg class="ui-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+        </div>
+
+        <!-- SNS・広報支援（見せ方を変えて区別） -->
+        <p class="worktag" style="margin-top:34px;">SNS・広報支援実績</p>
+        <div class="sns-block reveal">
+          <div>
+            <span class="hpwork__cat">勤務先での実務経験</span>
+            <h3>パソコンショップエムズ｜SNS運用・販促支援</h3>
+            <p class="cs-card__fields-inline">Instagram運用／投稿企画・制作／インサイト確認／販促物制作／Web関連サポート</p>
+            <a href="works.html" class="work-card__link">実績を詳しく見る<svg class="ui-arrow" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+          </div>
+          <!-- Instagram「最新4投稿」自動表示の表示先（将来有効化）。js/ig-feed.js が [data-ig-gallery] を最新4投稿で更新／失敗時は固定4枚(ms-01〜04)。works.html の #ms-instagram-gallery と同一 data/instagram.json・同一画像を共用 -->
+          <div class="ms-gallery" id="ms-instagram-gallery-top" data-ig-gallery="pending" data-ig-feed="m.s.gk">
+            <a class="ms-gallery__item" href="https://www.instagram.com/m.s.gk/" target="_blank" rel="noopener noreferrer" aria-label="パソコンショップエムズのInstagramを別タブで開く">
+              <figure class="ms-gallery__fig"><picture><source srcset="images/ms-01-store.webp" type="image/webp"><img src="images/ms-01-store.jpg" alt="パソコンショップエムズの店頭の様子" width="560" height="560" loading="lazy" decoding="async"></picture></figure>
+            </a>
+            <a class="ms-gallery__item" href="https://www.instagram.com/m.s.gk/" target="_blank" rel="noopener noreferrer" aria-label="パソコンショップエムズのInstagramを別タブで開く">
+              <figure class="ms-gallery__fig"><picture><source srcset="images/ms-02-promo.webp" type="image/webp"><img src="images/ms-02-promo.jpg" alt="中古ノートパソコンを紹介する販促投稿の制作例" width="560" height="543" loading="lazy" decoding="async"></picture></figure>
+            </a>
+            <a class="ms-gallery__item" href="https://www.instagram.com/m.s.gk/" target="_blank" rel="noopener noreferrer" aria-label="パソコンショップエムズのInstagramを別タブで開く">
+              <figure class="ms-gallery__fig"><picture><source srcset="images/ms-03-welcome.webp" type="image/webp"><img src="images/ms-03-welcome.jpg" alt="来店を案内するSNS投稿の制作例" width="560" height="534" loading="lazy" decoding="async"></picture></figure>
+            </a>
+            <a class="ms-gallery__item" href="https://www.instagram.com/m.s.gk/" target="_blank" rel="noopener noreferrer" aria-label="パソコンショップエムズのInstagramを別タブで開く">
+              <figure class="ms-gallery__fig"><picture><source srcset="images/ms-04-service.webp" type="image/webp"><img src="images/ms-04-service.jpg" alt="サービス内容を紹介する販促物の制作例" width="560" height="519" loading="lazy" decoding="async"></picture></figure>
+            </a>
+          </div>
+        </div>
+      </div>
+
+      <div class="works-more">
+        <a href="works.html" class="cta-primary">実績一覧を見る</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== SERVICES（提供サービス） ========== -->
+  <section class="section services" id="services">
+    <div class="sec-grid sec-grid--bl" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">SERVICES</p>
+        <h2 class="section-title">できること</h2>
+        <p class="section-desc">Web制作・オリジナルツール制作・SNS/デジタル支援の3つで、暮らしと仕事の「こんなのがあったら便利」を形にします。</p>
+      </div>
+      <div class="services-grid services-grid--3">
+        <div class="svc-card svc-pillar">
+          <span class="svc-pillar__no">01</span>
+          <div class="svc-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8"/></svg></div>
+          <span class="svc-card__stage">Web Design</span>
+          <h3 class="svc-card__title">ホームページ制作</h3>
+          <p class="svc-card__text">個人事業主・店舗・中小企業向けのサイト制作、リニューアル、更新サポート。</p>
+        </div>
+        <div class="svc-card svc-pillar">
+          <span class="svc-pillar__no">02</span>
+          <div class="svc-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div>
+          <span class="svc-card__stage">Tool Development</span>
+          <h3 class="svc-card__title">オリジナルツール制作</h3>
+          <p class="svc-card__text">家計管理・進捗管理・業務効率化など、既存のアプリでは解決できない困りごとを形にします。</p>
+        </div>
+        <div class="svc-card svc-pillar">
+          <span class="svc-pillar__no">03</span>
+          <div class="svc-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l16-6v14L3 13z"/><path d="M8 13v5a2 2 0 0 0 4 0v-3"/></svg></div>
+          <span class="svc-card__stage">Digital Support</span>
+          <h3 class="svc-card__title">SNS・デジタル活用支援</h3>
+          <p class="svc-card__text">投稿制作、Web更新、情報発信、広報・採用支援など。現在ご提供できる運用支援を、誠実にお手伝いします。</p>
+        </div>
+      </div>
+      <div class="section__detail-link">
+        <a href="services.html" class="cta-primary">サービスの詳細をみる</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ABOUT / FEATURES（実務経験・強み） ========== -->
+  <section class="section about-features" id="about">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">ABOUT / FEATURES</p>
+        <h2 class="section-title">“作る側”だけの話はしません。</h2>
+        <p class="section-desc">机上の話だけではありません。建設会社でHP更新・SNS運用・採用広報を実際に担当し、会社側の「Webに手が回らない」事情を分かったうえで提案します。</p>
+      </div>
+      <div class="about-lead">
+        <p class="about-lead__text">中小企業や地域事業者のWebまわりを、内容整理から公開後の運用まで、継続して相談できる存在を目指しています。</p>
+      </div>
+      <div class="reasons__grid" id="reasons">
+
+        <div class="reason-card">
+          <div class="reason-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" fill="var(--primary-light)"/>
+              <path d="M16 30V22M24 30V18M32 30V25" stroke="#D4849A" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="reason-card__title">事業者側の事情がわかる</h3>
+          <p class="reason-card__desc">建設会社でHP更新・採用発信・SNS運用を担当してきました。発注する側の都合や優先順位も踏まえて、現実的な進め方をご提案します。</p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" fill="var(--primary-light)"/>
+              <path d="M24 18c-3.3 0-6 2.7-6 6s2.7 6 6 6 6-2.7 6-6-2.7-6-6-6zm0 0v-4m0 20v-4m10-10h-4M18 24h-4" stroke="#D4849A" stroke-width="2" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="reason-card__title">制作から運用まで、窓口はひとつ</h3>
+          <p class="reason-card__desc">ホームページ制作から公開後の更新・SNS運用まで、一つの窓口で対応します。</p>
+        </div>
+
+        <div class="reason-card">
+          <div class="reason-card__icon">
+            <svg viewBox="0 0 48 48" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <circle cx="24" cy="24" r="20" fill="var(--primary-light)"/>
+              <path d="M18 20h12M18 24h8M18 28h10" stroke="#D4849A" stroke-width="2.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+          <h3 class="reason-card__title">Web担当者がいなくても進められる</h3>
+          <p class="reason-card__desc">「何を載せればいいか分からない」という段階でも大丈夫です。必要な情報を一つずつ整理しながら進めます。</p>
+        </div>
+
+      </div>
+      <div class="section__detail-link">
+        <a href="about.html" class="cta-primary">プロフィールをみる</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== PRICING（料金案内） ========== -->
+  <section class="section pricing" id="pricing">
+    <div class="sec-grid sec-grid--tr" aria-hidden="true"></div>
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">PRICING</p>
+        <h2 class="section-title">で、いくらかかるの？</h2>
+        <p class="section-desc">ご予算やご要望に合わせた料金プランをご案内しています。</p>
+      </div>
+      <div class="pricing-mini">
+        <div class="pricing-mini__item">
+          <p class="pricing-mini__name">ホームページ制作</p>
+          <p class="pricing-mini__price">¥98,000〜</p>
+        </div>
+        <div class="pricing-mini__item pricing-mini__item--featured">
+          <span class="pricing-mini__badge">おすすめ</span>
+          <p class="pricing-mini__name">Instagram運用</p>
+          <p class="pricing-mini__price">月額 ¥14,800〜<span>ライト／スタンダード</span></p>
+        </div>
+        <div class="pricing-mini__item">
+          <p class="pricing-mini__name">HP＋初期設計セット</p>
+          <p class="pricing-mini__price">初期 ¥128,000〜</p>
+        </div>
+      </div>
+      <p class="pricing-mini__supplement">継続的な更新・Web相談なら <strong>社外Web担当サポート 月額¥19,800</strong>／HPをお持ちの方は <strong>集客おまかせパック 月額¥39,800〜</strong>（すべて税込）</p>
+      <div class="section__detail-link">
+        <a href="pricing.html" class="cta-primary">詳細をみる</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- ========== ⑦ お問い合わせ導線 ========== -->
+  <section class="contact" id="contact">
+    <div class="container">
+      <div class="contact__inner reveal">
+        <p class="section-label">CONTACT</p>
+        <h2 class="contact__title">とりあえず、話だけでも。</h2>
+        <p class="contact__desc">まだ何を頼むか決まっていなくても大丈夫です。HP、SNS、更新、広報。今必要なことを一緒に整理します。</p>
+
+        <div class="contact__simple">
+          <p class="contact__simple-note">初回30分無料｜お見積りも無料です</p>
+          <a href="https://forms.gle/NKYBiCxxuEiUF41r7" target="_blank" rel="noopener noreferrer" class="btn btn--primary">ちょっと話を聞いてみる</a>
+        </div>
+
+        <div class="contact__flow">
+          <p class="contact__flow-title">ご相談の流れ</p>
+          <ol class="flow-steps">
+            <li class="flow-step">
+              <span class="flow-step__num">01</span>
+              <div>
+                <strong>お問い合わせ</strong>
+                <p>お問い合わせフォームからご連絡ください。どんな些細なことでもOK。</p>
+              </div>
+            </li>
+            <li class="flow-step">
+              <span class="flow-step__num">02</span>
+              <div>
+                <strong>ヒアリング・お見積もり</strong>
+                <p>ご要望をお聞きし、無料でお見積もりをお出しします。</p>
+              </div>
+            </li>
+            <li class="flow-step">
+              <span class="flow-step__num">03</span>
+              <div>
+                <strong>制作スタート</strong>
+                <p>ご了承いただいてから制作を開始します。</p>
+              </div>
+            </li>
+            <li class="flow-step">
+              <span class="flow-step__num">04</span>
+              <div>
+                <strong>公開・アフターサポート</strong>
+                <p>公開後の操作案内や更新もサポートします。</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <div class="faq">
+          <h3 class="faq__title">よくある質問</h3>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">料金はどれくらいですか？</summary>
+            <div class="faq-item__a">
+              <p>ホームページ制作（スターターページプラン）は<strong>¥98,000〜</strong>、Instagram運用は<strong>月額¥14,800〜</strong>が目安です（すべて税込）。ご希望の内容をお聞きしたうえで、お見積りをご案内いたします。ご相談・お見積りは無料です。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">ホームページ制作費以外に必要な費用はありますか？</summary>
+            <div class="faq-item__a">
+              <p>サーバー・ドメインの契約料・更新料は別途実費（お客様名義）です。そのほか有料の写真素材などを使う場合も、事前にお見積もり・ご了承のうえで対応します。お客様の了承なく追加費用が発生することはありません。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">Instagram（SNS）運用だけでも依頼できますか？</summary>
+            <div class="faq-item__a">
+              <p>はい、可能です。ホームページをお持ちでなくても、Instagram運用だけのご依頼を承ります（ライトプラン 月額¥14,800〜／スタンダードプラン 月額¥24,800）。すでにHPをお持ちで更新もまとめて任せたい場合は「集客おまかせパック（月額¥39,800〜）」もご利用いただけます。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">既存のInstagramアカウントがあれば初期費用はかかりますか？</summary>
+            <div class="faq-item__a">
+              <p>アカウントが既に整っている場合、初期設計費（¥33,000）は<strong>かかりません（0円）</strong>。新しく開設する場合や、大幅な見直しが必要な場合のみ¥33,000です。必要かどうかは事前に確認し、お見積もり時にご説明します。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">写真は自分で用意する必要がありますか？</summary>
+            <div class="faq-item__a">
+              <p>Instagram運用では、投稿のお写真は原則お客様からご提供いただきます（商品・店内・施術例など）。簡単な編集・文字入れ・構成はこちらで行います。撮影が必要な場合は別途ご相談ください。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">投稿は代行してもらえますか？</summary>
+            <div class="faq-item__a">
+              <p>はい。キャプション・ハッシュタグの作成からInstagramへの投稿まで代行します。投稿前にご確認いただいてから公開する進め方も可能です。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">スマホでも見やすいですか？</summary>
+            <div class="faq-item__a">
+              <p>はい。スマートフォン・タブレット・パソコンなど、どの端末でも見やすいレスポンシブデザインで制作します。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">ホームページの知識がなくても大丈夫ですか？</summary>
+            <div class="faq-item__a">
+              <p>もちろん大丈夫です。ヒアリングしながら一緒に内容を決めていくので、専門知識がなくても安心してご相談いただけます。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">制作期間はどれくらいですか？</summary>
+            <div class="faq-item__a">
+              <p>ホームページ制作は<strong>約2〜3週間</strong>を目安にしています。お急ぎの場合も一度ご相談ください。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">途中でやめたい場合はどうなりますか？</summary>
+            <div class="faq-item__a">
+              <p>制作開始前のキャンセルは可能です。制作開始後は、進行状況に応じてご相談のうえ精算します。Instagramなどの月額プランに最低契約期間はありません。解約・お支払いなどの詳しい条件は、ご契約前に分かりやすくご説明します。</p>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary class="faq-item__q">公開後も相談できますか？</summary>
+            <div class="faq-item__a">
+              <p>はい。ホームページ制作には<strong>公開後1ヶ月の無料サポート</strong>が付いています。その後も、更新・Instagram運用などを月額プランで継続的にお手伝いできます。</p>
+            </div>
+          </details>
+        </div>
+      </div>
+    </div>
+  </section>
 
 </main>
 
-<footer><div class="wrap footer">
-  <img src="images/room/logo.webp" alt="A@Web Works" loading="lazy">
-  <div>
-    <p>運営：A@Web Works（パソコンショップエムズ スタッフ 田村）</p>
-    <div class="links">
-      <a href="https://x.com/aweb0310">X</a>
-      <a href="https://www.instagram.com/a.at.webworks/">Instagram</a>
-      <a href="https://note.com/limber_pipit4642">note</a>
-      <a href="privacy.html">プライバシーポリシー</a>
+<!-- ========== フッター ========== -->
+<footer class="footer">
+  <div class="footer__grid" aria-hidden="true"></div>
+  <div class="container footer__inner">
+    <p class="footer__logo">
+      <svg class="footer__logo-img" viewBox="0 0 90 100" width="22" height="24" aria-hidden="true"><use href="#logo-mark-shape"/></svg>
+      A@Web Works
+    </p>
+    <nav class="footer__nav" aria-label="フッターナビゲーション">
+      <a href="#about">自己紹介</a>
+      <a href="#reasons">特徴</a>
+      <a href="#services">サービス</a>
+      <a href="#pricing">料金</a>
+      <a href="/works.html">制作事例</a>
+      <a href="/news.html">お知らせ</a>
+      <a href="/contact.html">お問い合わせ</a>
+      <a href="/privacy.html">プライバシーポリシー</a>
+    </nav>
+    <div class="footer__social">
+      <a href="https://www.instagram.com/a.at.webworks/" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="Instagram">
+        <svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <rect x="2.5" y="2.5" width="19" height="19" rx="5.5" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="12" cy="12" r="4.2" stroke="currentColor" stroke-width="1.8"/>
+          <circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/>
+        </svg>
+      </a>
+      <a href="https://x.com/aweb0310" target="_blank" rel="noopener noreferrer" class="footer__social-link" aria-label="X (Twitter)">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.91-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
+      </a>
     </div>
-    <small>© 2026 A@Web Works</small>
+    <p class="footer__copy">© 2026 A@Web Works. All rights reserved.</p>
   </div>
-</div></footer>
-</body></html>
+</footer>
+
+<!-- ページトップに戻るボタン -->
+<button class="page-top" id="page-top" aria-label="ページトップへ">↑</button>
+
+<script>
+  // ハンバーガーメニュー
+  const hamburger = document.getElementById('hamburger');
+  const navMobile = document.getElementById('nav-mobile');
+  hamburger.addEventListener('click', () => {
+    const isOpen = hamburger.classList.toggle('open');
+    navMobile.classList.toggle('open');
+    hamburger.setAttribute('aria-expanded', isOpen);
+    hamburger.setAttribute('aria-label', isOpen ? 'メニューを閉じる' : 'メニューを開く');
+  });
+  navMobile.querySelectorAll('a').forEach(a => {
+    a.addEventListener('click', () => {
+      hamburger.classList.remove('open');
+      navMobile.classList.remove('open');
+      hamburger.setAttribute('aria-expanded', 'false');
+      hamburger.setAttribute('aria-label', 'メニューを開く');
+    });
+  });
+
+  // スクロール時ヘッダー背景
+  const header = document.querySelector('.header');
+  window.addEventListener('scroll', () => {
+    header.classList.toggle('scrolled', window.scrollY > 60);
+  });
+
+  // ページトップボタン
+  const pageTop = document.getElementById('page-top');
+  window.addEventListener('scroll', () => {
+    pageTop.classList.toggle('visible', window.scrollY > 400);
+  });
+  pageTop.addEventListener('click', () => {
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // スムーズスクロール（アンカーリンク）
+  document.querySelectorAll('a[href^="#"]').forEach(a => {
+    a.addEventListener('click', e => {
+      const target = document.querySelector(a.getAttribute('href'));
+      if (!target) return;
+      e.preventDefault();
+      const offset = 72;
+      const top = target.getBoundingClientRect().top + window.scrollY - offset;
+      window.scrollTo({ top, behavior: 'smooth' });
+    });
+  });
+
+  // スクロールアニメーション（統一リビール）
+  const revealSel = '.reason-card, .service-card, .work-card, .flow-step, .svc-card, .reveal';
+  if (!('IntersectionObserver' in window)) {
+    // 非対応環境では即時表示（内容を必ず見せる）
+    document.querySelectorAll(revealSel).forEach(el => el.classList.add('visible'));
+  } else {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) { entry.target.classList.add('visible'); observer.unobserve(entry.target); }
+      });
+    }, { threshold: 0.12, rootMargin: '0px 0px -8% 0px' });
+    document.querySelectorAll(revealSel).forEach(el => observer.observe(el));
+  }
+
+  // WORKS カルーセル（transformベース無限ループ／状態を明確に管理）
+  document.querySelectorAll('[data-works-carousel]').forEach(function(root){ initWorksCarousel(root); });
+  function initWorksCarousel(root){
+    const viewport = root.querySelector('.works-carousel__viewport');
+    const track = root.querySelector('.works-carousel__track');
+    const reals = Array.prototype.slice.call(track.querySelectorAll('.work-card'));
+    const n = reals.length;
+    const prevBtn = root.querySelector('.works-carousel__arrow--prev');
+    const nextBtn = root.querySelector('.works-carousel__arrow--next');
+    const dotsWrap = root.querySelector('.works-carousel__dots');
+    if (n < 2){ reals.forEach(function(c){ c.classList.add('is-active'); }); return; }
+
+    const TRANS = 'transform .55s cubic-bezier(.22,1,.36,1)';
+    const AUTO = 4500, RESUME = 4000, DUR = 650;
+
+    // 状態
+    let index = n;               // 表示位置（[clones][reals][clones]の中でのindex）。定常は [n, 2n-1]
+    let isAnimating = false;
+    let isDragging = false, dragDecided = false, horiz = false;
+    let startX = 0, startY = 0, baseTx = 0;
+    let autoTimer = null, resumeTimer = null, endGuard = null;
+
+    // 前後に実カードのクローンを1セットずつ配置
+    reals.slice().reverse().forEach(function(c){ track.insertBefore(mkClone(c), track.firstChild); });
+    reals.forEach(function(c){ track.appendChild(mkClone(c)); });
+    function mkClone(c){
+      const k = c.cloneNode(true);
+      k.classList.add('is-clone'); k.setAttribute('aria-hidden', 'true');
+      k.querySelectorAll('a').forEach(function(a){ a.tabIndex = -1; });
+      return k;
+    }
+    const all = Array.prototype.slice.call(track.querySelectorAll('.work-card')); // 3n枚
+
+    // ドットは実件数分だけ
+    const dots = reals.map(function(_, i){
+      const b = document.createElement('button');
+      b.className = 'works-carousel__dot'; b.type = 'button';
+      b.setAttribute('aria-label', (i + 1) + '番目の事例へ');
+      b.addEventListener('click', function(){ if (!isAnimating) userMove(n + i); });
+      dotsWrap.appendChild(b);
+      return b;
+    });
+
+    function tx(i){ const el = all[i]; return viewport.clientWidth / 2 - (el.offsetLeft + el.offsetWidth / 2); }
+    function apply(i, animate){
+      track.style.transition = animate ? TRANS : 'none';
+      track.style.transform = 'translateX(' + tx(i) + 'px)';
+    }
+    function setActive(i){
+      all.forEach(function(c, j){ c.classList.toggle('is-active', j === i); });
+      const logical = ((i - n) % n + n) % n;
+      dots.forEach(function(d, j){ d.classList.toggle('is-active', j === logical); });
+    }
+    function move(to){
+      if (isAnimating) return;            // アニメ中の多重入力は無視（暴走防止）
+      index = to;
+      isAnimating = true;
+      setActive(index);
+      apply(index, true);
+      clearTimeout(endGuard);
+      endGuard = setTimeout(onEnd, DUR);  // transitionend取りこぼしの保険
+    }
+    function onEnd(){
+      if (!isAnimating) return;
+      isAnimating = false;
+      clearTimeout(endGuard);
+      // クローン領域に入っていれば、同じ見た目の本体へ即時・無アニメで補正（継ぎ目を見せない）
+      if (index >= 2 * n || index < n){
+        root.classList.add('is-correcting');
+        index += (index < n ? n : -n);
+        apply(index, false);
+        setActive(index);
+        void track.offsetWidth;           // 反映を確定
+        requestAnimationFrame(function(){ root.classList.remove('is-correcting'); });
+      }
+    }
+    track.addEventListener('transitionend', function(e){
+      if (e.target === track && e.propertyName === 'transform') onEnd();
+    });
+
+    // オートプレイ（タイマーは常に1つだけ）
+    function stopAutoplay(){ if (autoTimer){ clearTimeout(autoTimer); autoTimer = null; } }
+    function startAutoplay(){
+      stopAutoplay();
+      if (document.hidden) return;
+      autoTimer = setTimeout(function(){ if (!isDragging && !isAnimating) move(index + 1); startAutoplay(); }, AUTO);
+    }
+    function deferAutoplay(){ stopAutoplay(); clearTimeout(resumeTimer); resumeTimer = setTimeout(startAutoplay, RESUME); }
+
+    function userMove(to){ move(to); deferAutoplay(); }
+    if (prevBtn) prevBtn.addEventListener('click', function(){ if (!isAnimating) userMove(index - 1); });
+    if (nextBtn) nextBtn.addEventListener('click', function(){ if (!isAnimating) userMove(index + 1); });
+
+    // ドラッグ／スワイプ（pointer eventsに一本化：touchとの二重発火なし）
+    viewport.addEventListener('pointerdown', function(e){
+      if (e.button != null && e.button !== 0) return;
+      if (isAnimating) onEnd();            // アニメ中なら確定させてから掴む
+      isDragging = true; dragDecided = false; horiz = false;
+      startX = e.clientX; startY = e.clientY; baseTx = tx(index);
+      stopAutoplay(); clearTimeout(resumeTimer);
+    });
+    viewport.addEventListener('pointermove', function(e){
+      if (!isDragging) return;
+      const dx = e.clientX - startX, dy = e.clientY - startY;
+      if (!dragDecided){
+        if (Math.abs(dx) < 6 && Math.abs(dy) < 6) return;
+        horiz = Math.abs(dx) > Math.abs(dy);
+        dragDecided = true;
+        if (!horiz){ isDragging = false; deferAutoplay(); return; } // 縦方向はページスクロールに任せる
+        try { viewport.setPointerCapture(e.pointerId); } catch (_){}
+      }
+      if (horiz){
+        e.preventDefault();
+        const step = (all[1].offsetLeft - all[0].offsetLeft) || 1;
+        const clamped = Math.max(-step, Math.min(step, dx)); // 1枚分までに制限
+        track.style.transition = 'none';
+        track.style.transform = 'translateX(' + (baseTx + clamped) + 'px)';
+      }
+    }, { passive: false });
+    function endDrag(e){
+      if (!isDragging) return;
+      isDragging = false;
+      if (horiz){
+        const dx = (e.clientX || startX) - startX;
+        let s = 0;
+        if (dx <= -40) s = 1; else if (dx >= 40) s = -1;
+        if (s !== 0) move(index + s); else apply(index, true); // 閾値未満は元に戻す
+      }
+      deferAutoplay();
+    }
+    viewport.addEventListener('pointerup', endDrag);
+    viewport.addEventListener('pointercancel', function(){ isDragging = false; horiz = false; apply(index, true); deferAutoplay(); });
+
+    // ホバーで一時停止（PC）／離れたら再開
+    root.addEventListener('mouseenter', function(){ if (!isDragging) stopAutoplay(); });
+    root.addEventListener('mouseleave', function(){ if (!isDragging) startAutoplay(); });
+    // タブ非表示・フォーカス喪失時の安全策
+    document.addEventListener('visibilitychange', function(){ if (document.hidden) stopAutoplay(); else startAutoplay(); });
+    window.addEventListener('blur', function(){ isDragging = false; });
+    window.addEventListener('resize', function(){ apply(index, false); });
+
+    // 初期化：無アニメで位置・activeを確定 → 描画確定後に transition 有効化＋オートプレイ開始
+    setActive(index);
+    apply(index, false);
+    requestAnimationFrame(function(){
+      requestAnimationFrame(function(){
+        apply(index, false);
+        root.classList.add('is-ready');
+        startAutoplay();
+      });
+    });
+  }
+</script>
+
+<!-- 日本語を文節単位で改行（全ブラウザ対応 / BudouX） -->
+<script type="module">
+  try {
+    const { loadDefaultJapaneseParser } = await import('https://cdn.jsdelivr.net/npm/budoux@0.6.4/module/index.js');
+    const parser = loadDefaultJapaneseParser();
+    const selector = [
+      '.hero__body', '.section-desc',
+      '.reason-card__title', '.reason-card__desc',
+      '.services-flow__title', '.services-flow__text', '.services-add__text',
+      '.svc-card__title', '.svc-card__text',
+      '.work-card__title', '.work-card__desc',
+      '.about__greeting', '.about__body p',
+      '.pricing-mini__name',
+      '.contact__desc',
+      '.faq-item__q', '.faq-item__a p',
+      '.services__note p', '.pricing__note p',
+      '.flow-step div p',
+      '.value-card__text', '.worry-item', '.worries__solution p',
+      '.cs-card__title', '.cs-card__meta dd', '.cs-card__fields li', '.cs-card__fields-inline',
+      '.about-lead__text'
+    ].join(',');
+    document.querySelectorAll(selector).forEach(el => {
+      el.innerHTML = parser.translateHTMLString(el.innerHTML);
+    });
+  } catch (e) {
+    /* BudouX 読み込み失敗時は何もしない */
+  }
+</script>
+
+<!-- エムズ Instagram「最新4投稿」フロント表示（data/instagram.json を読み替え／取得失敗時は固定4枚のまま） -->
+<script src="js/ig-feed.js?v=1" defer></script>
+
+</body>
+</html>
