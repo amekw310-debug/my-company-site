@@ -60,6 +60,11 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
 @media(max-width:760px){.hp-pains{grid-template-columns:1fr;gap:16px}.hp-pain .media{aspect-ratio:16/9}}
 /* 体験ツール：4枚対応グリッド */
 .cards.try4{grid-template-columns:repeat(auto-fit,minmax(248px,1fr))}
+.cards.try4 .work{display:flex;flex-direction:column}
+.cards.try4 .work-body{display:flex;flex-direction:column;flex:1}
+.cards.try4 .more{align-self:flex-start;display:inline-flex !important;align-items:center;gap:8px;background:var(--hp-accent);color:#fff !important;padding:11px 20px;border-radius:50px;font-family:var(--hp-head);font-weight:800;font-size:14.5px;margin-top:auto !important;text-decoration:none;box-shadow:0 8px 20px -10px rgba(170,71,47,.6);transition:transform .12s,filter .2s}
+.cards.try4 .work-body p{margin-bottom:16px}
+.cards.try4 .more:hover{filter:brightness(1.05);transform:translateY(-1px)}
 /* ツールカードの用途アイキャッチ */
 .work-art.ec{padding:0;display:block;height:200px}
 .ec-svg{width:100%;height:100%;display:block}
@@ -132,6 +137,24 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
   .price-teaser{padding:22px}
   .hp-float.f1{left:0}.hp-float.f2{right:0}
 }
+@media(max-width:560px){
+  /* ヒーロー：ファーストビューにCTAを近づける */
+  .hp-hero{padding:26px 0 46px}
+  .hp-h1{margin-top:14px}
+  .hp-hero .hp-lead{font-size:16px;margin-top:14px}
+  .hp-hero-art{max-width:260px}
+  .hp-cta{margin-top:20px}
+  /* あるある：2列コンパクトで「悩み」を短く見せる */
+  .hp-pains{grid-template-columns:1fr 1fr;gap:12px;margin-top:22px}
+  .hp-pain{border-radius:16px}
+  .hp-pain .media{aspect-ratio:4/3}
+  .hp-pain .media::after{width:26px;height:26px;font-size:13px;top:8px;left:8px}
+  .hp-pain .body{padding:11px 12px 13px}
+  .hp-pain b{font-size:13.5px;line-height:1.45;letter-spacing:0}
+  .hp-pain span{font-size:11.5px;line-height:1.6;margin-top:4px}
+  /* 体験ツールCTAは横幅いっぱいで押しやすく */
+  .cards.try4 .more{align-self:stretch;justify-content:center;font-size:15px;padding:13px 20px}
+}
 </style>
 <script async src="https://www.googletagmanager.com/gtag/js?id=G-PWDC3SLBV3"></script>
 <script>
@@ -161,7 +184,7 @@ body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN",Meiryo,sans-serif}
     <div class="hp-hero-head">
       <span class="hp-kicker">💡 発想を、ちょっと変えるだけ。</span>
       <h1 class="hp-h1">やらなくていいこと、<br><mark>増やしませんか？</mark></h1>
-      <p class="hp-lead">毎日の「めんどくさい」は、AIでつくる<b>“あなた専用の道具”</b>におまかせ。家計の計算も、ペットの管理も、こまごました作業も、ぜんぶ手放せます。まずは無料で、さわってみてください。</p>
+      <p class="hp-lead">毎日の「めんどくさい」は、AIでつくる<b>“あなた専用の道具”</b>におまかせ。むずかしい操作はなし。まずは無料で、さわってみてください。</p>
     </div>
     <div class="hp-hero-art">
       <img src="images/room/hero.webp" alt="AIと便利ツールで毎日をラクにするイメージ">
