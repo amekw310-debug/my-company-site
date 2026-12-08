@@ -1,27 +1,46 @@
-# CLAUDE.md — 田村の部屋 プロジェクト運用ルール
+# CLAUDE.md — A@Web Works / 田村の部屋 プロジェクト運用ルール
 
 このファイルは Claude Code が作業するときの指針です。既存の内容は維持し、変更は最小限・安全第一で行ってください。
 
-## プロジェクト概要
-- 「田村の部屋」(https://a-webworks.jp) …… パソコンショップエムズのスタッフ・田村の、便利ツール＆ホームページ制作サイト。
-- 構成：**ビルドなしの静的HTML + `room.css`**。コラムのみ **依存ライブラリ0のNode製ジェネレータ**でHTMLを生成。
-- 公開：GitHub Pages（`.github/workflows/deploy.yml` がリポジトリ全体を配信）。独自ドメイン `a-webworks.jp`（`CNAME`）。
-- アクセス解析：Google Analytics（G-PWDC3SLBV3）設置済み。
+## プロジェクト概要（2つのサイトを明確に分離）
+このリポジトリは **a-webworks.jp**（GitHub Pages・独自ドメイン `CNAME`）で、役割の違う **2つのサイト** を同居させています。
+
+1. **A@Web Works 本体（事業サイト）＝ ルート `/`**
+   - 役割：ホームページ制作・SNS運用・社外Web担当などを**相談・依頼するための事業サイト**。
+   - 対象：`/`(index.html)・`about.html`・`values.html`・`services.html`・`pricing.html`・`works.html`・`contact.html`・`news*`・`privacy.html`。
+   - デザイン：**`main.css`**（事業ブランド）。ビルドなしの静的HTML。
+
+2. **スタッフ田村の部屋（個人ページ）＝ `/tamura/`**
+   - 役割：パソコンショップエムズのスタッフ田村が、普段どんなことをしている人かを知ってもらう**個人の入口**。
+   - 対象：`tamura/index.html`、`tamura/tools/`（体験ツール）、`tamura/column/`（コラム・生成物）。
+   - デザイン：**`room.css` + `column.css`**（セージ／ピンクベージュ／アイボリーの親しみブランド）。
+
+- アクセス解析：Google Analytics（G-PWDC3SLBV3）を全ページに設置。
+- 公開：`.github/workflows/deploy.yml` がリポジトリ全体を配信。
+
+### 最重要方針：本体と「田村の部屋」を混ぜない
+- A@Web Works本体（ルート）に、**田村個人のコラム・自作ツール・日記・「AIを試してみた」等の個人コンテンツを混ぜない。**
+- 田村の部屋（`/tamura/`）では、**エムズ公式サービス**と**田村個人／A@Web Worksの活動**が混同されないよう、個人運営である旨を明示する（`tamura/index.html` の注意書き・免責を維持）。
 
 ## 絶対に壊さないもの
-- `CNAME` / `.github/` / `robots.txt`
-- 既存の問い合わせ機能（`contact.html` の Googleフォーム埋め込み）
-- 料金ページの数字・内容（`pricing.html`）
-- 旧A@Web資産（`index-aweb-works.html`・`main.css`・`news*`・`values.html`・`reasons.html`・`freelance-portfolio/`・`website-practice/`）は**原則さわらない**。
+- `CNAME` / `.github/`（`deploy.yml`・`instagram.yml`）/ `robots.txt`
+- **Instagram「最新4投稿」自動取得の仕組み一式**：`js/ig-feed.js`・`data/`・`scripts/fetch_instagram.py`・`.github/workflows/instagram.yml`・各ページの `data-ig-gallery`・取得失敗時の**固定fallback4枚**（`images/ms-01〜04`）。※Meta認証前は fallback 表示のままで正常。
+- **実績（K.seq・長縄工務店・エムズ）** の内容。架空の数字・成果・お客様の声を足さない。自主制作は「自主制作／想定課題のサンプル」表記を維持。
+- **事業サイトの料金の数字・内容**（`pricing.html`・`index.html` 内の料金記載）。勝手に変更しない。
+- 既存の問い合わせ機能（`contact.html` ほかのGoogleフォーム導線）。
+- 復元原本 `index-aweb-works.html`（robotsで noindex・残置）、`main.css`、旧A@Web資産（`values.html`・`reasons.html`・`news*`・`freelance-portfolio/`・`website-practice/`）。
 - 既存キャラクター画像（`images/room/*.webp`）とロゴ（`images/room/logo.webp`）。顔・デザインを変更しない。
 
-## コラム（ブログ）の仕組み
+## コラム（ブログ）の仕組み ＝ `/tamura/column/`
 - 記事ソース：`content/columns/<slug>.md`（Markdown + フロントマター）
 - ビルド：`node scripts/build-columns.js`
-  - 生成：`column/`（一覧・カテゴリー・記事詳細・ページネーション）、`rss.xml`、`sitemap.xml`、`index.html` の新着コラム（`<!-- COLUMN_LATEST:START/END -->` マーカー間）
+  - 生成：`tamura/column/`（一覧・カテゴリー・記事詳細・ページネーション）、`tamura/rss.xml`、`tamura/sitemap.xml`、`tamura/index.html` の新着コラム（`<!-- COLUMN_LATEST:START/END -->` マーカー間）
+  - 記事URL：`https://a-webworks.jp/tamura/column/<slug>/`
   - `status: draft` は公開物・sitemap・RSSから除外
   - slug重複・必須項目・カテゴリー不正を検出してエラー停止
 - **記事を追加・修正したら必ず `node scripts/build-columns.js` を実行**してから commit すること（生成HTMLもコミットする運用）。
+- **ルートの `sitemap.xml` は事業サイト用（手動管理）**、`tamura/sitemap.xml` はコラム含む田村用（ジェネレータが生成）。`robots.txt` に両方を記載。
+- 旧URL `/column/`・`/tools/` は `/tamura/` へのリダイレクトHTMLを設置済み（削除しない）。
 - カテゴリー（固定5つ）とslug：
   - パソコンのお役立ち情報 → `pc`
   - 主婦・ママの副業と働き方 → `sidework`
@@ -54,15 +73,19 @@ thumbnail / thumbnailAlt / author / relatedArticles / status / （本文は --- 
 - 実在しない経験・実績の記載／検索順位を保証する表現／無意味なタグページの量産
 - 既存note記事の無断取得・自動転載
 - Google Search Central のガイドラインに準拠すること。
+- **A@Web Works本体の既存SEO（URL・title・description）を壊さない。**
 
 ## デザイン方針
-- 配色：セージグリーン／ピンクベージュ／アイボリー基調。親しみやすく・優しく・信頼感。
+- **本体（ルート）**：`main.css` の現行ブランドを維持。
+- **田村の部屋（`/tamura/`）**：セージグリーン／ピンクベージュ／アイボリー基調。親しみやすく・優しく・信頼感。
 - 30代女性・ママ・PC初心者にも見やすく。**スマホ最優先のレスポンシブ**。
 - 見出しは `Noto Sans JP`（太）。本文は読みやすい行間・余白。
+- レスポンシブは 320/375/390/430/1280/1440px で確認。`overflow-x:hidden` で見切れを隠す対処は禁止（根本修正する）。
 
 ## 公開フロー
 - 開発ブランチ：`claude/a-web-works-pricing-notices-9zwsq3`。本番は `main`（push で自動デプロイ）。
 - **本番公開（mainへのマージ）や大規模削除の前には、必ず運営者に確認を取る。**
-- デプロイが一時失敗することがある。その場合は Actions の `deploy.yml` を `workflow_dispatch` で再実行する（`rerun` は成果物が重複し失敗するため避ける）。
+- 大きな変更の前には**バックアップブランチ**を作成する（例：`backup/<topic>-<date>`）。Git履歴は破壊しない（単純な過去コミットへの reset 禁止）。
+- デプロイが一時失敗することがある（特に最終 `deploy-pages` ステップのAPI一時エラー）。その場合は Actions の `deploy.yml` を `workflow_dispatch` で再実行する（`rerun` は成果物が重複し失敗するため避ける）。
 
-詳しい運用手順は `COLUMN_GUIDE.md` を参照。
+詳しいコラム運用手順は `COLUMN_GUIDE.md` を参照。
