@@ -47,6 +47,9 @@ main{overflow-x:clip}
 .hp-check{list-style:none;padding:0;margin:18px 0 0;display:grid;gap:11px}
 .hp-check li{position:relative;padding-left:32px;font-size:15px;color:var(--hp-ink);line-height:1.7}
 .hp-check li::before{content:"";position:absolute;left:0;top:2px;width:21px;height:21px;border-radius:50%;background:var(--hp-sage);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M5 12l4 4 10-10' fill='none' stroke='%23fff' stroke-width='3' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-size:15px;background-repeat:no-repeat;background-position:center}
+.hello-wrap{max-width:760px}
+.hello-check{margin-top:24px;background:var(--hp-surface);border:1px solid var(--hp-line);border-radius:18px;padding:22px 26px;box-shadow:0 14px 30px -26px rgba(120,70,50,.5)}
+@media(min-width:680px){.hello-check{grid-template-columns:1fr 1fr;gap:14px 30px}}
 @media(max-width:860px){.hp-split{grid-template-columns:1fr;gap:26px}}
 
 /* ===== 02 やっていること ===== */
@@ -145,19 +148,16 @@ main{overflow-x:clip}
   </div></section>
 
   <!-- 01 はじめまして -->
-  <section id="hello" class="hp-sec"><div class="wrap hp-split">
-    <div class="portrait2"><img src="/images/room/point.webp" alt="田村のキャラクター" loading="lazy"></div>
-    <div>
-      <p class="hp-eyebrow"><span class="num">01</span>はじめまして</p>
-      <h2 class="hp-h2">エムズで働く、<mark>田村です。</mark></h2>
-      <p class="hp-lead">パソコンショップエムズのスタッフとして働いています。普段お店にいるスタッフが、こんなこともやっています——という距離感で見ていただけたらうれしいです。</p>
-      <ul class="hp-check">
-        <li>パソコンショップで接客・販売・お困りごと解決</li>
-        <li>中古パソコンやPC関連のご案内</li>
-        <li>お店のInstagram運用・販促物づくり</li>
-        <li>ホームページ・Web まわりのお手伝い</li>
-      </ul>
-    </div>
+  <section id="hello" class="hp-sec"><div class="wrap hello-wrap">
+    <p class="hp-eyebrow"><span class="num">01</span>はじめまして</p>
+    <h2 class="hp-h2">エムズで働く、<mark>田村です。</mark></h2>
+    <p class="hp-lead">パソコンショップエムズのスタッフとして働いています。普段お店にいるスタッフが、こんなこともやっています——という距離感で見ていただけたらうれしいです。</p>
+    <ul class="hp-check hello-check">
+      <li>パソコンショップで接客・販売・お困りごと解決</li>
+      <li>中古パソコンやPC関連のご案内</li>
+      <li>お店のInstagram運用・販促物づくり</li>
+      <li>ホームページ・Web まわりのお手伝い</li>
+    </ul>
   </div></section>
 
   <!-- 02 こんなことをしています -->
