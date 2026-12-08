@@ -9,8 +9,8 @@ tags:
   - 時短
 publishedAt: 2026-12-08
 updatedAt: 2026-12-08
-thumbnail: /images/usecase/fukuro.webp
-thumbnailAlt: 封筒で袋分けして家計を管理するイメージ
+thumbnail: /images/room/idea.webp
+thumbnailAlt: 自分に合った家計管理の方法を見つけるイメージ
 author: 田村
 status: published
 ---
