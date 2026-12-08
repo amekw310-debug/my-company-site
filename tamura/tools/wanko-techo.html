@@ -1,8 +1,19 @@
-<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style><style>
+/* 動く犬のイラストは非表示。メーターはバー＋％＋ゴールで表示 */
+.meter .dog, .dog-solo, .dog-hat { display: none !important; }
+.meter { padding-top: 40px; }
+.meter .goal { top: 2px; height: 42px; }
+.meter .goal-lbl, .meter .start-lbl { top: 20px; }
+.meter .pct-badge { top: 4px !important; }
+/* お世話リマインドの小さなアイコンは跳ねさせない */
+.rb-av { animation: none !important; }
+</style>
+</head><body>
 <title>わんこ手帳（サンプル）</title>
+<meta name="claude:search" content="愛犬のお世話記録とローン返済をまとめた、スマホ向けのわんこ手帳のサンプルです。注射・予防薬・トリミングの予定をカレンダーと一覧で管理し、愛犬のローン残額を肉球のメーターで確認できます。名前・写真・テーマ色は設定で変えられ、データは保存されないサンプル版です。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&family=Nunito:wght@600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700&family=Zen+Maru+Gothic:wght@500;700&family=Nunito:wght@600;700;800&family=M+PLUS+Rounded+1c:wght@500;700;800&display=swap">
 <style>
 /* Layout: 家計の手帳。生成りの紙にスモーキーローズの差し色、細い罫線と余白で整理し、主役の「残り」だけを大きく。 */
 :root {
@@ -528,6 +539,7 @@ body.sheet-open { overflow: hidden }
 .track { width: calc(200% + 24px) }
 .pane { width: calc((100% - 24px) / 2) }
 .track.on-loan { transform: none }
+.name-hint { display: block; margin: -6px auto 14px; padding: 6px 12px; border: 1px dashed var(--accent); border-radius: 999px; background: var(--accent-soft); color: var(--accent); font: inherit; font-size: .8rem; cursor: pointer; max-width: 360px; width: fit-content }
 .track.on-care { transform: translateX(calc((100% - 24px) / -2 - 24px)) }
 /* いきつけのカフェ・ほしい物リスト */
 .ex-panel h2 { display: flex; align-items: center; gap: 10px }
@@ -571,20 +583,57 @@ body.sheet-open { overflow: hidden }
 .sheet .chk-row { display: flex; align-items: center; gap: 10px; font-size: .9rem; font-weight: 700 }
 .sheet .chk-row input { width: 22px; height: 22px; accent-color: var(--accent) }
 @media (max-width: 760px) { .cafe-list { grid-template-columns: minmax(0, 1fr) } }
+/* わんこ版：華やかで可愛らしい見た目（12-08 本人希望）。色・角・文字は settings.js の applyDesign が変数で上書き */
+:root { --r: 24px; --accent2: #ffb938; --accent2-soft: #fff0cc }
+body { font-weight: 500 }
+h1 { color: var(--accent-deep); font-size: 1.6rem; letter-spacing: .1em }
+h1 .logo { width: 42px; height: 42px; filter: drop-shadow(0 3px 0 color-mix(in srgb, var(--accent) 30%, transparent)) }
+h1::after { content: ""; width: 22px; height: 22px; background: var(--accent2); -webkit-mask: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M12 1l2.6 7.6L22 11l-7.4 2.4L12 21l-2.6-7.6L2 11l7.4-2.4z"/%3E%3C/svg%3E') center/contain no-repeat; mask: url('data:image/svg+xml,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M12 1l2.6 7.6L22 11l-7.4 2.4L12 21l-2.6-7.6L2 11l7.4-2.4z"/%3E%3C/svg%3E') center/contain no-repeat; align-self: flex-start }
+.panel { border: 2px solid var(--line); border-radius: var(--r); box-shadow: var(--shadow) }
+.panel h2 { display: flex; align-items: center; gap: 8px; color: var(--accent-deep) }
+.panel h2::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: var(--accent2); box-shadow: 14px 0 0 -2px var(--accent); margin-right: 12px; flex: none }
+.eyebrow, .loan-hero .eyebrow { display: inline-block; background: var(--accent-soft); color: var(--accent-deep) !important; border-radius: 99px; padding: 3px 12px; font-weight: 700; letter-spacing: .04em }
+.tabs { background: var(--surface); border: 2px solid var(--line); box-shadow: var(--shadow) }
+.tabs .pill-bg { background: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 55%, var(--accent2))); box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 35%, transparent) }
+.tabs button { font-weight: 700; color: var(--muted) }
+.tabs button[aria-selected="true"], .tabs button[aria-selected="true"]:hover { color: var(--accent-ink) }
+button { border-width: 2px }
+button.primary { background: linear-gradient(120deg, var(--accent), color-mix(in srgb, var(--accent) 60%, var(--accent2))); border-color: transparent; box-shadow: 0 3px 0 color-mix(in srgb, var(--accent) 35%, transparent) }
+button.primary:hover { background: var(--accent-deep); border-color: transparent }
+.gear { background: var(--accent-soft) !important; color: var(--accent-deep) !important }
+.care-ribbon { background: linear-gradient(110deg, var(--accent2-soft), var(--accent-soft)); border: 2px solid color-mix(in srgb, var(--accent2) 45%, transparent); border-radius: calc(var(--r) * .7) }
+.care-ribbon .go, .care-ribbon b { color: var(--accent-deep) }
+.big-msg b, .care-next .msg b { color: var(--accent) }
+.badge.soon { background: var(--accent2-soft) }
+.cd, .cy, .ml-row { border-radius: calc(var(--r) * .55) }
+.name-hint { border-color: var(--accent2); background: var(--accent2-soft); color: var(--accent-deep); font-weight: 700 }
+.sheet { border-radius: var(--r) }
+.set-card { border-radius: calc(var(--r) * .75) }
+@media (max-width: 760px) { .sheet { border-radius: var(--r) var(--r) 0 0 } }
+/* デザイン設定 */
+.sw-row { grid-template-columns: repeat(4, minmax(0, 1fr)) }
+.sw i { background: linear-gradient(135deg, var(--sw) 0 55%, var(--sw2) 55%) }
+.sw span { white-space: nowrap; font-size: .66rem }
+.d-preview { display: flex; align-items: center; gap: 8px; padding: 10px 14px; margin-bottom: 14px; border-radius: 99px; background: linear-gradient(110deg, var(--accent-soft), var(--accent2-soft)); color: var(--accent-deep); font-weight: 700; font-size: .85rem }
+.d-preview i { width: 22px; height: 22px; border-radius: 50%; border: 2px solid #fff }
+.d-preview .pv-a { background: var(--accent) } .d-preview .pv-b { background: var(--accent2); margin-left: -14px }
+.cpick-row { display: grid; gap: 8px }
+.cpick { display: flex; align-items: center; gap: 12px; padding: 8px 10px; border: 2px solid var(--line); border-radius: 14px; background: var(--surface); cursor: pointer }
+.cpick input[type=color] { -webkit-appearance: none; appearance: none; width: 44px; height: 44px; padding: 0; border: 3px solid #fff; border-radius: 50%; box-shadow: 0 0 0 2px var(--line); background: none; cursor: pointer; flex: none }
+.cpick input[type=color]::-webkit-color-swatch-wrapper { padding: 0 } .cpick input[type=color]::-webkit-color-swatch { border: 0; border-radius: 50% }
+.cpick input[type=color]::-moz-color-swatch { border: 0; border-radius: 50% }
+.cpick b { display: block; font-size: .9rem } .cpick small { display: block; font-size: .74rem; color: var(--muted) }
+.seg { display: flex; gap: 4px; padding: 4px; background: var(--sunk); border-radius: 99px }
+.seg button { flex: 1 1 0; border: 0; padding: 8px 6px; min-height: 40px; background: transparent; color: var(--muted); font-size: .8rem; white-space: nowrap }
+.seg button[aria-pressed="true"] { background: var(--accent); color: var(--accent-ink); box-shadow: 0 2px 0 color-mix(in srgb, var(--accent) 35%, transparent) }
+.pat-row { grid-template-columns: repeat(5, minmax(0, 1fr)) }
+.link-btn { display: block; margin: 10px auto 0; border: 0; background: transparent; color: var(--accent-deep); text-decoration: underline; font-size: .8rem; padding: 6px 10px }
+@media (max-width: 760px) { .sw-row { grid-template-columns: repeat(4, minmax(0, 1fr)) } .pat-row { grid-template-columns: repeat(3, minmax(0, 1fr)) } }
+@media (prefers-reduced-motion: reduce) { .tabs .pill-bg { transition: none } }
 </style>
 
 
 
-<style>
-/* 動く犬のイラストは非表示。メーターはバー＋％＋ゴールで表示 */
-.meter .dog, .dog-solo, .dog-hat { display: none !important; }
-.meter { padding-top: 40px; }
-.meter .goal { top: 2px; height: 42px; }
-.meter .goal-lbl, .meter .start-lbl { top: 20px; }
-.meter .pct-badge { top: 4px !important; }
-/* お世話リマインドの小さなアイコンは跳ねさせない */
-.rb-av { animation: none !important; }
-</style>
 <div class="wrap">
   <a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;font-size:.84rem;font-weight:700;color:var(--muted);text-decoration:none">← 田村の部屋へもどる</a>
   <header class="top">
@@ -596,9 +645,10 @@ body.sheet-open { overflow: hidden }
   <nav class="tabs" id="tabs" role="tablist" data-tab="main">
     <span class="pill-bg" aria-hidden="true"></span>
     <button role="tab" id="tabMain" aria-selected="true" aria-controls="paneMain">わんこ手帳</button>
-    <button role="tab" id="tabLoan" aria-selected="false" aria-controls="paneLoan"><span class="dn">モカ</span><span id="tabLoanSuffix">のローン</span></button>
+    <button role="tab" id="tabLoan" aria-selected="false" aria-controls="paneLoan"><span class="dn">〇〇</span><span id="tabLoanSuffix">のローン</span></button>
     <button role="tab" id="tabCare" aria-selected="false" aria-controls="paneCare">お世話記録</button>
   </nav>
+  <button type="button" class="name-hint" id="nameHint">タップして「〇〇」を愛犬の名前に変えられます</button>
   <div class="slider" id="slider"><div class="track on-main" id="track">
   <div class="pane pane-main" id="paneMain" role="tabpanel">
 
@@ -672,8 +722,8 @@ body.sheet-open { overflow: hidden }
   </div>
   <div class="pane pane-loan" id="paneLoan" role="tabpanel">
   <section class="panel loan-hero" id="loanHero">
-    <div class="care-top"><span class="eyebrow"><span class="loan-only"><span class="dn">モカ</span>のローン返済　毎月の残りから 20,000円ずつ</span><span class="loan-off-only"><span class="dn">モカ</span>のこと</span></span><button type="button" class="gear" id="loanSettingsBtn" aria-label="わんことローンの設定" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 0 0 2.6-1.5l2.4 1 2-3.4-2-1.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div>
-    <div class="dog-id"><button type="button" class="avatar" data-pick-photo aria-label="愛犬の写真を入れる"><img class="dog-photo" alt="" hidden><span class="avatar-ph"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="24.5" rx="6.2" ry="5.2"/><ellipse cx="12.6" cy="17.5" rx="2.5" ry="3.2" transform="rotate(-20 12.6 17.5)"/><ellipse cx="17.6" cy="12.8" rx="2.5" ry="3.3"/><ellipse cx="22.4" cy="12.8" rx="2.5" ry="3.3"/><ellipse cx="27.4" cy="17.5" rx="2.5" ry="3.2" transform="rotate(20 27.4 17.5)"/></g></svg><small>写真</small></span><span class="cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z" fill="var(--surface)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></button><div class="dog-id-txt"><div class="big-msg loan-only" id="loanMsg"></div><div class="big-msg loan-off-only"><span class="dn">モカ</span></div></div></div>
+    <div class="care-top"><span class="eyebrow"><span class="loan-only"><span class="dn">〇〇</span>のローン返済　毎月の残りから 20,000円ずつ</span><span class="loan-off-only"><span class="dn">〇〇</span>のこと</span></span><button type="button" class="gear" id="loanSettingsBtn" aria-label="わんことローンの設定" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 0 0 2.6-1.5l2.4 1 2-3.4-2-1.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div>
+    <div class="dog-id"><button type="button" class="avatar" data-pick-photo aria-label="愛犬の写真を入れる"><img class="dog-photo" alt="" hidden><span class="avatar-ph"><svg viewBox="0 0 40 40" aria-hidden="true"><g fill="currentColor"><ellipse cx="20" cy="24.5" rx="6.2" ry="5.2"/><ellipse cx="12.6" cy="17.5" rx="2.5" ry="3.2" transform="rotate(-20 12.6 17.5)"/><ellipse cx="17.6" cy="12.8" rx="2.5" ry="3.3"/><ellipse cx="22.4" cy="12.8" rx="2.5" ry="3.3"/><ellipse cx="27.4" cy="17.5" rx="2.5" ry="3.2" transform="rotate(20 27.4 17.5)"/></g></svg><small>写真</small></span><span class="cam"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z" fill="var(--surface)" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"/><circle cx="12" cy="13.2" r="3.4" fill="none" stroke="currentColor" stroke-width="1.8"/></svg></span></button><div class="dog-id-txt"><div class="big-msg loan-only" id="loanMsg"></div><div class="big-msg loan-off-only"><span class="dn">〇〇</span></div></div></div>
     <div class="roi-bday" id="roiBday" hidden></div>
     <div class="roi-bday anniv" id="roiAnniv" hidden></div>
     <div class="roi-day">
@@ -684,7 +734,7 @@ body.sheet-open { overflow: hidden }
     <div class="meter loan-only" id="meter">
       <svg class="goal" viewBox="0 0 40 56" preserveAspectRatio="xMidYMax meet" aria-hidden="true"><rect x="4" y="2" width="3" height="54" rx="1.5" fill="var(--edge)"/><g stroke="var(--edge)" stroke-width="1.5"><rect x="7" y="3" width="30" height="20" fill="var(--surface)"/></g><g fill="var(--edge)"><rect x="7" y="3" width="7.5" height="5"/><rect x="22" y="3" width="7.5" height="5"/><rect x="14.5" y="8" width="7.5" height="5"/><rect x="29.5" y="8" width="7.5" height="5"/><rect x="7" y="13" width="7.5" height="5"/><rect x="22" y="13" width="7.5" height="5"/><rect x="14.5" y="18" width="7.5" height="5"/><rect x="29.5" y="18" width="7.5" height="5"/></g></svg>
       <span class="goal-lbl">GOAL</span>
-      <svg class="dog" id="dog" viewBox="0 0 84 52" role="img" aria-label="モカ"><g stroke="#5b3f2c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M16 26 C10 22 7 15 10 9" fill="none" stroke-width="5.5"/><path d="M16 26 C10 22 7 15 10 9" fill="none" stroke="#e0b07a" stroke-width="2.6"/><rect x="18" y="33" width="7" height="16" rx="3.5" fill="#c99358"/><rect x="40" y="33" width="7" height="16" rx="3.5" fill="#c99358"/><ellipse cx="34" cy="29" rx="20" ry="11.5" fill="#e0b07a"/><rect x="25" y="34" width="7" height="16" rx="3.5" fill="#e0b07a"/><rect x="47" y="33" width="7" height="16" rx="3.5" fill="#e0b07a"/><ellipse cx="36" cy="33" rx="11" ry="5" fill="#f6e3c6" stroke="none"/><circle cx="59" cy="19" r="13" fill="#e0b07a"/><ellipse cx="70" cy="24" rx="8.5" ry="6.5" fill="#f6e3c6"/><path d="M51 9 C44 9 43 22 47 28 C50 31 54 27 54 21 C54 15 54 11 51 9 Z" fill="#b97f47"/></g><path d="M47 29 C51 33 57 34 61 31" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/><circle cx="55" cy="34" r="2.4" fill="#f2c94c" stroke="#5b3f2c" stroke-width="1"/><circle cx="63.5" cy="16.5" r="2.3" fill="#2f2a2c"/><circle cx="64.3" cy="15.7" r=".8" fill="#fff"/><ellipse cx="77.4" cy="22" rx="2.7" ry="2.2" fill="#2f2a2c"/><path d="M72 27.5 q2.5 2 5 0" fill="none" stroke="#5b3f2c" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="64" cy="24.5" rx="2.8" ry="1.8" fill="#ef9aa6" opacity=".75"/></svg>
+      <svg class="dog" id="dog" viewBox="0 0 84 52" role="img" aria-label="〇〇"><g stroke="#5b3f2c" stroke-width="1.6" stroke-linejoin="round" stroke-linecap="round"><path d="M16 26 C10 22 7 15 10 9" fill="none" stroke-width="5.5"/><path d="M16 26 C10 22 7 15 10 9" fill="none" stroke="#e0b07a" stroke-width="2.6"/><rect x="18" y="33" width="7" height="16" rx="3.5" fill="#c99358"/><rect x="40" y="33" width="7" height="16" rx="3.5" fill="#c99358"/><ellipse cx="34" cy="29" rx="20" ry="11.5" fill="#e0b07a"/><rect x="25" y="34" width="7" height="16" rx="3.5" fill="#e0b07a"/><rect x="47" y="33" width="7" height="16" rx="3.5" fill="#e0b07a"/><ellipse cx="36" cy="33" rx="11" ry="5" fill="#f6e3c6" stroke="none"/><circle cx="59" cy="19" r="13" fill="#e0b07a"/><ellipse cx="70" cy="24" rx="8.5" ry="6.5" fill="#f6e3c6"/><path d="M51 9 C44 9 43 22 47 28 C50 31 54 27 54 21 C54 15 54 11 51 9 Z" fill="#b97f47"/></g><path d="M47 29 C51 33 57 34 61 31" fill="none" stroke="var(--accent)" stroke-width="3.2" stroke-linecap="round"/><circle cx="55" cy="34" r="2.4" fill="#f2c94c" stroke="#5b3f2c" stroke-width="1"/><circle cx="63.5" cy="16.5" r="2.3" fill="#2f2a2c"/><circle cx="64.3" cy="15.7" r=".8" fill="#fff"/><ellipse cx="77.4" cy="22" rx="2.7" ry="2.2" fill="#2f2a2c"/><path d="M72 27.5 q2.5 2 5 0" fill="none" stroke="#5b3f2c" stroke-width="1.3" stroke-linecap="round"/><ellipse cx="64" cy="24.5" rx="2.8" ry="1.8" fill="#ef9aa6" opacity=".75"/></svg>
       <div class="lane"><div class="done" id="loanDone" style="width:0%"></div></div>
       <div class="ticks" id="loanTicks"></div>
     </div>
@@ -740,7 +790,7 @@ body.sheet-open { overflow: hidden }
   </div>
   <div class="pane pane-care" id="paneCare" role="tabpanel">
   <section class="panel care-hero">
-    <div class="care-top"><span class="eyebrow"><span class="dn">モカ</span>のお世話　注射・予防薬・トリミング</span><button type="button" class="gear" id="careSettingsBtn" aria-label="お世話の設定" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 0 0 2.6-1.5l2.4 1 2-3.4-2-1.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div>
+    <div class="care-top"><span class="eyebrow"><span class="dn">〇〇</span>のお世話　注射・予防薬・トリミング</span><button type="button" class="gear" id="careSettingsBtn" aria-label="お世話の設定" title="設定"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 8.6a3.4 3.4 0 1 0 0 6.8 3.4 3.4 0 0 0 0-6.8Z" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M19.4 13.5a7.6 7.6 0 0 0 0-3l2-1.6-2-3.4-2.4 1a7.7 7.7 0 0 0-2.6-1.5L14 2.5h-4l-.4 2.5A7.7 7.7 0 0 0 7 6.5l-2.4-1-2 3.4 2 1.6a7.6 7.6 0 0 0 0 3l-2 1.6 2 3.4 2.4-1a7.7 7.7 0 0 0 2.6 1.5l.4 2.5h4l.4-2.5a7.7 7.7 0 0 0 2.6-1.5l2.4 1 2-3.4-2-1.6Z" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round"/></svg></button></div>
     <div class="care-next" id="careNext"></div>
   </section>
 
@@ -833,13 +883,13 @@ body.sheet-open { overflow: hidden }
 
   <div class="sheet-back" id="loanSheet" hidden>
     <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="loanSheetTtl">
-      <div class="sheet-head"><h2 id="loanSheetTtl"><span class="dn">モカ</span>の設定</h2><button type="button" class="primary" data-close>完了</button></div>
+      <div class="sheet-head"><h2 id="loanSheetTtl"><span class="dn">〇〇</span>の設定</h2><button type="button" class="primary" data-close>完了</button></div>
 
       <section class="set-sec">
         <h3 class="set-h"><span class="num-dot">1</span>わんこのプロフィール</h3>
         <div class="set-card">
           <div class="set-form" style="margin:0;padding:0;border:0">
-            <label class="wide"><span class="f-lbl">名前</span><input id="dogName" type="text" maxlength="12" autocomplete="off"></label>
+            <label class="wide"><span class="f-lbl">名前</span><input id="dogName" type="text" maxlength="12" autocomplete="off" placeholder="愛犬の名前（例：モカ）"></label>
             <label><span class="f-lbl">誕生日</span><input id="dogBirth" type="date"></label>
             <label><span class="f-lbl">いまの体重（kg）</span><input id="dogWeight" type="number" min="0" max="120" step="0.1" inputmode="decimal" placeholder="例：4.2"></label>
             <label class="wide"><span class="f-lbl">マイクロチップ番号（15けた）</span><input id="dogChip" type="text" inputmode="numeric" maxlength="19" autocomplete="off" placeholder="例：392 1234 5678 9012"></label>
@@ -893,7 +943,7 @@ body.sheet-open { overflow: hidden }
 
 <script>
 const CATS = [
-  { key: "食費", c: "--c2" }, { key: "日用品", c: "--c5" }, { key: "モカ", c: "--c4" },
+  { key: "食費", c: "--c2" }, { key: "日用品", c: "--c5" }, { key: "〇〇", c: "--c4" },
   { key: "交際費", c: "--c1" }, { key: "美容院", c: "--c7" }, { key: "衣服", c: "--c6" },
   { key: "娯楽", c: "--c3" }, { key: "先取り貯金", c: "--c9" }
 ];
@@ -917,7 +967,7 @@ const LS_KEY = "kyuyo-fukuro-sample-dog";
 function lsGet() { try { const s = localStorage.getItem(LS_KEY); return s ? JSON.parse(s) : null; } catch { return null; } }
 function lsSet(v) { try { localStorage.setItem(LS_KEY, JSON.stringify(v)); return true; } catch { return false; } }
 /* いつもの金額（サンプル） */
-const BASE = [["食費", 30000], ["日用品", 8000], ["モカ", 15000], ["交際費", 15000], ["美容院", 8000], ["衣服", 10000], ["娯楽", 10000], ["先取り貯金", 30000]];
+const BASE = [["食費", 30000], ["日用品", 8000], ["〇〇", 15000], ["交際費", 15000], ["美容院", 8000], ["衣服", 10000], ["娯楽", 10000], ["先取り貯金", 30000]];
 const BASE_VER = 2;
 const baseItems = () => BASE.map(([k, a]) => ({ id: "base-" + k, name: k, amount: a, cat: k, on: true }));
 function normalize(s) {
@@ -942,8 +992,8 @@ function sampleState() {
   });
   st.draft = { month: thisMonth(), salary: 240000 };
   st.roiDate = SAMPLE_WELCOME;
-  st.dog = { name: "モカ", loan: true, photo: "", birth: "2026-03-14", weight: "4.2", weightDate: iso8(-5), chip: "392000012345678" };
-  st.design = { theme: "rose", pattern: "none" };
+  st.dog = { name: "〇〇", loan: true, photo: "", birth: "2026-03-14", weight: "4.2", weightDate: iso8(-5), chip: "392000012345678" };
+  st.design = { theme: "ichigo", main: "", sub: "", bg: "", mood: "mid", pattern: "paw", round: "m", font: "maru" };
   return st;
 }
 const SAMPLE_WELCOME = "2026-05-20";
@@ -1159,7 +1209,7 @@ $("histBody").addEventListener("click", e => {
 });
 
 
-/* ---------- モカのローン ---------- */
+/* ---------- 〇〇のローン ---------- */
 const LOAN = { monthly: 20000, start: "2026-12", count: 18 };
 LOAN.total = LOAN.monthly * LOAN.count;
 const addMonth = (m, n) => { const [y, mo] = m.split("-").map(Number); const d = new Date(y, mo - 1 + n, 1); return d.getFullYear() + "-" + String(d.getMonth() + 1).padStart(2, "0"); };
@@ -1187,7 +1237,7 @@ function periodText(days) {
   const y = Math.floor(months / 12), mo = months % 12;
   return [y ? `${y}年` : "", mo ? `${mo}か月` : "", rest ? `${rest}日` : ""].join("") || "0日";
 }
-/* モカの誕生日（サンプル）2026/03/14。毎月14日だけ「今日で◯ヶ月！」 */
+/* 〇〇の誕生日（サンプル）2026/03/14。毎月14日だけ「今日で◯ヶ月！」 */
 const ROI_BIRTH = { get y() { return +String(DOG.birth || '').split('-')[0]; }, get m() { return +String(DOG.birth || '').split('-')[1]; }, get d() { return +String(DOG.birth || '').split('-')[2]; } };
 const CAKE = `<svg class="cake" viewBox="0 0 70 70" aria-hidden="true"><rect x="12" y="34" width="46" height="26" rx="6" fill="var(--surface)" stroke="var(--edge)" stroke-width="2.5"/><path d="M12 42 q5.75 6 11.5 0 t11.5 0 t11.5 0 t11.5 0" fill="none" stroke="var(--accent)" stroke-width="4"/><rect x="8" y="58" width="54" height="6" rx="3" fill="var(--c5)" stroke="var(--edge)" stroke-width="2"/><rect x="33" y="18" width="4" height="16" rx="2" fill="var(--c6)" stroke="var(--edge)" stroke-width="1.5"/><path d="M35 6 q6 7 0 11 q-6 -4 0 -11z" fill="var(--c2)" stroke="var(--edge)" stroke-width="1.5"/><circle cx="22" cy="50" r="2.5" fill="var(--c3)"/><circle cx="48" cy="51" r="2.5" fill="var(--c4)"/><circle cx="35" cy="52" r="2.5" fill="var(--c5)"/></svg>`;
 let partyOn = false;
@@ -1597,7 +1647,8 @@ $("monthList").addEventListener("click", e => {
 
 /* ---------- tabs (slide) ---------- */
 const HASH = { loan: "#dog-loan", care: "#care" };
-const tabFromHash = () => location.hash === "#care" ? "care" : "loan";
+/* 開いたときは「お世話記録」から（#dog-loan のときだけローン） */
+const tabFromHash = () => location.hash === "#dog-loan" ? "loan" : "care";
 let tab = tabFromHash();
 const PANE = { main: "paneMain", loan: "paneLoan", care: "paneCare" };
 function fitSlider() { $("slider").style.height = $(PANE[tab]).offsetHeight + "px"; }
@@ -1623,7 +1674,7 @@ function openSheet(id) {
   const el = $(id); el.hidden = false; document.body.classList.add("sheet-open");
   el.querySelectorAll(".design-box").forEach(renderDesign);
   if (id === "careSheet") { editId = null; addOpen = false; renderCareSettings(); $("careBudget").value = state.care.budget || 0; }
-  if (id === "loanSheet") { $("dogName").value = DOG.name; $("loanOn").checked = DOG.loan; $("dogBirth").value = state.dog.birth || ""; $("dogWeight").value = state.dog.weight || ""; $("dogChip").value = fmtChip(state.dog.chip); }
+  if (id === "loanSheet") { $("dogName").value = DOG_UNNAMED() ? "" : DOG.name; $("loanOn").checked = DOG.loan; $("dogBirth").value = state.dog.birth || ""; $("dogWeight").value = state.dog.weight || ""; $("dogChip").value = fmtChip(state.dog.chip); }
   el.querySelector(".sheet").scrollTop = 0;
 }
 function closeSheet(el) {
@@ -1638,11 +1689,15 @@ $("careSettingsBtn").addEventListener("click", () => openSheet("careSheet"));
 $("loanSettingsBtn").addEventListener("click", () => openSheet("loanSheet"));
 
 /* ---------- わんこの名前・ローンを使うか ---------- */
+/* 名前が未設定のあいだは「〇〇」と表示（〇〇のローン など）。名前を入れるとその名前に変わる */
+const DOG_UNNAMED = () => DOG.name === "〇〇";
+$("nameHint").addEventListener("click", () => openSheet("loanSheet"));
 function applyDog() {
   document.querySelectorAll(".dn").forEach(el => { el.textContent = DOG.name; });
   $("dog").setAttribute("aria-label", DOG.name);
   document.body.classList.toggle("loan-off", !DOG.loan);
   $("tabLoanSuffix").textContent = DOG.loan ? "のローン" : "のこと";
+  $("nameHint").hidden = !DOG_UNNAMED();
   
 }
 function setDogName(n) {
@@ -1656,70 +1711,111 @@ function setDogName(n) {
   applyDog(); render(); persist();
   return true;
 }
-$("dogName").addEventListener("change", e => { if (setDogName(e.target.value)) toast(`名前を「${DOG.name}」にしました`); else e.target.value = DOG.name; });
+$("dogName").addEventListener("change", e => { if (setDogName(e.target.value)) toast(`名前を「${DOG.name}」にしました`); else e.target.value = DOG_UNNAMED() ? "" : DOG.name; });
 $("careBudget").addEventListener("change", e => { state.care.budget = Math.max(0, Number(e.target.value) || 0); e.target.value = state.care.budget; renderCare(); persist(); toast(`予算を${fmt(state.care.budget)}円にしました`); });
 $("loanOn").addEventListener("change", e => {
   state.dog.loan = e.target.checked; applyDog(); render(); persist();
   toast(DOG.loan ? "ローンの管理をオンにしました" : "ローンの管理をオフにしました");
 });
 
-/* ---------- デザインの変更（色・背景の模様） ---------- */
+/* ---------- デザインの変更（テーマ・自分で色・濃さ・模様・角の丸さ・文字） ---------- */
 const THEMES = [
-  { id: "rose", name: "ローズ", tone: "パステル", a: "#c66d7a" },
-  { id: "sakura", name: "さくら", tone: "パステル", a: "#e08aa0" },
-  { id: "lavender", name: "ラベンダー", tone: "パステル", a: "#9a86c8" },
-  { id: "mint", name: "ミント", tone: "パステル", a: "#5aa98f" },
-  { id: "sky", name: "そら", tone: "パステル", a: "#6c9fd2" },
-  { id: "lemon", name: "レモン", tone: "パステル", a: "#d3a22a", ink: "#3a2a00" },
-  { id: "vpink", name: "ピンク", tone: "ビビッド", a: "#ec3f86" },
-  { id: "vorange", name: "オレンジ", tone: "ビビッド", a: "#f2661b" },
-  { id: "vyellow", name: "イエロー", tone: "ビビッド", a: "#f5b800", ink: "#3a2a00" },
-  { id: "vgreen", name: "グリーン", tone: "ビビッド", a: "#1fa64a" },
-  { id: "vblue", name: "ブルー", tone: "ビビッド", a: "#2f6bff" },
-  { id: "vpurple", name: "パープル", tone: "ビビッド", a: "#8a3ffc" }
+  { id: "ichigo", name: "いちごミルク", a: "#ff4f8b", b: "#ffb938" },
+  { id: "sakura", name: "さくら", a: "#f2639e", b: "#a77bff" },
+  { id: "soda", name: "ソーダ", a: "#2f9bff", b: "#ff7eb6" },
+  { id: "melon", name: "メロン", a: "#22b866", b: "#ff9f43" },
+  { id: "budou", name: "ぶどう", a: "#9157ff", b: "#ff6fae" },
+  { id: "mikan", name: "みかん", a: "#ff7a1a", b: "#36c2ff" },
+  { id: "lemon", name: "レモン", a: "#f2b400", b: "#ff5f87" },
+  { id: "chocomint", name: "チョコミント", a: "#12b3a6", b: "#9a5b3f" }
 ];
 const PATTERNS = [
   { id: "none", name: "なし", svg: () => "" },
-  { id: "dot", name: "ドット", svg: c => `<circle cx="7" cy="7" r="2.4" fill="${c}"/><circle cx="21" cy="21" r="2.4" fill="${c}"/>` },
-  { id: "star", name: "星", svg: c => `<path fill="${c}" d="M7 2.2l1.4 3 3.2.4-2.4 2.2.7 3.2L7 9.4 4.1 11l.7-3.2-2.4-2.2 3.2-.4z"/><path fill="${c}" transform="translate(14 14)" d="M7 2.2l1.4 3 3.2.4-2.4 2.2.7 3.2L7 9.4 4.1 11l.7-3.2-2.4-2.2 3.2-.4z"/>` },
-  { id: "heart", name: "ハート", svg: c => `<path fill="${c}" d="M7 11.5S2.5 8.6 2.5 5.6A2.3 2.3 0 0 1 7 4.6a2.3 2.3 0 0 1 4.5 1c0 3-4.5 5.9-4.5 5.9z"/><path fill="${c}" transform="translate(14 14)" d="M7 11.5S2.5 8.6 2.5 5.6A2.3 2.3 0 0 1 7 4.6a2.3 2.3 0 0 1 4.5 1c0 3-4.5 5.9-4.5 5.9z"/>` }
+  { id: "paw", name: "肉球", svg: c => `<g fill="${c}"><ellipse cx="9" cy="11" rx="3" ry="2.5"/><circle cx="5.6" cy="7.4" r="1.2"/><circle cx="7.8" cy="5.6" r="1.2"/><circle cx="10.2" cy="5.6" r="1.2"/><circle cx="12.4" cy="7.4" r="1.2"/></g><g fill="${c}" transform="translate(14 14) rotate(18 9 9)"><ellipse cx="9" cy="11" rx="3" ry="2.5"/><circle cx="5.6" cy="7.4" r="1.2"/><circle cx="7.8" cy="5.6" r="1.2"/><circle cx="10.2" cy="5.6" r="1.2"/><circle cx="12.4" cy="7.4" r="1.2"/></g>` },
+  { id: "heart", name: "ハート", svg: c => `<path fill="${c}" d="M7 11.5S2.5 8.6 2.5 5.6A2.3 2.3 0 0 1 7 4.6a2.3 2.3 0 0 1 4.5 1c0 3-4.5 5.9-4.5 5.9z"/><path fill="${c}" transform="translate(14 14)" d="M7 11.5S2.5 8.6 2.5 5.6A2.3 2.3 0 0 1 7 4.6a2.3 2.3 0 0 1 4.5 1c0 3-4.5 5.9-4.5 5.9z"/>` },
+  { id: "dot", name: "ドット", svg: c => `<circle cx="7" cy="7" r="2.6" fill="${c}"/><circle cx="21" cy="21" r="2.6" fill="${c}"/>` },
+  { id: "star", name: "星", svg: c => `<path fill="${c}" d="M7 2.2l1.4 3 3.2.4-2.4 2.2.7 3.2L7 9.4 4.1 11l.7-3.2-2.4-2.2 3.2-.4z"/><path fill="${c}" transform="translate(14 14)" d="M7 2.2l1.4 3 3.2.4-2.4 2.2.7 3.2L7 9.4 4.1 11l.7-3.2-2.4-2.2 3.2-.4z"/>` }
 ];
+const MOODS = [{ id: "soft", name: "ふんわり", k: .65 }, { id: "mid", name: "ほどよく", k: 1 }, { id: "bold", name: "はっきり", k: 1.45 }];
+const ROUNDS = [{ id: "s", name: "ふつう", r: 16 }, { id: "m", name: "まるい", r: 24 }, { id: "l", name: "もっとまるい", r: 32 }];
+const FONTS = [
+  { id: "maru", name: "まるもじ", head: '"Zen Maru Gothic"', body: '"Zen Maru Gothic"' },
+  { id: "pop", name: "ぽってり", head: '"M PLUS Rounded 1c"', body: '"M PLUS Rounded 1c"' },
+  { id: "kaku", name: "すっきり", head: '"Zen Kaku Gothic New"', body: '"Zen Kaku Gothic New"' }
+];
+const DESIGN_DEFAULT = { theme: "ichigo", main: "", sub: "", bg: "", mood: "mid", pattern: "paw", round: "m", font: "maru" };
 const themeOf = id => THEMES.find(t => t.id === id) || THEMES[0];
+const pick = (list, id) => list.find(x => x.id === id) || list[0];
+const isHex = v => /^#[0-9a-f]{6}$/i.test(v || "");
+const lum = h => { const n = parseInt(h.slice(1), 16), c = [n >> 16 & 255, n >> 8 & 255, n & 255].map(v => { v /= 255; return v <= .03928 ? v / 12.92 : ((v + .055) / 1.055) ** 2.4; }); return .2126 * c[0] + .7152 * c[1] + .0722 * c[2]; };
+function designColors() {
+  const d = state.design, t = themeOf(d.theme);
+  return { a: isHex(d.main) ? d.main : t.a, b: isHex(d.sub) ? d.sub : t.b, bg: isHex(d.bg) ? d.bg : "" };
+}
 const patternUrl = (p, color, op) => { const pt = PATTERNS.find(x => x.id === p); if (!pt || p === "none") return "none"; return `url('data:image/svg+xml,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="28" height="28" viewBox="0 0 28 28"><g opacity="${op}">${pt.svg(color)}</g></svg>`)}')`; };
-function themeCss(t) {
-  if (t.id === "rose") return "";
-  const a = t.a, vivid = t.tone === "ビビッド";
-  const light = `--accent:${a};--accent-deep:color-mix(in srgb,${a} 80%,#000);--accent-ink:${t.ink || "#fff"};--accent-soft:color-mix(in srgb,${a} ${vivid ? 18 : 16}%,#fff);`
-    + `--bg:color-mix(in srgb,${a} ${vivid ? 11 : 8}%,#f8f5f3);--sunk:color-mix(in srgb,${a} ${vivid ? 10 : 8}%,#f1ece9);--line:color-mix(in srgb,${a} 16%,#e8e1dd);--surface:color-mix(in srgb,${a} 2%,#fffefd);--stamp:color-mix(in srgb,${a} 70%,#b0303a)`;
-  const dark = `--accent:color-mix(in srgb,${a} 78%,#fff);--accent-deep:color-mix(in srgb,${a} 60%,#fff);--accent-ink:#1d1517;--accent-soft:color-mix(in srgb,${a} 24%,#252122);`
-    + `--bg:color-mix(in srgb,${a} 7%,#1b1819);--sunk:color-mix(in srgb,${a} 9%,#2e292a);--line:color-mix(in srgb,${a} 14%,#3a3436);--surface:color-mix(in srgb,${a} 4%,#252122);--stamp:color-mix(in srgb,${a} 70%,#fff)`;
+function themeCss() {
+  const d = state.design, { a, b, bg } = designColors(), k = pick(MOODS, d.mood).k;
+  const p = n => Math.min(95, Math.round(n * k)) + "%";
+  const pale = lum(a) > .42, ink = pale ? "#3b2a12" : "#fff";
+  const deep = `color-mix(in srgb,${a} ${pale ? 55 : 78}%,#000)`;
+  const font = pick(FONTS, d.font), r = pick(ROUNDS, d.round).r;
+  const common = `--r:${r}px;--f-head:${font.head},"Zen Maru Gothic","Hiragino Maru Gothic ProN",sans-serif;--f-body:${font.body},"Zen Kaku Gothic New","Hiragino Sans",sans-serif;`;
+  const light = common + `--accent:${a};--accent2:${b};--accent-deep:${deep};--accent-ink:${ink};--accent-soft:color-mix(in srgb,${a} ${p(20)},#fff);--accent2-soft:color-mix(in srgb,${b} ${p(22)},#fff);`
+    + `--bg:${bg || `color-mix(in srgb,${a} ${p(12)},#fffafc)`};--sunk:color-mix(in srgb,${a} ${p(10)},#fff);--line:color-mix(in srgb,${a} ${p(28)},#fff);--surface:#fff;`
+    + `--sun:color-mix(in srgb,${b} ${p(24)},#fff);--stamp:${a};--muted:color-mix(in srgb,${a} 22%,#6f6266);--ink:#2d2226;--edge:${deep};`
+    + `--shadow:0 6px 0 color-mix(in srgb,${a} ${p(16)},transparent),0 14px 28px -18px color-mix(in srgb,${a} 70%,transparent)`;
+  const dark = common + `--accent:color-mix(in srgb,${a} 82%,#fff);--accent2:color-mix(in srgb,${b} 82%,#fff);--accent-deep:color-mix(in srgb,${a} 55%,#fff);--accent-ink:#1d1517;--accent-soft:color-mix(in srgb,${a} ${p(30)},#262024);--accent2-soft:color-mix(in srgb,${b} ${p(28)},#262024);`
+    + `--bg:${bg ? `color-mix(in srgb,${bg} 14%,#18141a)` : `color-mix(in srgb,${a} ${p(10)},#18141a)`};--sunk:color-mix(in srgb,${a} ${p(12)},#2b2429);--line:color-mix(in srgb,${a} ${p(26)},#3a3238);--surface:color-mix(in srgb,${a} 5%,#241e23);`
+    + `--sun:color-mix(in srgb,${b} ${p(24)},#262024);--stamp:color-mix(in srgb,${a} 70%,#fff);--muted:#b3a6ac;--ink:#f6edf0;--edge:#f6edf0;`
+    + `--shadow:0 6px 0 color-mix(in srgb,${a} 18%,transparent),0 14px 28px -18px rgba(0,0,0,.8)`;
   return `:root{${light}}@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){${dark}}}:root[data-theme="dark"]{${dark}}`;
 }
 function applyDesign() {
-  const d = state.design, t = themeOf(d.theme);
+  state.design = Object.assign({}, DESIGN_DEFAULT, state.design || {});
+  if (!THEMES.some(t => t.id === state.design.theme)) state.design.theme = DESIGN_DEFAULT.theme;
+  const d = state.design, { a } = designColors();
   let el = $("themeStyle");
   if (!el) { el = document.createElement("style"); el.id = "themeStyle"; document.body.appendChild(el); }
-  el.textContent = themeCss(t) + `body{background-image:${patternUrl(d.pattern, t.a, t.tone === "ビビッド" ? .2 : .26)};background-size:28px 28px}`;
-  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = t.a;
+  const op = { soft: .16, mid: .22, bold: .3 }[d.mood] || .22;
+  el.textContent = themeCss() + `body{background-image:${patternUrl(d.pattern, a, op)};background-size:28px 28px}`;
+  const m = document.querySelector('meta[name="theme-color"]'); if (m) m.content = a;
 }
+const seg = (key, list, cur) => `<div class="seg" role="group">${list.map(x => `<button type="button" data-set="${key}" data-val="${x.id}" aria-pressed="${x.id === cur}">${x.name}</button>`).join("")}</div>`;
 function renderDesign(box) {
-  const d = state.design, t = themeOf(d.theme);
-  const sw = tone => THEMES.filter(x => x.tone === tone).map(x => `<button type="button" class="sw" data-theme-id="${x.id}" aria-pressed="${x.id === d.theme}" style="--sw:${x.a}"><i></i><span>${x.name}</span></button>`).join("");
-  box.innerHTML = `<div class="set-card">
-    <span class="f-lbl">テーマの色</span>
-    <div class="tone-lbl">パステル</div><div class="sw-row">${sw("パステル")}</div>
-    <div class="tone-lbl">ビビッド</div><div class="sw-row">${sw("ビビッド")}</div>
+  const d = state.design, c = designColors(), custom = isHex(d.main) || isHex(d.sub) || isHex(d.bg);
+  const colorRow = (key, lbl, val, note) => `<label class="cpick"><input type="color" data-color="${key}" value="${val}"><span><b>${lbl}</b><small>${note}</small></span></label>`;
+  box.innerHTML = `<div class="set-card design-card">
+    <div class="d-preview" aria-hidden="true"><i class="pv-a"></i><i class="pv-b"></i><span>プレビュー</span></div>
+    <span class="f-lbl">テーマ（2色の組み合わせ）</span>
+    <div class="sw-row">${THEMES.map(x => `<button type="button" class="sw" data-theme-id="${x.id}" aria-pressed="${!custom && x.id === d.theme}" style="--sw:${x.a};--sw2:${x.b}"><i></i><span>${x.name}</span></button>`).join("")}</div>
+    <span class="f-lbl" style="margin-top:16px">自分で色を選ぶ</span>
+    <div class="cpick-row">${colorRow("main", "メインの色", c.a, "ボタン・タブ・数字")}${colorRow("sub", "サブの色", c.b, "グラデーション・お知らせ")}${colorRow("bg", "背景の色", c.bg || "#fff4f8", isHex(d.bg) ? "自分で選んだ色" : "いまはメインの色から自動")}</div>
+    ${custom ? `<button type="button" class="link-btn" data-reset="color">色をテーマにもどす</button>` : ""}
+    <span class="f-lbl" style="margin-top:16px">色の濃さ</span>${seg("mood", MOODS, d.mood)}
     <span class="f-lbl" style="margin-top:16px">背景の模様</span>
-    <div class="pat-row">${PATTERNS.map(p => `<button type="button" class="pat" data-pat="${p.id}" aria-pressed="${p.id === d.pattern}"><i style="background-color:color-mix(in srgb,${t.a} 8%,#fff);background-image:${patternUrl(p.id, t.a, .55)};background-size:28px 28px"></i><span>${p.name}</span></button>`).join("")}</div>
+    <div class="pat-row">${PATTERNS.map(p => `<button type="button" class="pat" data-pat="${p.id}" aria-pressed="${p.id === d.pattern}"><i style="background-color:color-mix(in srgb,${c.a} 10%,#fff);background-image:${patternUrl(p.id, c.a, .55)};background-size:28px 28px"></i><span>${p.name}</span></button>`).join("")}</div>
+    <span class="f-lbl" style="margin-top:16px">カードの角</span>${seg("round", ROUNDS, d.round)}
+    <span class="f-lbl" style="margin-top:16px">文字の雰囲気</span>${seg("font", FONTS, d.font)}
+    <button type="button" class="link-btn" data-reset="all" style="margin-top:16px">デザインを最初の状態にもどす</button>
   </div>`;
 }
-document.querySelectorAll(".design-box").forEach(box => box.addEventListener("click", e => {
-  const b = e.target.closest("button"); if (!b) return;
-  if (b.dataset.themeId) state.design.theme = b.dataset.themeId;
-  else if (b.dataset.pat) state.design.pattern = b.dataset.pat;
-  else return;
-  applyDesign(); document.querySelectorAll(".design-box").forEach(renderDesign); persist();
-}));
+const redrawDesign = () => { applyDesign(); document.querySelectorAll(".design-box").forEach(renderDesign); persist(); };
+document.querySelectorAll(".design-box").forEach(box => {
+  box.addEventListener("click", e => {
+    const b = e.target.closest("button"); if (!b) return;
+    const d = state.design;
+    if (b.dataset.themeId) Object.assign(d, { theme: b.dataset.themeId, main: "", sub: "" });
+    else if (b.dataset.pat) d.pattern = b.dataset.pat;
+    else if (b.dataset.set) d[b.dataset.set] = b.dataset.val;
+    else if (b.dataset.reset === "color") Object.assign(d, { main: "", sub: "", bg: "" });
+    else if (b.dataset.reset === "all") { state.design = Object.assign({}, DESIGN_DEFAULT); toast("デザインを最初の状態にもどしました"); }
+    else return;
+    redrawDesign();
+  });
+  /* 色えらび中はその場で反映（入れ直しは選び終わってから） */
+  box.addEventListener("input", e => { const k = e.target.dataset.color; if (!k) return; state.design[k] = e.target.value; applyDesign(); });
+  box.addEventListener("change", e => { if (e.target.dataset.color) redrawDesign(); });
+});
 
 /* ---------- お世話の項目（カードで1つずつ編集） ---------- */
 let editId = null, addOpen = false, setPending = null;
