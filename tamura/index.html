@@ -32,8 +32,9 @@ main{overflow-x:clip}
 .t-hero h1{font-family:var(--hp-head);font-weight:900;line-height:1.22;letter-spacing:.01em;color:var(--hp-ink);margin:16px 0 0;font-size:clamp(30px,5.4vw,52px)}
 .t-hero h1 .lead-ms{display:block;font-size:.42em;font-weight:800;color:var(--hp-accent-deep);letter-spacing:.02em;margin-bottom:6px}
 .t-sub{font-size:16.5px;line-height:1.9;color:var(--hp-ink2);margin:18px 0 0;max-width:560px}
-.t-note{display:flex;gap:10px;background:#fff;border:1px dashed var(--hp-sage);border-radius:14px;padding:13px 16px;font-size:13.5px;line-height:1.75;color:#4a6049;margin:20px 0 0;max-width:560px}
-.t-note::before{content:"👋";font-size:16px;flex:none}
+.t-note{position:relative;background:#fff;border:1px dashed var(--hp-sage);border-radius:14px;padding:14px 16px 14px 46px;font-size:13.5px;line-height:1.85;color:#4a6049;margin:20px 0 0;max-width:560px}
+.t-note::before{content:"👋";position:absolute;left:16px;top:13px;font-size:17px;line-height:1.6}
+.t-note b{color:var(--hp-accent-deep)}
 .t-hero-cta{display:flex;flex-wrap:wrap;gap:12px;margin-top:24px}
 .t-heroart{background:#f4e4dc;border-radius:38px 38px 22px 38px;padding:22px;overflow:hidden}
 .t-heroart img{width:100%;display:block}
