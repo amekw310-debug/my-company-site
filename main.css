@@ -1435,6 +1435,8 @@ ul, ol { list-style: none; }
 }
 /* 3カラム構成のサービス一覧 */
 .services__grid--3 { grid-template-columns: repeat(3, 1fr); }
+/* 4サービス構成（2×2） */
+.services__grid--4 { grid-template-columns: repeat(2, 1fr); }
 /* HP制作カード内の原稿対応メモ */
 .service-card__memo {
   font-size: 13px;
@@ -1477,6 +1479,7 @@ ul, ol { list-style: none; }
 }
 @media (max-width: 900px) {
   .services__grid--3 { grid-template-columns: 1fr; }
+  .services__grid--4 { grid-template-columns: 1fr; }
 }
 
 .service-card {
