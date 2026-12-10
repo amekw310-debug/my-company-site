@@ -59,7 +59,7 @@
     "priceRange": "¥3,300〜",
     "areaServed": { "@type": "Country", "name": "Japan" },
     "knowsLanguage": "ja",
-    "founder": { "@type": "Person", "name": "天海" },
+    "founder": { "@type": "Person", "name": "田村" },
     "hasOfferCatalog": {
       "@type": "OfferCatalog",
       "name": "Webサービス",
@@ -89,7 +89,7 @@
   .pain-box li::before{content:"";position:absolute;left:3px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--sub)}
   .pain-box li a{color:var(--primary-dark);font-weight:700;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
   /* 無料ツール */
-  .ftools-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:20px;margin-top:8px}
+  .ftools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:8px}
   .ftool{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
   .ftool__ph{aspect-ratio:16/10;overflow:hidden;background:var(--primary-light)}
   .ftool__ph img{width:100%;height:100%;object-fit:cover}
@@ -111,8 +111,12 @@
   .works-pin--sample{background:var(--text-sub)}
   /* 選ばれる理由を4カラムに */
   #reasons{grid-template-columns:repeat(4,1fr)!important}
-  @media(max-width:860px){.services-grid--4{grid-template-columns:1fr 1fr}.ftools-grid{grid-template-columns:1fr}#reasons{grid-template-columns:1fr 1fr!important}}
-  @media(max-width:600px){.services-grid--4{grid-template-columns:1fr}.pains-grid{grid-template-columns:1fr}#reasons{grid-template-columns:1fr!important}}
+  @media(max-width:860px){.services-grid--4{grid-template-columns:1fr 1fr}.ftools-grid{grid-template-columns:1fr 1fr}#reasons{grid-template-columns:1fr 1fr!important}}
+  @media(max-width:600px){.services-grid--4{grid-template-columns:1fr}.pains-grid{grid-template-columns:1fr}.ftools-grid{grid-template-columns:1fr}#reasons{grid-template-columns:1fr!important}}
+  /* フッター：田村の部屋への控えめな入口 */
+  .footer__tamura{margin:8px 0 0;text-align:center;font-size:12.5px;color:var(--text-sub);line-height:1.7}
+  .footer__tamura a{color:var(--text-sub);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+  .footer__tamura a:hover{color:var(--primary-dark)}
   </style>
 </head>
 <body>
@@ -198,7 +202,6 @@
       <a href="#free-tools" class="nav__link"><span class="nav__en">FREE</span><span class="nav__ja">無料ツール</span></a>
       <a href="#pricing" class="nav__link"><span class="nav__en">PRICE</span><span class="nav__ja">料金</span></a>
       <a href="#works" class="nav__link"><span class="nav__en">WORKS</span><span class="nav__ja">制作実績</span></a>
-      <a href="/tamura/column/" class="nav__link"><span class="nav__en">COLUMN</span><span class="nav__ja">コラム</span></a>
       <a href="#about" class="nav__link"><span class="nav__en">ABOUT</span><span class="nav__ja">私について</span></a>
       <a href="#contact" class="nav__link nav__link--cta"><span class="nav__en">CONTACT</span><span class="nav__ja">無料相談</span></a>
     </nav>
@@ -214,7 +217,6 @@
     <a href="#free-tools"><span class="nmenu__en">FREE</span><span class="nmenu__ja">無料ツール</span></a>
     <a href="#pricing"><span class="nmenu__en">PRICING</span><span class="nmenu__ja">料金</span></a>
     <a href="#works"><span class="nmenu__en">WORKS</span><span class="nmenu__ja">制作実績</span></a>
-    <a href="/tamura/column/"><span class="nmenu__en">COLUMN</span><span class="nmenu__ja">コラム</span></a>
     <a href="#about"><span class="nmenu__en">ABOUT</span><span class="nmenu__ja">私について</span></a>
     <a href="#contact"><span class="nmenu__en">CONTACT</span><span class="nmenu__ja">お問い合わせ</span></a>
   </nav>
@@ -492,13 +494,14 @@
         <p class="section-desc">登録不要・無料・スマホOK。実際に動く“本物のサンプル”です。「これの自分専用版が欲しい」と思ったら、お気軽にご相談ください。</p>
       </div>
       <div class="ftools-grid">
+        <!-- TOOLS:FREE:START -->
         <article class="ftool">
           <div class="ftool__ph"><img src="images/usecase/fukuro.webp" alt="封筒で袋分けして家計を管理するイメージ" loading="lazy"></div>
           <div class="ftool__b">
             <span class="ftool__badge">自主制作ツール</span>
             <h3>給与振り分けツール</h3>
             <p class="ftool__solve">「毎月の家計の振り分けが面倒」を解決</p>
-            <p>手取りを入れるだけで、固定費や項目ごとに自動で振り分け。めんどうな計算をなくします。</p>
+            <p>手取りを入れるだけで、固定費や項目ごとに自動で振り分け。家計のめんどうな計算をなくします。</p>
             <div class="ftool__acts"><a class="p" href="tamura/tools/kyuyo-fukuro.html">無料で使ってみる</a><a class="g" href="#contact">自分用に相談</a></div>
           </div>
         </article>
@@ -522,6 +525,17 @@
             <div class="ftool__acts"><a class="p" href="tamura/tools/shift-maker.html">無料で使ってみる</a><a class="g" href="#contact">自分用に相談</a></div>
           </div>
         </article>
+        <article class="ftool">
+          <div class="ftool__ph"><img src="images/usecase/koji.webp" alt="工事ごとの売上・原価・利益を管理するイメージ" loading="lazy"></div>
+          <div class="ftool__b">
+            <span class="ftool__badge">自主制作ツール</span>
+            <h3>かんたん工事管理</h3>
+            <p class="ftool__solve">「工事ごとの利益・原価を管理したい」を解決</p>
+            <p>工事ごとの売上・原価・利益をまとめて管理。粗利や原価超過・未入金もひと目で。一人親方・小さな工務店向け。</p>
+            <div class="ftool__acts"><a class="p" href="tamura/tools/koji-kanri/">無料で使ってみる</a><a class="g" href="#contact">自分用に相談</a></div>
+          </div>
+        </article>
+<!-- TOOLS:FREE:END -->
       </div>
       <p class="ftools-note">※ これらは自主制作のサンプルです。お客様からのご依頼実績は <a href="#works">「制作実績」</a> をご覧ください。</p>
     </div>
@@ -785,6 +799,7 @@
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-4.714-6.231-5.401 6.231H2.747l7.73-8.835L1.254 2.25H8.08l4.253 5.622 5.91-5.622zm-1.161 17.52h1.833L7.084 4.126H5.117z"/></svg>
       </a>
     </div>
+    <p class="footer__tamura"><a href="/tamura/">スタッフ田村の部屋</a>｜制作者の普段の活動・PC/AIの勉強記録・コラム・体験ツールはこちら</p>
     <p class="footer__copy">© 2026 A@Web Works. All rights reserved.</p>
   </div>
 </footer>
