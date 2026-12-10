@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="theme-color" content="#4A4A4A">
   <title>お問い合わせ｜A@Web Works</title>
-  <meta name="description" content="A@Web Worksへのお問い合わせページです。ホームページが必要か迷っている段階でもOK。ご相談・お見積りは無料。Googleフォームまたはインスタグラムのメッセージからお気軽にどうぞ。">
+  <meta name="description" content="A@Web Worksへのお問い合わせページです。ホームページが必要か迷っている段階でもOK。ご相談・お見積りは無料。サイト内のフォーム、またはInstagramのメッセージからお気軽にどうぞ。">
   <meta name="robots" content="index, follow">
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-PWDC3SLBV3"></script>
   <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PWDC3SLBV3');</script>
@@ -94,16 +94,110 @@
         <p class="contact-ok__note">上記に当てはまらない内容でも構いません。まずは今の状況をそのままお聞かせください。</p>
       </div>
 
-      <!-- 問い合わせ手段 -->
-      <div class="contact-methods">
-        <div class="contact-method">
-          <p class="contact-method__label">フォームから相談する</p>
-          <p class="contact-method__text">項目に沿って入力するだけ。24時間受付・返信は通常2〜3営業日以内を目安にしています。</p>
-          <a href="https://docs.google.com/forms/d/e/1FAIpQLSf-U6pXW9E1G_l9hnEtRcEvbRFTUSo3iswpB8sbiRYjpeE-Pg/viewform" target="_blank" rel="noopener noreferrer" class="btn btn--primary">ちょっと話を聞いてみる</a>
+      <!-- サイト内お問い合わせフォーム -->
+      <div class="cf-wrap" id="form">
+        <div class="cf-intro">
+          <p class="cf-intro__lead">まずは、こんな相談から。</p>
+          <p>まだ「お願いする」と決めていなくても大丈夫です。「これってできますか？」「何から始めればいいですか？」という段階でも、お気軽にご相談ください。<strong>相談・お見積りは無料です。</strong>項目に沿って入力するだけ。返信は通常2〜3営業日以内を目安にしています。</p>
         </div>
-        <div class="contact-method">
-          <p class="contact-method__label">SNSのメッセージで相談する</p>
-          <p class="contact-method__text">フォームが手間な方は、InstagramのDM（ダイレクトメッセージ）からでもご連絡いただけます。</p>
+
+        <form id="contact-form" class="cf-form" novalidate>
+          <!-- 1. お名前 -->
+          <div class="cf-field">
+            <label class="cf-label" for="cf-name">お名前 <span class="cf-req">必須</span></label>
+            <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="例：田村 花子">
+            <p class="cf-error" role="alert"></p>
+          </div>
+
+          <!-- 2. メールアドレス -->
+          <div class="cf-field">
+            <label class="cf-label" for="cf-email">メールアドレス <span class="cf-req">必須</span></label>
+            <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="例：example@mail.com">
+            <p class="cf-error" role="alert"></p>
+          </div>
+
+          <!-- 3. 電話番号 -->
+          <div class="cf-field">
+            <label class="cf-label" for="cf-tel">お電話番号 <span class="cf-opt">任意</span></label>
+            <input id="cf-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="例：090-1234-5678">
+            <p class="cf-error" role="alert"></p>
+          </div>
+
+          <!-- 4. どんなご相談ですか？ -->
+          <fieldset class="cf-field">
+            <legend class="cf-label">どんなご相談ですか？ <span class="cf-opt">任意</span></legend>
+            <div class="cf-choices">
+              <label class="cf-choice"><input type="radio" name="category" value="オリジナルの便利ツールを作りたい"><span>オリジナルの便利ツールを作りたい</span></label>
+              <label class="cf-choice"><input type="radio" name="category" value="ホームページをつくりたい"><span>ホームページをつくりたい</span></label>
+              <label class="cf-choice"><input type="radio" name="category" value="今のホームページをなおしたい・更新したい"><span>今のホームページをなおしたい・更新したい</span></label>
+              <label class="cf-choice"><input type="radio" name="category" value="SNS運用・発信のサポート"><span>SNS運用・発信のサポート</span></label>
+              <label class="cf-choice"><input type="radio" name="category" value="まだ決まっていない／相談して決めたい"><span>まだ決まっていない／相談して決めたい</span></label>
+              <label class="cf-choice"><input type="radio" name="category" value="その他"><span>その他</span></label>
+            </div>
+            <p class="cf-error" role="alert"></p>
+          </fieldset>
+
+          <!-- 5. 解決したい「めんどくさい」 -->
+          <div class="cf-field">
+            <label class="cf-label" for="cf-trouble">どんな「めんどくさい」を解決したいですか？ <span class="cf-opt">任意</span></label>
+            <span class="cf-hint">毎月の手作業、計算、更新の手間など。思いつくままで大丈夫です。</span>
+            <textarea id="cf-trouble" name="trouble" placeholder="例：毎月のシフト作りに時間がかかっている／予約の管理を紙でやっていて大変"></textarea>
+            <p class="cf-error" role="alert"></p>
+          </div>
+
+          <!-- 6. ご予算の目安 -->
+          <fieldset class="cf-field">
+            <legend class="cf-label">ご予算の目安 <span class="cf-opt">任意</span></legend>
+            <div class="cf-choices">
+              <label class="cf-choice"><input type="radio" name="budget" value="〜1万円"><span>〜1万円</span></label>
+              <label class="cf-choice"><input type="radio" name="budget" value="1〜3万円"><span>1〜3万円</span></label>
+              <label class="cf-choice"><input type="radio" name="budget" value="3〜5万円"><span>3〜5万円</span></label>
+              <label class="cf-choice"><input type="radio" name="budget" value="5〜10万円"><span>5〜10万円</span></label>
+              <label class="cf-choice"><input type="radio" name="budget" value="10万円以上"><span>10万円以上</span></label>
+              <label class="cf-choice"><input type="radio" name="budget" value="わからない／相談したい"><span>わからない／相談したい</span></label>
+            </div>
+            <p class="cf-error" role="alert"></p>
+          </fieldset>
+
+          <!-- 7. 実績掲載キャンペーン（※選択肢は実フォーム確認待ちの仮文言） -->
+          <fieldset class="cf-field">
+            <legend class="cf-label">実績掲載キャンペーン（特別価格）を希望しますか？ <span class="cf-opt">任意</span></legend>
+            <span class="cf-hint">制作したものを「制作実績」として掲載させていただく代わりに、特別価格でご提供するキャンペーンです。</span>
+            <div class="cf-choices cf-choices--1">
+              <label class="cf-choice"><input type="radio" name="campaign" value="希望する（実績掲載OKで特別価格）"><span>希望する（実績として掲載OKで特別価格）</span></label>
+              <label class="cf-choice"><input type="radio" name="campaign" value="希望しない"><span>希望しない</span></label>
+              <label class="cf-choice"><input type="radio" name="campaign" value="内容を聞いてから決めたい"><span>内容を聞いてから決めたい</span></label>
+            </div>
+            <p class="cf-error" role="alert"></p>
+          </fieldset>
+
+          <!-- 8. ご相談内容・ご要望 -->
+          <div class="cf-field">
+            <label class="cf-label" for="cf-message">ご相談内容・ご要望 <span class="cf-opt">任意</span></label>
+            <textarea id="cf-message" name="message" placeholder="ご相談内容やご要望、気になっていることなど、自由にご記入ください。"></textarea>
+            <p class="cf-error" role="alert"></p>
+          </div>
+
+          <div id="cf-status" class="cf-statusbox" hidden></div>
+          <button type="submit" class="btn btn--primary cf-submit">相談内容を送信する</button>
+          <p class="cf-privacy">送信をもって <a href="/privacy.html">プライバシーポリシー</a> に同意いただいたものとします。いただいた情報は、ご連絡・お見積りのためだけに使用します。</p>
+
+          <!-- スパム対策（画面には表示されません） -->
+          <div class="cf-hp" aria-hidden="true"><label>会社名（入力不要）<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
+        </form>
+
+        <!-- 送信完了 -->
+        <div id="cf-done" class="cf-done" hidden>
+          <div class="cf-done__ic" aria-hidden="true">✓</div>
+          <h2>送信が完了しました</h2>
+          <p>お問い合わせいただき、ありがとうございます。ご入力のメールアドレスに、確認の自動返信をお送りしました。担当者より、通常2〜3営業日以内にご連絡いたします。</p>
+          <p class="cf-done__sub">自動返信が届かない場合は、迷惑メールフォルダをご確認ください。</p>
+          <a href="/" class="btn btn--outline">トップページへ戻る</a>
+        </div>
+
+        <!-- 代替手段：Instagram DM -->
+        <div class="cf-alt">
+          <p class="cf-alt__label">フォームが手間な方は、InstagramのDM（ダイレクトメッセージ）からでもどうぞ。</p>
           <a href="https://www.instagram.com/a.at.webworks/" target="_blank" rel="noopener noreferrer" class="btn btn--outline">InstagramのDMで相談する</a>
         </div>
       </div>
@@ -189,5 +283,8 @@
     document.querySelectorAll(selector).forEach(el => { el.innerHTML = parser.translateHTMLString(el.innerHTML); });
   } catch (e) { /* 読み込み失敗時は何もしない */ }
 </script>
+<!-- お問い合わせフォーム（送信先設定 → 制御） -->
+<script src="/js/contact-config.js"></script>
+<script src="/js/contact-form.js"></script>
 </body>
 </html>
