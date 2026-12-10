@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="工事ごとの売上・原価・利益を簡単に管理する業務アプリ">
+  <meta name="color-scheme" content="light">
+  <title>かんたん工事管理</title>
+  <meta name="claude:search" content="工事ごとの売上・原価・利益を管理する建設業向けの業務アプリ。工事案件・経費・請求入金・顧客を登録し、粗利益や原価超過・未入金をダッシュボードで確認できる。一人親方や小規模工務店向けの原価管理ツール。データは端末内に保存。">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- 起動選択オーバーレイ（初回） -->
+  <div id="startup-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="はじめ方の選択">
+    <div class="startup-card">
+      <h1 class="startup-logo">かんたん工事管理</h1>
+      <p class="startup-sub">工事ごとの売上・原価・利益を、もっと簡単に。</p>
+      <p class="startup-desc">ご利用方法を選んでください。あとから設定画面でいつでも変更できます。</p>
+      <div class="startup-actions">
+        <button type="button" class="btn btn-primary btn-lg" data-startup="demo">
+          <span class="btn-ico" aria-hidden="true">▣</span> デモデータで試す
+        </button>
+        <button type="button" class="btn btn-outline btn-lg" data-startup="fresh">
+          <span class="btn-ico" aria-hidden="true">＋</span> 新規データで始める
+        </button>
+      </div>
+      <p class="startup-note">「デモデータで試す」を選ぶと、架空の工事案件が読み込まれます。実際のデータとは混在しません。</p>
+      <p style="margin:18px 0 0"><a href="../../index.html" style="color:#64748B;font-size:13px;text-decoration:none">← 田村の部屋へもどる</a></p>
+    </div>
+  </div>
+
+  <!-- アプリ本体 -->
+  <div id="app" class="app hidden">
+    <!-- サイドメニュー（PC） -->
+    <aside class="sidebar" aria-label="メインメニュー">
+      <div class="sidebar-brand">
+        <span class="brand-mark" aria-hidden="true">工</span>
+        <div class="brand-text">
+          <strong>かんたん工事管理</strong>
+          <small id="company-name-label">自社名未設定</small>
+        </div>
+      </div>
+      <nav class="sidebar-nav" id="sidebar-nav" aria-label="画面の切り替え">
+        <!-- JSで生成 -->
+      </nav>
+      <div class="sidebar-footer">
+        <div id="backup-reminder" class="backup-reminder hidden"></div>
+        <a href="../../index.html" style="display:block;color:#CBD5E1;font-size:12px;text-decoration:none;margin-bottom:8px">← 田村の部屋へもどる</a>
+        <small class="ver">ver <span id="app-version"></span></small>
+      </div>
+    </aside>
+
+    <!-- メイン -->
+    <div class="main">
+      <header class="topbar">
+        <button type="button" class="hamburger" id="hamburger" aria-label="メニューを開く">≡</button>
+        <h1 class="topbar-title" id="view-title">ダッシュボード</h1>
+        <div class="topbar-actions" id="topbar-actions"></div>
+      </header>
+      <main class="content" id="content" tabindex="-1">
+        <!-- 各画面をJSで描画 -->
+      </main>
+    </div>
+
+    <!-- 下部ナビ（スマホ） -->
+    <nav class="bottomnav" id="bottomnav" aria-label="画面の切り替え（モバイル）">
+      <!-- JSで生成 -->
+    </nav>
+  </div>
+
+  <!-- モーダル -->
+  <div id="modal-root" class="modal-root hidden" role="dialog" aria-modal="true" aria-labelledby="modal-title">
+    <div class="modal-backdrop" data-modal-close></div>
+    <div class="modal-box" role="document">
+      <div class="modal-head">
+        <h2 id="modal-title" class="modal-title">タイトル</h2>
+        <button type="button" class="modal-x" data-modal-close aria-label="閉じる">×</button>
+      </div>
+      <div id="modal-body" class="modal-body"></div>
+      <div id="modal-foot" class="modal-foot"></div>
+    </div>
+  </div>
+
+  <!-- トースト通知 -->
+  <div id="toast-root" class="toast-root" aria-live="polite" aria-atomic="true"></div>
+
+  <!-- スクリプト（file://でも動作するよう通常script。読み込み順に依存） -->
+  <script src="js/calculations.js"></script>
+  <script src="js/storage.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/demo.js"></script>
+  <script src="js/customers.js"></script>
+  <script src="js/projects.js"></script>
+  <script src="js/expenses.js"></script>
+  <script src="js/payments.js"></script>
+  <script src="js/reports.js"></script>
+</body>
+</html>
