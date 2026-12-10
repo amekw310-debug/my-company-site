@@ -1,0 +1,49 @@
+{
+  "_comment": "体験ツール/FREE TOOLS の一元管理データ。編集後は `node scripts/build-tools.js` を実行して index.html（FREE TOOLS）と tamura/index.html（体験ツール）を再生成すること。url・thumbnail はルート絶対パス（先頭スラッシュ付き）で記載。",
+  "tools": [
+    {
+      "slug": "kyuyo-fukuro",
+      "name": "給与振り分けツール",
+      "badgeRoom": "便利ツール",
+      "solve": "「毎月の家計の振り分けが面倒」を解決",
+      "desc": "手取りを入れるだけで、固定費や項目ごとに自動で振り分け。家計のめんどうな計算をなくします。",
+      "thumbnail": "/images/usecase/fukuro.webp",
+      "thumbAlt": "封筒で袋分けして家計を管理するイメージ",
+      "url": "/tamura/tools/kyuyo-fukuro.html",
+      "status": "published"
+    },
+    {
+      "slug": "wanko-techo",
+      "name": "愛犬の管理ツール",
+      "badgeRoom": "便利ツール",
+      "solve": "「ペットの記録・予定をまとめたい」を解決",
+      "desc": "お世話や通院の予定、記念日、行きつけのカフェまで。愛犬との暮らしをまるごと管理。",
+      "thumbnail": "/images/usecase/inu.webp",
+      "thumbAlt": "愛犬とカレンダーで予定を管理するイメージ",
+      "url": "/tamura/tools/wanko-techo.html",
+      "status": "published"
+    },
+    {
+      "slug": "shift-maker",
+      "name": "シフト自動作成ツール",
+      "badgeRoom": "便利ツール",
+      "solve": "「毎月のシフト組みが大変」を解決",
+      "desc": "勤務希望を貼り付けるだけ。必要人数や公平ルールに合わせて、月のシフト表を自動で作成。",
+      "thumbnail": "/images/usecase/shift.webp",
+      "thumbAlt": "タブレットでシフト表を確認するイメージ",
+      "url": "/tamura/tools/shift-maker.html",
+      "status": "published"
+    },
+    {
+      "slug": "koji-kanri",
+      "name": "かんたん工事管理",
+      "badgeRoom": "業務ツール",
+      "solve": "「工事ごとの利益・原価を管理したい」を解決",
+      "desc": "工事ごとの売上・原価・利益をまとめて管理。粗利や原価超過・未入金もひと目で。一人親方・小さな工務店向け。",
+      "thumbnail": "/images/usecase/koji.webp",
+      "thumbAlt": "工事ごとの売上・原価・利益を管理するイメージ",
+      "url": "/tamura/tools/koji-kanri/",
+      "status": "published"
+    }
+  ]
+}
