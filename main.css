@@ -4156,3 +4156,72 @@ html.js .section-header.reveal.visible .section-title::after { transform: scaleX
   font-size:26px; line-height:1; color:var(--card-pink); font-weight:600;
 }
 .svc-pillar .svc-card__stage{ letter-spacing:.06em; }
+
+/* ============================================================
+   サイト内お問い合わせフォーム（.cf-*）
+   ============================================================ */
+.cf-wrap{ max-width:720px; margin:40px auto 0; }
+.cf-intro{ background:var(--primary-light); border-radius:var(--radius); padding:22px 24px; margin-bottom:28px; }
+.cf-intro__lead{ font-weight:700; color:var(--primary-dark); font-size:18px; margin:0 0 8px; }
+.cf-intro p{ margin:0; color:var(--text); font-size:14.5px; line-height:1.9; }
+.cf-form{ display:flex; flex-direction:column; gap:22px; }
+.cf-field{ display:flex; flex-direction:column; gap:8px; border:0; padding:0; margin:0; min-width:0; }
+.cf-label{ font-size:14.5px; font-weight:700; color:var(--text); display:flex; align-items:center; gap:8px; padding:0; }
+.cf-req{ font-size:11px; font-weight:700; color:#fff; background:var(--primary); border-radius:50px; padding:2px 9px; }
+.cf-opt{ font-size:11px; font-weight:600; color:var(--text-sub); background:var(--bg-section); border-radius:50px; padding:2px 9px; }
+.cf-hint{ font-size:12.5px; color:var(--text-sub); font-weight:400; }
+.cf-field input[type=text],
+.cf-field input[type=email],
+.cf-field input[type=tel],
+.cf-field textarea{
+  width:100%; font-family:inherit; font-size:16px; color:var(--text); background:#fff;
+  border:1.5px solid var(--border); border-radius:14px; padding:13px 15px; line-height:1.6;
+  transition:border-color .15s, box-shadow .15s; -webkit-appearance:none; appearance:none;
+}
+.cf-field textarea{ min-height:120px; resize:vertical; }
+.cf-field input::placeholder, .cf-field textarea::placeholder{ color:var(--text-light); }
+.cf-field input:focus, .cf-field textarea:focus{
+  outline:none; border-color:var(--primary); box-shadow:0 0 0 3px rgba(255,111,143,.18);
+}
+/* 選択肢（ラジオ）をタップしやすいカードに */
+.cf-choices{ display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+.cf-choices--1{ grid-template-columns:1fr; }
+.cf-choice{
+  display:flex; align-items:center; gap:10px; cursor:pointer;
+  border:1.5px solid var(--border); border-radius:14px; background:#fff;
+  padding:13px 15px; font-size:14.5px; color:var(--text); line-height:1.5;
+  transition:border-color .15s, background .15s;
+}
+.cf-choice:hover{ border-color:var(--primary); }
+.cf-choice input{ width:20px; height:20px; accent-color:var(--primary); flex:none; margin:0; }
+.cf-choice:has(input:checked){ border-color:var(--primary); background:var(--primary-light); font-weight:600; }
+.cf-choice:has(input:focus-visible){ box-shadow:0 0 0 3px rgba(255,111,143,.18); }
+.cf-error{ color:var(--primary-dark); font-size:13px; font-weight:600; margin:0; min-height:0; }
+.cf-error:empty{ display:none; }
+.cf-field--error input, .cf-field--error textarea{ border-color:var(--primary-dark); background:#fff6f8; }
+.cf-field--error .cf-choice{ border-color:var(--primary-dark); }
+.cf-statusbox{ border-radius:14px; padding:13px 16px; font-size:14px; font-weight:600; margin:0; }
+.cf-statusbox--err{ background:#fff0f3; color:var(--primary-dark); border:1px solid rgba(229,84,122,.3); }
+.cf-statusbox--ok{ background:#eef8f0; color:#2e7d5b; border:1px solid rgba(46,125,91,.25); }
+.cf-statusbox--loading{ background:var(--bg-section); color:var(--text-sub); }
+.cf-submit{ align-self:center; min-width:280px; margin-top:4px; }
+.cf-submit:disabled{ opacity:.6; cursor:not-allowed; }
+.cf-privacy{ font-size:12.5px; color:var(--text-sub); text-align:center; margin:2px 0 0; line-height:1.8; }
+.cf-privacy a{ color:var(--primary-dark); text-decoration:underline; text-underline-offset:3px; }
+/* ハニーポット（画面外に隠す） */
+.cf-hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+/* 送信完了 */
+.cf-done{ max-width:620px; margin:20px auto 0; text-align:center; background:var(--primary-light); border-radius:var(--radius-lg); padding:44px 28px; }
+.cf-done:focus{ outline:none; }
+.cf-done__ic{ width:60px; height:60px; margin:0 auto 16px; border-radius:50%; background:var(--primary); color:#fff; font-size:30px; display:flex; align-items:center; justify-content:center; }
+.cf-done h2{ font-size:22px; color:var(--text); margin:0 0 12px; }
+.cf-done p{ font-size:14.5px; color:var(--text); line-height:1.9; margin:0 auto 10px; max-width:460px; }
+.cf-done__sub{ font-size:13px; color:var(--text-sub); }
+.cf-done .btn{ margin-top:18px; }
+.cf-alt{ margin-top:36px; text-align:center; }
+.cf-alt__label{ font-size:13.5px; color:var(--text-sub); margin:0 0 12px; }
+@media (max-width:560px){
+  .cf-choices{ grid-template-columns:1fr; }
+  .cf-submit{ width:100%; min-width:0; }
+  .cf-intro{ padding:18px 18px; }
+}
