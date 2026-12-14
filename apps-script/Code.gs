@@ -43,6 +43,7 @@ function doGet() {
 
 function doPost(e) {
   try {
+    Logger.log('doPost: start');
     var data = {};
     if (e && e.postData && e.postData.contents) {
       try { data = JSON.parse(e.postData.contents); }
@@ -50,6 +51,8 @@ function doPost(e) {
     } else {
       data = (e && e.parameter) || {};
     }
+    // 受信確認（キー名のみ。個人情報の中身はログに残さない）
+    Logger.log('doPost: received fields = ' + Object.keys(data).join(', '));
 
     // スパム対策：ハニーポット（人間には見えない隠しフィールド）が埋まっていたら無視
     if (data.company) {
@@ -84,10 +87,15 @@ function doPost(e) {
     sheet.appendRow([
       now, name, email, tel, category, trouble, budget, campaign, message, source, ua, status
     ]);
+    Logger.log('doPost: sheet appended (' + sheet.getName() + ')');
 
     // 2) 管理者へメール通知
     var siteName = prop_('SITE_NAME', 'A@Web Works');
     var admin = prop_('ADMIN_EMAIL', '');
+    if (!admin) {
+      // 設定不足は「どのキーが足りないか」をログに出す（値そのものは出さない）
+      Logger.log('WARN: Script Property "ADMIN_EMAIL" が未設定のため、管理者通知をスキップしました。');
+    }
     if (admin) {
       MailApp.sendEmail({
         to: admin,
@@ -97,6 +105,7 @@ function doPost(e) {
           category: category, budget: budget, campaign: campaign, trouble: trouble,
           message: message, source: source })
       });
+      Logger.log('doPost: admin notified');
     }
 
     // 3) 入力者へ自動返信
@@ -109,12 +118,56 @@ function doPost(e) {
         body: replyBody_(siteName, name, { category: category, budget: budget,
           trouble: trouble, message: message })
       });
+      Logger.log('doPost: auto-reply sent');
     }
 
+    Logger.log('doPost: success');
     return json_({ ok: true });
   } catch (err) {
-    return json_({ ok: false, errors: ['送信処理でエラーが発生しました。しばらくしてからもう一度お試しください。'], detail: String(err) });
+    // エラーの中身はログにのみ残す（レスポンス本文には詳細を返さない＝秘密情報の漏えい防止）
+    Logger.log('doPost: ERROR = ' + (err && err.stack ? err.stack : err));
+    return json_({ ok: false, errors: ['送信処理でエラーが発生しました。しばらくしてからもう一度お試しください。'] });
   }
+}
+
+/**
+ * 【手動実行用】権限承認＆設定チェック
+ * Apps Scriptエディタで関数「testSetup」を選び「実行」すると、
+ *   - スプレッドシート / メール送信 / プロパティ の権限承認ダイアログが出る → 「許可」
+ *   - 必要な Script Properties の設定状況がログに出る（値は表示しません）
+ *   - 保存先シートが無ければ作成し、見出し行を用意する
+ * 実行後は「表示 → ログ（実行ログ）」で結果を確認してください。
+ * ※このテストでは実際のメール送信は行いません（送信可否のクォータのみ確認）。
+ */
+function testSetup() {
+  var out = [];
+  var p = PropertiesService.getScriptProperties();
+  var admin = p.getProperty('ADMIN_EMAIL');
+  var sheetId = p.getProperty('SHEET_ID');
+
+  out.push('— 設定チェック —');
+  out.push('ADMIN_EMAIL : ' + (admin ? '設定あり ✔（必須）' : '未設定 ✗（必須：これが無いと管理者通知が届きません）'));
+  out.push('SHEET_ID    : ' + (sheetId ? '設定あり ✔' : '未設定（スプレッドシートにバインドされていればOK）'));
+  out.push('SHEET_NAME  : ' + (p.getProperty('SHEET_NAME') || '（既定「お問い合わせ」）'));
+  out.push('SITE_NAME   : ' + (p.getProperty('SITE_NAME') || '（既定「A@Web Works」）'));
+
+  try {
+    var sheet = getSheet_();
+    out.push('保存先シート : OK → ' + sheet.getName() + '（現在 ' + sheet.getLastRow() + ' 行）');
+  } catch (err) {
+    out.push('保存先シート : ✗ ' + err);
+  }
+
+  try {
+    out.push('メール送信   : OK（本日の残り送信可能数 ' + MailApp.getRemainingDailyQuota() + '）');
+  } catch (err) {
+    out.push('メール送信   : ✗ ' + err);
+  }
+
+  out.push('— 完了。権限ダイアログが出たら「許可」してください。—');
+  var msg = out.join('\n');
+  Logger.log(msg);
+  return msg;
 }
 
 function getSheet_() {
