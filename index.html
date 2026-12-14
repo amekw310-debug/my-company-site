@@ -113,6 +113,11 @@
   #reasons{grid-template-columns:repeat(4,1fr)!important}
   @media(max-width:860px){.services-grid--4{grid-template-columns:1fr 1fr}.ftools-grid{grid-template-columns:1fr 1fr}#reasons{grid-template-columns:1fr 1fr!important}}
   @media(max-width:600px){.services-grid--4{grid-template-columns:1fr}.pains-grid{grid-template-columns:1fr}.ftools-grid{grid-template-columns:1fr}#reasons{grid-template-columns:1fr!important}}
+  /* HERO：差別化コピー（会社に頼むほどじゃない…） */
+  .hero__body--diff{font-size:clamp(16px,2.4vw,20px);color:var(--primary-dark);line-height:1.7}
+  .hero__body--diff strong{font-weight:800}
+  /* サービスカード：一言サブコピー */
+  .svc-card__catch{font-size:13.5px;font-weight:700;color:var(--primary-dark);line-height:1.6;margin:2px 0 6px}
   /* フッター：田村の部屋への控えめな入口 */
   .footer__tamura{margin:8px 0 0;text-align:center;font-size:12.5px;color:var(--text-sub);line-height:1.7}
   .footer__tamura a{color:var(--text-sub);text-decoration:underline;text-underline-offset:3px;font-weight:600}
@@ -248,13 +253,12 @@
           <span class="hero__title-lead"><span class="nobr">小さな「欲しい」を、</span></span><br>
           <span class="hero__accent"><span class="nobr">気軽に形に。</span></span>
         </h1>
+        <p class="hero__body hero__body--diff"><strong><span class="nobr">会社に頼むほどじゃない。</span><span class="nobr">でも、自分でやるのはちょっと大変。</span></strong></p>
         <p class="hero__body">
-          <span class="nobr">暮らしの便利ツールから、</span><span class="nobr">お店のホームページ、</span><span class="nobr">Instagramまで。</span><br>
-          <span class="nobr">必要なものを、</span><span class="nobr">必要な分だけ。</span>
+          <span class="nobr">ホームページ、SNS、便利ツールまで。</span><span class="nobr">「これだけ頼みたい」に応える、</span><span class="nobr">小さなWeb担当です。</span>
         </p>
-        <p class="hero__body"><strong><span class="nobr">数千円の小さな制作や</span><span class="nobr">単発のご依頼も歓迎。</span><span class="nobr">あなたに合わせた</span><span class="nobr">デジタル制作を</span><span class="nobr">お手伝いします。</span></strong></p>
         <p class="hero__body hero__body--industries">
-          個人の方から、個人事業主・小規模のお店・会社まで。「こんなのがあったらいいな」を、一緒に形にします。
+          個人の方から、小さなお店・個人事業主まで。「こんなことでも頼める？」という相談から大丈夫です。
         </p>
       </div>
 
@@ -304,9 +308,9 @@
 
       <!-- CTAボタン -->
       <div class="hero__cta">
-        <a href="/contact.html#form" class="cta-primary">無料で相談する</a>
+        <a href="/contact.html#form" class="cta-primary">こんなこと頼める？と相談する</a>
         <a href="#free-tools" class="cta-ghost">無料ツールを試す<svg class="ui-arrow" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
-        <p class="hero__cta-note">初回30分無料｜小さなご依頼・単発OK｜相談内容が決まっていなくてもOK</p>
+        <p class="hero__cta-note">初回30分無料｜相談内容が決まっていなくてもOK</p>
       </div>
 
     </div>
@@ -408,7 +412,7 @@
       <div class="section-header reveal">
         <p class="section-label">SERVICES</p>
         <h2 class="section-title">できること</h2>
-        <p class="section-desc">オリジナル便利ツール制作・ホームページ制作・Instagram/SNSサポート・ちょこっとWebサポートの4つ。小さな単位から、必要なものだけお選びいただけます（価格はすべて税込・最低価格の表示です）。</p>
+        <p class="section-desc"><strong>小さな困りごとを、必要な分だけ形にする。</strong>オリジナル便利ツール制作・ホームページ制作・Instagram/SNSサポート・ちょこっとWebサポートの4つから、必要なものだけお選びいただけます（価格はすべて税込・最低価格の表示です）。</p>
       </div>
       <div class="services-grid services-grid--4">
         <div class="svc-card svc-pillar">
@@ -416,15 +420,17 @@
           <div class="svc-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M8 6l-6 6 6 6M16 6l6 6-6 6"/></svg></div>
           <span class="svc-card__stage">Tool Development</span>
           <h3 class="svc-card__title">オリジナル便利ツール制作</h3>
+          <p class="svc-card__catch">毎回面倒な作業を、自分専用の小さなツールに。</p>
           <p class="svc-card__text">家計・給与振り分け・ペット管理・見積計算など、「自分専用」の小さな道具をつくります。</p>
           <p class="svc-card__price">3,300円〜 <small>（税込）</small></p>
-          <a href="#contact" class="svc-card__link">相談する →</a>
+          <a href="/services/tool-development/" class="svc-card__link">詳しく見る →</a>
         </div>
         <div class="svc-card svc-pillar">
           <span class="svc-pillar__no">02</span>
           <div class="svc-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="13" rx="2"/><path d="M8 20h8"/></svg></div>
           <span class="svc-card__stage">Web Design</span>
           <h3 class="svc-card__title">ホームページ制作</h3>
+          <p class="svc-card__catch">1ページだけでも、本格サイトでも。必要な大きさから。</p>
           <p class="svc-card__text">Web名刺〜数ページ。買い切り型で小さく始められます。スマホ対応・公開サポート付き。</p>
           <p class="svc-card__price">19,800円〜 <small>（税込）</small></p>
           <a href="#contact" class="svc-card__link">相談する →</a>
@@ -434,6 +440,7 @@
           <div class="svc-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 11l16-6v14L3 13z"/><path d="M8 13v5a2 2 0 0 0 4 0v-3"/></svg></div>
           <span class="svc-card__stage">SNS Support</span>
           <h3 class="svc-card__title">Instagram・SNSサポート</h3>
+          <p class="svc-card__catch">画像1枚だけでも、続ける運用でも。</p>
           <p class="svc-card__text">投稿画像1枚から。月額契約なしでもOK。運用プランもご用意しています。</p>
           <p class="svc-card__price">2,200円〜 <small>（税込）</small></p>
           <a href="#contact" class="svc-card__link">相談する →</a>
@@ -443,6 +450,7 @@
           <div class="svc-card__ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M14.7 6.3a4 4 0 0 0-5.4 5.4l-6 6V21h3.3l6-6a4 4 0 0 0 5.4-5.4l-2.3 2.3-2-2 2.3-2.3z"/></svg></div>
           <span class="svc-card__stage">Web Support</span>
           <h3 class="svc-card__title">ちょこっとWebサポート</h3>
+          <p class="svc-card__catch">文章修正・画像差し替えなど、“ここだけ”を頼めます。</p>
           <p class="svc-card__text">文章の修正・画像差し替え・お知らせ更新など、困ったときだけの単発サポート。</p>
           <p class="svc-card__price">3,300円〜 <small>（税込）</small></p>
           <a href="#contact" class="svc-card__link">相談する →</a>
@@ -460,7 +468,7 @@
       <div class="section-header reveal">
         <p class="section-label">YOUR TROUBLES</p>
         <h2 class="section-title">こんなお困りごと、ありませんか？</h2>
-        <p class="section-desc">小さなことでも大丈夫。あてはまるものから、お気軽にご相談ください。</p>
+        <p class="section-desc"><strong>「これだけ頼むのってアリ？」——はい、むしろそういうご相談を歓迎しています。</strong>会社や専門業者に頼むほどでもない、小さな困りごとこそお気軽に。あてはまるものから、どうぞ。</p>
       </div>
       <div class="pains-grid">
         <div class="pain-box">
