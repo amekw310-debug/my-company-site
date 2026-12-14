@@ -399,7 +399,7 @@ function articlePage(a, all) {
   ];
 
   return head({
-    title: `${a.title}｜${SITE_NAME} コラム`,
+    title: `${a.seoTitle || a.title}｜${SITE_NAME} コラム`,
     description: a.description,
     canonical: a.canonical,
     ogImage: a.thumbnail,
