@@ -64,6 +64,17 @@ function cardRoom(t) {
   ].join('\n');
 }
 
+// ツール制作サービスページ 用カード（無料で試す導線・ルート絶対パス）
+function cardService(t) {
+  return [
+    '        <a class="td-card td-card--try" href="' + esc(t.url) + '">',
+    `          <h3>${esc(t.name)}</h3>`,
+    `          <p>${esc(t.desc)}</p>`,
+    '          <span class="td-try">無料で試す →</span>',
+    '        </a>'
+  ].join('\n');
+}
+
 function inject(file, startMark, endMark, inner) {
   const abs = path.join(ROOT, file);
   let html = fs.readFileSync(abs, 'utf8');
@@ -87,12 +98,16 @@ function main() {
   const freeInner = tools.map(cardFree).join('\n');
   const roomInner = tools.map(cardRoom).join('\n');
 
+  const svcInner = tools.map(cardService).join('\n');
+
   const c1 = inject('index.html', '<!-- TOOLS:FREE:START -->', '<!-- TOOLS:FREE:END -->', freeInner);
   const c2 = inject('tamura/index.html', '<!-- TOOLS:ROOM:START -->', '<!-- TOOLS:ROOM:END -->', roomInner);
+  const c3 = inject('services/tool-development/index.html', '<!-- TOOLS:SERVICE:START -->', '<!-- TOOLS:SERVICE:END -->', svcInner);
 
   console.log(`ツール生成完了: 公開 ${tools.length}件`);
   console.log(`  index.html（FREE TOOLS）: ${c1 ? '更新' : '変更なし'}`);
   console.log(`  tamura/index.html（体験ツール）: ${c2 ? '更新' : '変更なし'}`);
+  console.log(`  services/tool-development/（制作例）: ${c3 ? '更新' : '変更なし'}`);
 }
 
 main();
