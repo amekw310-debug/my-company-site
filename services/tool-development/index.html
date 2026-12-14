@@ -37,8 +37,8 @@
   <style>
     .td-hero{padding-top:140px}
     .td-crumb{font-size:12.5px;color:var(--text-sub);margin:0 0 18px}
-    .td-crumb a{color:var(--text-sub);text-decoration:none}
-    .td-crumb a:hover{text-decoration:underline}
+    .td-crumb a{color:var(--primary-dark);text-decoration:underline;text-underline-offset:3px;font-weight:600}
+    .td-crumb a:hover{color:var(--primary)}
     .td-lead{font-size:16px;line-height:2;color:var(--text);max-width:720px;margin:14px auto 0;text-align:center}
     .td-sec{margin-top:56px}
     .td-sec__label{font-size:12px;letter-spacing:.14em;font-weight:700;color:var(--primary-dark);margin:0 0 6px}
@@ -73,6 +73,8 @@
     .td-cta h2{font-size:clamp(20px,3vw,26px);color:var(--text);margin:0 0 10px}
     .td-cta p{font-size:14.5px;color:var(--text);line-height:1.9;max-width:520px;margin:0 auto 20px}
     .td-tools-note{font-size:13px;color:var(--text-sub);text-align:center;margin:14px 0 0}
+    /* このページはスクロール表示演出JSを持たないため、flow-stepを常時表示にする */
+    .flow-step{opacity:1 !important;transform:none !important}
     @media(max-width:860px){.td-cards{grid-template-columns:1fr}.td-split{grid-template-columns:1fr}.td-cols{grid-template-columns:1fr}}
     @media(max-width:560px){.td-chk{grid-template-columns:1fr}}
   </style>
