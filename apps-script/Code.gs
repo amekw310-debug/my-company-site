@@ -12,11 +12,12 @@
  *   設定手順は apps-script/README.md を参照。
  *
  * 必要なスクリプト プロパティ：
- *   ADMIN_EMAIL   … 通知先の管理者メールアドレス（必須）
- *   SHEET_ID      … 保存先スプレッドシートのID（任意。未設定ならバインド中のシート）
- *   SHEET_NAME    … シート名（任意。既定「お問い合わせ」）
- *   SITE_NAME     … サイト名（任意。既定「A@Web Works」）
- *   REPLY_ENABLED … 自動返信の有効/無効（任意。"false" で無効。既定 有効）
+ *   ADMIN_EMAIL     … 通知先の管理者メールアドレス（必須）
+ *   SHEET_ID        … 保存先スプレッドシートのID（任意。未設定ならバインド中のシート）
+ *   SHEET_NAME      … シート名（任意。既定「お問い合わせ」）
+ *   SITE_NAME       … サイト名（任意。既定「A@Web Works」）
+ *   REPLY_ENABLED   … 自動返信の有効/無効（任意。"false" で無効。既定 有効）
+ *   TEST_REPLY_EMAIL… testReplyEmail() 診断専用の送信先（任意。自分が受信確認できるアドレス）
  */
 
 var HEADERS = [
@@ -90,38 +91,61 @@ function doPost(e) {
     Logger.log('doPost: sheet appended (' + sheet.getName() + ')');
 
     // 2) 管理者へメール通知
+    //    ※ メール送信は「個別のtry/catch」で囲む。ここで例外が出ても、
+    //      (a) 自動返信の送信を妨げない (b) doPost全体がok:falseに巻き込まれない
+    //      ようにし、失敗の原因がログに必ず残るようにする。
     var siteName = prop_('SITE_NAME', 'A@Web Works');
     var admin = prop_('ADMIN_EMAIL', '');
+    var adminMailStatus = 'skipped';
     if (!admin) {
       // 設定不足は「どのキーが足りないか」をログに出す（値そのものは出さない）
       Logger.log('WARN: Script Property "ADMIN_EMAIL" が未設定のため、管理者通知をスキップしました。');
-    }
-    if (admin) {
-      MailApp.sendEmail({
-        to: admin,
-        subject: '【' + siteName + '】新しいお問い合わせが届きました',
-        replyTo: isEmail_(email) ? email : undefined,
-        body: adminBody_(siteName, now, { name: name, email: email, tel: tel,
-          category: category, budget: budget, campaign: campaign, trouble: trouble,
-          message: message, source: source })
-      });
-      Logger.log('doPost: admin notified');
+    } else {
+      try {
+        Logger.log('admin mail start');
+        MailApp.sendEmail({
+          to: admin,
+          subject: '【' + siteName + '】新しいお問い合わせが届きました',
+          replyTo: isEmail_(email) ? email : undefined,
+          body: adminBody_(siteName, now, { name: name, email: email, tel: tel,
+            category: category, budget: budget, campaign: campaign, trouble: trouble,
+            message: message, source: source })
+        });
+        adminMailStatus = 'success';
+        Logger.log('admin mail success');
+      } catch (mailErr) {
+        adminMailStatus = 'error';
+        // メールアドレスや本文などの個人情報は出さず、エラー内容のみ記録
+        Logger.log('admin mail error: ' + (mailErr && mailErr.message ? mailErr.message : mailErr));
+      }
     }
 
-    // 3) 入力者へ自動返信
+    // 3) 入力者へ自動返信（同様に個別try/catchで分離）
     var replyEnabled = prop_('REPLY_ENABLED', 'true') !== 'false';
-    if (replyEnabled && isEmail_(email)) {
-      MailApp.sendEmail({
-        to: email,
-        name: siteName,
-        subject: '【' + siteName + '】お問い合わせありがとうございます',
-        body: replyBody_(siteName, name, { category: category, budget: budget,
-          trouble: trouble, message: message })
-      });
-      Logger.log('doPost: auto-reply sent');
+    var replyMailStatus = 'skipped';
+    if (!replyEnabled) {
+      Logger.log('INFO: Script Property "REPLY_ENABLED" が "false" のため、自動返信をスキップしました。');
+    } else if (!isEmail_(email)) {
+      Logger.log('INFO: 自動返信スキップ（メールアドレス形式が不正。通常は事前バリデーションで弾かれるため想定外）。');
+    } else {
+      try {
+        Logger.log('reply mail start');
+        MailApp.sendEmail({
+          to: email,
+          name: siteName,
+          subject: '【' + siteName + '】お問い合わせありがとうございます',
+          body: replyBody_(siteName, name, { category: category, budget: budget,
+            trouble: trouble, message: message })
+        });
+        replyMailStatus = 'success';
+        Logger.log('reply mail success');
+      } catch (mailErr) {
+        replyMailStatus = 'error';
+        Logger.log('reply mail error: ' + (mailErr && mailErr.message ? mailErr.message : mailErr));
+      }
     }
 
-    Logger.log('doPost: success');
+    Logger.log('doPost: success (sheet=ok, adminMail=' + adminMailStatus + ', replyMail=' + replyMailStatus + ')');
     return json_({ ok: true });
   } catch (err) {
     // エラーの中身はログにのみ残す（レスポンス本文には詳細を返さない＝秘密情報の漏えい防止）
@@ -150,6 +174,8 @@ function testSetup() {
   out.push('SHEET_ID    : ' + (sheetId ? '設定あり ✔' : '未設定（スプレッドシートにバインドされていればOK）'));
   out.push('SHEET_NAME  : ' + (p.getProperty('SHEET_NAME') || '（既定「お問い合わせ」）'));
   out.push('SITE_NAME   : ' + (p.getProperty('SITE_NAME') || '（既定「A@Web Works」）'));
+  out.push('REPLY_ENABLED : ' + (p.getProperty('REPLY_ENABLED') || '（既定：有効／未設定でも自動返信は送られます）'));
+  out.push('TEST_REPLY_EMAIL : ' + (p.getProperty('TEST_REPLY_EMAIL') ? '設定あり ✔（testReplyEmail()で使用）' : '未設定（testReplyEmail()を使う場合のみ必要）'));
 
   try {
     var sheet = getSheet_();
@@ -168,6 +194,65 @@ function testSetup() {
   var msg = out.join('\n');
   Logger.log(msg);
   return msg;
+}
+
+/**
+ * 【手動実行用】管理者通知メールの単体テスト
+ * Script Properties の ADMIN_EMAIL 宛に、本番(doPost)と同じ MailApp.sendEmail() 方式で
+ * テストメールを送ります。doPost を経由せず、メール送信だけを単独で切り分けるための関数です。
+ *
+ * 実行方法：Apps Scriptエディタの関数選択ドロップダウンで「testAdminEmail」を選び、▶実行。
+ *   初回は権限ダイアログが出ることがあるので「許可」してください。
+ * 結果確認：「表示 → ログ（実行ログ）」を開く。
+ */
+function testAdminEmail() {
+  var admin = prop_('ADMIN_EMAIL', '');
+  Logger.log('testAdminEmail: ADMIN_EMAIL 設定 = ' + (admin ? 'あり' : 'なし（未設定）'));
+  if (!admin) {
+    Logger.log('testAdminEmail: ADMIN_EMAIL が未設定のため送信できません。Script Properties に設定してください。');
+    return;
+  }
+  try {
+    Logger.log('testAdminEmail: 送信開始');
+    MailApp.sendEmail({
+      to: admin,
+      subject: '【A@Web Works】管理者通知テスト',
+      body: '管理者通知メールのテストです。'
+    });
+    Logger.log('testAdminEmail: 送信成功');
+  } catch (err) {
+    Logger.log('testAdminEmail: 送信失敗 = ' + (err && err.message ? err.message : err));
+  }
+}
+
+/**
+ * 【手動実行用】自動返信メールの単体テスト
+ * Script Properties の TEST_REPLY_EMAIL 宛に、本番の自動返信と同じ MailApp.sendEmail() 方式で
+ * テストメールを送ります。doPost を経由せず、自動返信だけを単独で切り分けるための関数です。
+ *
+ * 事前準備：Script Properties に「TEST_REPLY_EMAIL」（自分が受信確認できるメールアドレス）を
+ *   追加してください（手順は apps-script/README.md）。
+ * 実行方法：Apps Scriptエディタの関数選択ドロップダウンで「testReplyEmail」を選び、▶実行。
+ * 結果確認：「表示 → ログ（実行ログ）」を開く。
+ */
+function testReplyEmail() {
+  var to = prop_('TEST_REPLY_EMAIL', '');
+  Logger.log('testReplyEmail: TEST_REPLY_EMAIL 設定 = ' + (to ? 'あり' : 'なし（未設定）'));
+  if (!to) {
+    Logger.log('testReplyEmail: TEST_REPLY_EMAIL が未設定のため送信できません。Script Properties に設定してください。');
+    return;
+  }
+  try {
+    Logger.log('testReplyEmail: 送信開始');
+    MailApp.sendEmail({
+      to: to,
+      subject: '【A@Web Works】自動返信テスト',
+      body: 'お問い合わせ自動返信メールのテストです。'
+    });
+    Logger.log('testReplyEmail: 送信成功');
+  } catch (err) {
+    Logger.log('testReplyEmail: 送信失敗 = ' + (err && err.message ? err.message : err));
+  }
 }
 
 function getSheet_() {
