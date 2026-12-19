@@ -9,4 +9,4 @@
  *
  * 空のあいだ、フォームは送信せず「現在準備中」と表示します。
  */
-window.AWEB_CONTACT_ENDPOINT = "https://script.google.com/macros/s/AKfycbxBjnOJyrD-OFMLwCydQq59jwu1hXdV4PgFg904cNxMh20BZybwYZBJ6eGZZiQWMUME4Q/exec";
+window.AWEB_CONTACT_ENDPOINT = "https://script.google.com/macros/s/AKfycbzFWNAqSzENjxSulGGALww3LJ0xQla77q5UzSTs9xxcEMd1nyDIj9fdpA2CCmTJ_AzK/exec";
