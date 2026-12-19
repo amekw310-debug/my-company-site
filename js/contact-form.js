@@ -1,7 +1,7 @@
 /**
  * A@Web Works サイト内お問い合わせフォーム
  * - フロント側バリデーション（必須・メール形式・具体的なエラー文言・該当箇所へフォーカス）
- * - 送信中のボタン無効化／二重送信防止
+ * - 送信状態を idle / sending / success / error の4状態で管理（二重送信防止）
  * - Google Apps Script（window.AWEB_CONTACT_ENDPOINT）へ text/plain でPOST
  * - 送信完了までページ内で完結（別サイトへ遷移しない）
  */
@@ -12,8 +12,10 @@
 
   var endpoint = (window.AWEB_CONTACT_ENDPOINT || '').trim();
   var statusBox = document.getElementById('cf-status');
+  var doneBox = document.getElementById('cf-done');
   var submitBtn = form.querySelector('[type="submit"]');
-  var sending = false;
+  var submitLabel = submitBtn ? submitBtn.textContent : '';
+  var state = 'idle'; // 'idle' | 'sending' | 'success' | 'error'
 
   function byName(n) { return form.querySelector('[name="' + n + '"]'); }
   function valueOf(n) {
@@ -80,41 +82,62 @@
     if (e.target && e.target.closest('.cf-field--error')) clearError(e.target);
   });
 
-  function showStatus(type, msg) {
-    if (!statusBox) return;
-    statusBox.className = 'cf-statusbox cf-statusbox--' + type;
-    statusBox.textContent = msg;
-    statusBox.hidden = false;
-  }
+  /**
+   * 送信状態の一元管理。
+   * 呼び出すたびに、送信中表示・送信ボタン・完了カードの表示をその状態に合わせて
+   * 必ず正しい組み合わせへリセットする（古い状態が混在して残らないようにする）。
+   */
+  function setState(next, message) {
+    state = next;
 
-  function showSuccess() {
-    var done = document.getElementById('cf-done');
-    if (done) {
-      form.hidden = true;
-      done.hidden = false;
-      done.setAttribute('tabindex', '-1');
-      done.focus();
-      done.scrollIntoView({ behavior: 'smooth', block: 'start' });
-    } else {
-      showStatus('ok', '送信しました。ありがとうございます。');
+    if (submitBtn) {
+      // success/sending以外は常に「押せる・元の文言」に戻す
+      submitBtn.disabled = (next === 'sending' || next === 'success');
+      submitBtn.textContent = (next === 'sending') ? '送信中…' : submitLabel;
+    }
+
+    if (statusBox) {
+      if (next === 'sending') {
+        statusBox.className = 'cf-statusbox cf-statusbox--loading';
+        statusBox.textContent = '送信しています…';
+        statusBox.hidden = false;
+      } else if (next === 'error') {
+        statusBox.className = 'cf-statusbox cf-statusbox--err';
+        statusBox.textContent = message || '送信に失敗しました。';
+        statusBox.hidden = false;
+      } else {
+        // idle / success：送信中・エラーの表示は必ず消す
+        statusBox.hidden = true;
+        statusBox.textContent = '';
+        statusBox.className = 'cf-statusbox';
+      }
+    }
+
+    if (next === 'success') {
+      form.hidden = true; // フォーム全体（送信ボタン・ステータスも含む）を非表示にする
+      if (doneBox) {
+        doneBox.hidden = false;
+        doneBox.setAttribute('tabindex', '-1');
+        doneBox.focus();
+        doneBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
     }
   }
 
   form.addEventListener('submit', function (e) {
     e.preventDefault();
-    if (sending) return;
+    if (state === 'sending') return; // 二重送信防止
 
     var firstBad = validate();
     if (firstBad) {
-      showStatus('err', '入力内容をご確認ください。');
+      setState('error', '入力内容をご確認ください。');
       firstBad.focus();
       firstBad.scrollIntoView({ behavior: 'smooth', block: 'center' });
       return;
     }
-    if (statusBox) statusBox.hidden = true;
 
     if (!endpoint) {
-      showStatus('err', '申し訳ありません。お問い合わせフォームは現在準備中です。お手数ですが InstagramのDM からご連絡ください。');
+      setState('error', '申し訳ありません。お問い合わせフォームは現在準備中です。お手数ですが InstagramのDM からご連絡ください。');
       return;
     }
 
@@ -132,9 +155,7 @@
       ua: navigator.userAgent
     };
 
-    sending = true;
-    if (submitBtn) { submitBtn.disabled = true; submitBtn.dataset.label = submitBtn.textContent; submitBtn.textContent = '送信中…'; }
-    showStatus('loading', '送信しています…');
+    setState('sending');
 
     fetch(endpoint, {
       method: 'POST',
@@ -144,21 +165,14 @@
       .then(function (r) { return r.json().catch(function () { return { ok: r.ok }; }); })
       .then(function (res) {
         if (res && res.ok) {
-          showSuccess();
+          setState('success');
         } else {
           var msg = (res && res.errors && res.errors.length) ? res.errors.join(' ') : '送信に失敗しました。時間をおいて、もう一度お試しください。';
-          showStatus('err', msg);
-          reset();
+          setState('error', msg);
         }
       })
       .catch(function () {
-        showStatus('err', '送信に失敗しました。通信環境をご確認のうえ、もう一度お試しください。解決しない場合は InstagramのDM からご連絡ください。');
-        reset();
+        setState('error', '送信に失敗しました。通信環境をご確認のうえ、もう一度お試しください。解決しない場合は InstagramのDM からご連絡ください。');
       });
-
-    function reset() {
-      sending = false;
-      if (submitBtn) { submitBtn.disabled = false; if (submitBtn.dataset.label) submitBtn.textContent = submitBtn.dataset.label; }
-    }
   });
 })();
