@@ -64,7 +64,7 @@
     .td-price__amount{font-size:40px;font-weight:800;color:var(--primary-dark);line-height:1}
     .td-price__amount small{font-size:16px;font-weight:600}
     .td-price__note{font-size:13.5px;color:var(--text-sub);margin:12px 0 0;line-height:1.8}
-    .td-cols{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:6px}
+    .td-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:6px}
     .td-col{display:block;background:#fff;border:1px solid var(--border);border-radius:16px;padding:18px 20px;text-decoration:none;transition:border-color .15s}
     .td-col:hover{border-color:var(--primary)}
     .td-col__cat{font-size:11px;font-weight:700;color:var(--primary-dark)}
@@ -278,6 +278,10 @@
       <p class="td-sec__label">COLUMN</p>
       <h2 class="td-sec__title">業務効率化について読む</h2>
       <div class="td-cols">
+        <a class="td-col" href="/tamura/column/custom-tool-app/">
+          <span class="td-col__cat">AI・便利ツール活用</span>
+          <p class="td-col__ttl">市販アプリが自分に合わないときは？自分専用のオリジナルツールを作るという方法</p>
+        </a>
         <a class="td-col" href="/tamura/column/business-efficiency-tool/">
           <span class="td-col__cat">AI・便利ツール活用</span>
           <p class="td-col__ttl">Excelや手作業が面倒なら？自分専用の業務効率化ツールを作るという選択肢</p>
