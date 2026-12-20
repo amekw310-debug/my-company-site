@@ -329,7 +329,7 @@ html.simple .methods label:has(input:checked){border-color:var(--pri);background
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<a href="../index.html" style="display:inline-flex;align-items:center;gap:6px;margin:10px 16px 2px;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700;font-size:14px;color:#7a6f8f;text-decoration:none">← 田村の部屋へもどる</a>
+<a href="/tamura/" style="display:inline-flex;align-items:center;gap:6px;margin:10px 16px 2px;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700;font-size:14px;color:#7a6f8f;text-decoration:none">← 田村の部屋へもどる</a>
 <header>
   <h1><svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="9" fill="#fff" stroke="#2e2540" stroke-width="2.5"/><path d="M5 18a9 9 0 0 1 9-9h20a9 9 0 0 1 9 9v2H5z" fill="#ff5c8a" stroke="#2e2540" stroke-width="2.5"/><rect x="14" y="4" width="4" height="10" rx="2" fill="#2e2540"/><rect x="30" y="4" width="4" height="10" rx="2" fill="#2e2540"/><circle cx="18" cy="29" r="2.6" fill="#2e2540"/><circle cx="30" cy="29" r="2.6" fill="#2e2540"/><path d="M19.5 34.5q4.5 4 9 0" fill="none" stroke="#2e2540" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="34" r="2.8" fill="#ffb3c7"/><circle cx="35" cy="34" r="2.8" fill="#ffb3c7"/></svg>シフト自動作成</h1>
   <div class="mon"><button data-act="mprev" aria-label="前の月">◀</button><b id="monLbl" class="num">----年--月</b><button data-act="mnext" aria-label="次の月">▶</button></div>
