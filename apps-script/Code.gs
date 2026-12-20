@@ -18,6 +18,13 @@
  *   SITE_NAME       … サイト名（任意。既定「A@Web Works」）
  *   REPLY_ENABLED   … 自動返信の有効/無効（任意。"false" で無効。既定 有効）
  *   TEST_REPLY_EMAIL… testReplyEmail() 診断専用の送信先（任意。自分が受信確認できるアドレス）
+ *   FROM_EMAIL      … 管理者通知・自動返信の送信元アドレス（任意）。
+ *                      設定する場合は、Apps Scriptの実行アカウントのGmail設定で
+ *                      「送信元を変更」エイリアスとして事前に検証済みであること（必須条件）。
+ *                      未検証のまま設定すると送信が失敗する（doPostは成功扱いのまま、
+ *                      admin/reply mail error としてログにのみ記録される）。
+ *                      設定手順は apps-script/README.md の「送信元アドレスを変更する」を参照。
+ *                      未設定の間は、従来どおり実行アカウント自身から MailApp で送信する。
  */
 
 var HEADERS = [
@@ -35,6 +42,35 @@ function json_(obj) {
   return ContentService
     .createTextOutput(JSON.stringify(obj))
     .setMimeType(ContentService.MimeType.JSON);
+}
+
+/**
+ * メール送信の共通ヘルパー。
+ * Script Property "FROM_EMAIL" が設定されている場合のみ、GmailApp.sendEmail() の
+ * from オプションでその送信元から送る。
+ *   ・from に指定できるのは、実行アカウントのGmailで「送信元を変更」機能により
+ *     事前に検証済みのメールアドレスのみ（未検証だとエラーになる）。
+ *   ・MailApp には任意の送信元を指定する機能が無いため、FROM_EMAIL 使用時のみ
+ *     GmailApp へ切り替える（より広い権限スコープが必要になり、初回は権限の
+ *     再承認が必要）。
+ * FROM_EMAIL が未設定の間は、従来どおり MailApp.sendEmail()（実行アカウント自身から
+ * 送信）にフォールバックする＝既存の動作は一切変わらない。
+ */
+function sendMail_(to, subject, body, opts) {
+  opts = opts || {};
+  var from = prop_('FROM_EMAIL', '');
+  if (from) {
+    var options = {};
+    if (opts.name) options.name = opts.name;
+    if (opts.replyTo) options.replyTo = opts.replyTo;
+    options.from = from;
+    GmailApp.sendEmail(to, subject, body, options);
+  } else {
+    var msg = { to: to, subject: subject, body: body };
+    if (opts.name) msg.name = opts.name;
+    if (opts.replyTo) msg.replyTo = opts.replyTo;
+    MailApp.sendEmail(msg);
+  }
 }
 
 /** 動作確認用（ブラウザでWebアプリURLを開いたときの応答） */
@@ -103,14 +139,11 @@ function doPost(e) {
     } else {
       try {
         Logger.log('admin mail start');
-        MailApp.sendEmail({
-          to: admin,
-          subject: '【' + siteName + '】新しいお問い合わせが届きました',
-          replyTo: isEmail_(email) ? email : undefined,
-          body: adminBody_(siteName, now, { name: name, email: email, tel: tel,
+        sendMail_(admin, '【' + siteName + '】新しいお問い合わせが届きました',
+          adminBody_(siteName, now, { name: name, email: email, tel: tel,
             category: category, budget: budget, campaign: campaign, trouble: trouble,
-            message: message, source: source })
-        });
+            message: message, source: source }),
+          { replyTo: isEmail_(email) ? email : undefined });
         adminMailStatus = 'success';
         Logger.log('admin mail success');
       } catch (mailErr) {
@@ -130,13 +163,10 @@ function doPost(e) {
     } else {
       try {
         Logger.log('reply mail start');
-        MailApp.sendEmail({
-          to: email,
-          name: siteName,
-          subject: '【' + siteName + '】お問い合わせありがとうございます',
-          body: replyBody_(siteName, name, { category: category, budget: budget,
-            trouble: trouble, message: message })
-        });
+        sendMail_(email, '【' + siteName + '】お問い合わせありがとうございます',
+          replyBody_(siteName, name, { category: category, budget: budget,
+            trouble: trouble, message: message }),
+          { name: siteName });
         replyMailStatus = 'success';
         Logger.log('reply mail success');
       } catch (mailErr) {
@@ -176,6 +206,7 @@ function testSetup() {
   out.push('SITE_NAME   : ' + (p.getProperty('SITE_NAME') || '（既定「A@Web Works」）'));
   out.push('REPLY_ENABLED : ' + (p.getProperty('REPLY_ENABLED') || '（既定：有効／未設定でも自動返信は送られます）'));
   out.push('TEST_REPLY_EMAIL : ' + (p.getProperty('TEST_REPLY_EMAIL') ? '設定あり ✔（testReplyEmail()で使用）' : '未設定（testReplyEmail()を使う場合のみ必要）'));
+  out.push('FROM_EMAIL : ' + (p.getProperty('FROM_EMAIL') ? '設定あり ✔（この送信元には事前にGmailでの検証が必須）' : '未設定（実行アカウント自身から送信）'));
 
   try {
     var sheet = getSheet_();
@@ -198,7 +229,7 @@ function testSetup() {
 
 /**
  * 【手動実行用】管理者通知メールの単体テスト
- * Script Properties の ADMIN_EMAIL 宛に、本番(doPost)と同じ MailApp.sendEmail() 方式で
+ * Script Properties の ADMIN_EMAIL 宛に、本番(doPost)と同じ sendMail_()（MailApp/GmailApp）方式で
  * テストメールを送ります。doPost を経由せず、メール送信だけを単独で切り分けるための関数です。
  *
  * 実行方法：Apps Scriptエディタの関数選択ドロップダウンで「testAdminEmail」を選び、▶実行。
@@ -213,12 +244,8 @@ function testAdminEmail() {
     return;
   }
   try {
-    Logger.log('testAdminEmail: 送信開始');
-    MailApp.sendEmail({
-      to: admin,
-      subject: '【A@Web Works】管理者通知テスト',
-      body: '管理者通知メールのテストです。'
-    });
+    Logger.log('testAdminEmail: 送信開始（FROM_EMAIL設定=' + (prop_('FROM_EMAIL', '') ? 'あり' : 'なし') + '）');
+    sendMail_(admin, '【A@Web Works】管理者通知テスト', '管理者通知メールのテストです。');
     Logger.log('testAdminEmail: 送信成功');
   } catch (err) {
     Logger.log('testAdminEmail: 送信失敗 = ' + (err && err.message ? err.message : err));
@@ -227,7 +254,7 @@ function testAdminEmail() {
 
 /**
  * 【手動実行用】自動返信メールの単体テスト
- * Script Properties の TEST_REPLY_EMAIL 宛に、本番の自動返信と同じ MailApp.sendEmail() 方式で
+ * Script Properties の TEST_REPLY_EMAIL 宛に、本番の自動返信と同じ sendMail_()（MailApp/GmailApp）方式で
  * テストメールを送ります。doPost を経由せず、自動返信だけを単独で切り分けるための関数です。
  *
  * 事前準備：Script Properties に「TEST_REPLY_EMAIL」（自分が受信確認できるメールアドレス）を
@@ -243,12 +270,8 @@ function testReplyEmail() {
     return;
   }
   try {
-    Logger.log('testReplyEmail: 送信開始');
-    MailApp.sendEmail({
-      to: to,
-      subject: '【A@Web Works】自動返信テスト',
-      body: 'お問い合わせ自動返信メールのテストです。'
-    });
+    Logger.log('testReplyEmail: 送信開始（FROM_EMAIL設定=' + (prop_('FROM_EMAIL', '') ? 'あり' : 'なし') + '）');
+    sendMail_(to, '【A@Web Works】自動返信テスト', 'お問い合わせ自動返信メールのテストです。');
     Logger.log('testReplyEmail: 送信成功');
   } catch (err) {
     Logger.log('testReplyEmail: 送信失敗 = ' + (err && err.message ? err.message : err));
