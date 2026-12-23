@@ -4160,12 +4160,32 @@ html.js .section-header.reveal.visible .section-title::after { transform: scaleX
 /* ============================================================
    サイト内お問い合わせフォーム（.cf-*）
    ============================================================ */
-.cf-wrap{ max-width:720px; margin:40px auto 0; }
+.cf-wrap{ max-width:720px; margin:40px auto 0; color-scheme:light; }
+#cf-steps, #cf-panel-input, .cf-confirm__title{ scroll-margin-top:96px; }
 .cf-intro{ background:var(--primary-light); border-radius:var(--radius); padding:22px 24px; margin-bottom:28px; }
 .cf-intro__lead{ font-weight:700; color:var(--primary-dark); font-size:18px; margin:0 0 8px; }
 .cf-intro p{ margin:0; color:var(--text); font-size:14.5px; line-height:1.9; }
+
+/* ステップ表示（STEP1 情報入力 / STEP2 内容確認 / STEP3 送信完了） */
+.cf-steps{ list-style:none; display:flex; align-items:flex-start; margin:0 0 28px; padding:0; }
+.cf-step{ flex:0 1 92px; min-width:0; display:flex; flex-direction:column; align-items:center; gap:6px; text-align:center; }
+.cf-step__num{
+  width:28px; height:28px; border-radius:50%; background:var(--bg-section); color:var(--text-sub);
+  display:flex; align-items:center; justify-content:center; font-size:13px; font-weight:700; flex:none;
+}
+.cf-step__label{ font-size:11.5px; font-weight:600; color:var(--text-sub); line-height:1.3; word-break:keep-all; }
+.cf-step.is-active .cf-step__num,
+.cf-step.is-done .cf-step__num{ background:var(--primary); color:#fff; }
+.cf-step.is-active .cf-step__label,
+.cf-step.is-done .cf-step__label{ color:var(--primary-dark); font-weight:700; }
+.cf-step__line{ flex:1 1 auto; height:2px; background:var(--border); margin:13px 2px 0; min-width:12px; }
+.cf-step__line.is-done{ background:var(--primary); }
+
 .cf-form{ display:flex; flex-direction:column; gap:22px; }
 .cf-form[hidden]{ display:none !important; } /* display:flexがhidden属性より優先されるのを防ぐ */
+#cf-panel-input{ display:flex; flex-direction:column; gap:22px; }
+#cf-panel-input[hidden]{ display:none !important; }
+#cf-panel-input:focus{ outline:none; }
 .cf-field{ display:flex; flex-direction:column; gap:8px; border:0; padding:0; margin:0; min-width:0; }
 .cf-label{ font-size:14.5px; font-weight:700; color:var(--text); display:flex; align-items:center; gap:8px; padding:0; }
 .cf-req{ font-size:11px; font-weight:700; color:#fff; background:var(--primary); border-radius:50px; padding:2px 9px; }
@@ -4211,6 +4231,22 @@ html.js .section-header.reveal.visible .section-title::after { transform: scaleX
 .cf-privacy a{ color:var(--primary-dark); text-decoration:underline; text-underline-offset:3px; }
 /* ハニーポット（画面外に隠す） */
 .cf-hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+
+/* STEP2：内容確認 */
+.cf-confirm{ display:flex; flex-direction:column; gap:22px; }
+.cf-confirm[hidden]{ display:none !important; }
+.cf-confirm__title{ font-size:20px; color:var(--text); margin:0; }
+.cf-confirm__title:focus{ outline:none; }
+.cf-confirm__lead{ margin:0; color:var(--text-sub); font-size:14px; line-height:1.8; }
+.cf-confirm__card{ background:var(--white); border:1.5px solid var(--border); border-radius:var(--radius); margin:0; padding:0 22px; }
+.cf-confirm__row{ display:flex; flex-direction:column; gap:4px; padding:16px 0; border-bottom:1px solid var(--border); }
+.cf-confirm__row:last-child{ border-bottom:0; }
+.cf-confirm__row dt{ font-size:12px; font-weight:700; color:var(--text-sub); margin:0; }
+.cf-confirm__row dd{ margin:0; font-size:14.5px; color:var(--text); line-height:1.8; white-space:pre-wrap; word-break:break-word; }
+.cf-confirm__row dd.is-empty{ color:var(--text-light); font-weight:500; }
+.cf-confirm__actions{ display:flex; flex-direction:column; align-items:center; gap:12px; }
+.cf-confirm__back{ min-width:280px; }
+.cf-confirm__back:disabled{ opacity:.6; cursor:not-allowed; }
 /* 送信完了 */
 .cf-done{ max-width:620px; margin:20px auto 0; text-align:center; background:var(--primary-light); border-radius:var(--radius-lg); padding:44px 28px; }
 .cf-done:focus{ outline:none; }
@@ -4225,4 +4261,10 @@ html.js .section-header.reveal.visible .section-title::after { transform: scaleX
   .cf-choices{ grid-template-columns:1fr; }
   .cf-submit{ width:100%; min-width:0; }
   .cf-intro{ padding:18px 18px; }
+  .cf-confirm__back{ width:100%; min-width:0; }
+  .cf-confirm__card{ padding:0 16px; }
+}
+@media (max-width:374px){
+  .cf-step{ flex-basis:76px; }
+  .cf-step__label{ font-size:10.5px; }
 }

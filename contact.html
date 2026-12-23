@@ -101,89 +101,113 @@
           <p>まだ「お願いする」と決めていなくても大丈夫です。「これってできますか？」「何から始めればいいですか？」という段階でも、お気軽にご相談ください。<strong>相談・お見積りは無料です。</strong>項目に沿って入力するだけ。返信は通常2〜3営業日以内を目安にしています。</p>
         </div>
 
+        <!-- ステップ表示 -->
+        <ol class="cf-steps" id="cf-steps" aria-label="フォームの進行状況">
+          <li class="cf-step is-active" data-step="input"><span class="cf-step__num">1</span><span class="cf-step__label">情報入力</span></li>
+          <li class="cf-step__line" aria-hidden="true"></li>
+          <li class="cf-step" data-step="confirm"><span class="cf-step__num">2</span><span class="cf-step__label">内容確認</span></li>
+          <li class="cf-step__line" aria-hidden="true"></li>
+          <li class="cf-step" data-step="done"><span class="cf-step__num">3</span><span class="cf-step__label">送信完了</span></li>
+        </ol>
+
         <form id="contact-form" class="cf-form" novalidate>
-          <!-- 1. お名前 -->
-          <div class="cf-field">
-            <label class="cf-label" for="cf-name">お名前 <span class="cf-req">必須</span></label>
-            <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="例：田村 花子">
-            <p class="cf-error" role="alert"></p>
-          </div>
-
-          <!-- 2. メールアドレス -->
-          <div class="cf-field">
-            <label class="cf-label" for="cf-email">メールアドレス <span class="cf-req">必須</span></label>
-            <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="例：example@mail.com">
-            <p class="cf-error" role="alert"></p>
-          </div>
-
-          <!-- 3. 電話番号 -->
-          <div class="cf-field">
-            <label class="cf-label" for="cf-tel">お電話番号 <span class="cf-opt">任意</span></label>
-            <input id="cf-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="例：090-1234-5678">
-            <p class="cf-error" role="alert"></p>
-          </div>
-
-          <!-- 4. どんなご相談ですか？ -->
-          <fieldset class="cf-field">
-            <legend class="cf-label">どんなご相談ですか？ <span class="cf-opt">任意</span></legend>
-            <div class="cf-choices">
-              <label class="cf-choice"><input type="radio" name="category" value="オリジナルの便利ツールを作りたい"><span>オリジナルの便利ツールを作りたい</span></label>
-              <label class="cf-choice"><input type="radio" name="category" value="ホームページをつくりたい"><span>ホームページをつくりたい</span></label>
-              <label class="cf-choice"><input type="radio" name="category" value="今のホームページをなおしたい・更新したい"><span>今のホームページをなおしたい・更新したい</span></label>
-              <label class="cf-choice"><input type="radio" name="category" value="SNS運用・発信のサポート"><span>SNS運用・発信のサポート</span></label>
-              <label class="cf-choice"><input type="radio" name="category" value="まだ決まっていない／相談して決めたい"><span>まだ決まっていない／相談して決めたい</span></label>
-              <label class="cf-choice"><input type="radio" name="category" value="その他"><span>その他</span></label>
+          <!-- STEP1：情報入力 -->
+          <div id="cf-panel-input" tabindex="-1">
+            <!-- 1. お名前 -->
+            <div class="cf-field">
+              <label class="cf-label" for="cf-name">お名前 <span class="cf-req">必須</span></label>
+              <input id="cf-name" name="name" type="text" autocomplete="name" placeholder="例：田村 花子">
+              <p class="cf-error" role="alert"></p>
             </div>
-            <p class="cf-error" role="alert"></p>
-          </fieldset>
 
-          <!-- 5. 解決したい「めんどくさい」 -->
-          <div class="cf-field">
-            <label class="cf-label" for="cf-trouble">どんな「めんどくさい」を解決したいですか？ <span class="cf-opt">任意</span></label>
-            <span class="cf-hint">毎月の手作業、計算、更新の手間など。思いつくままで大丈夫です。</span>
-            <textarea id="cf-trouble" name="trouble" placeholder="例：毎月のシフト作りに時間がかかっている／予約の管理を紙でやっていて大変"></textarea>
-            <p class="cf-error" role="alert"></p>
+            <!-- 2. メールアドレス -->
+            <div class="cf-field">
+              <label class="cf-label" for="cf-email">メールアドレス <span class="cf-req">必須</span></label>
+              <input id="cf-email" name="email" type="email" autocomplete="email" inputmode="email" placeholder="例：example@mail.com">
+              <p class="cf-error" role="alert"></p>
+            </div>
+
+            <!-- 3. 電話番号 -->
+            <div class="cf-field">
+              <label class="cf-label" for="cf-tel">お電話番号 <span class="cf-opt">任意</span></label>
+              <input id="cf-tel" name="tel" type="tel" autocomplete="tel" inputmode="tel" placeholder="例：090-1234-5678">
+              <p class="cf-error" role="alert"></p>
+            </div>
+
+            <!-- 4. どんなご相談ですか？ -->
+            <fieldset class="cf-field">
+              <legend class="cf-label">どんなご相談ですか？ <span class="cf-opt">任意</span></legend>
+              <div class="cf-choices">
+                <label class="cf-choice"><input type="radio" name="category" value="オリジナルの便利ツールを作りたい"><span>オリジナルの便利ツールを作りたい</span></label>
+                <label class="cf-choice"><input type="radio" name="category" value="ホームページをつくりたい"><span>ホームページをつくりたい</span></label>
+                <label class="cf-choice"><input type="radio" name="category" value="今のホームページをなおしたい・更新したい"><span>今のホームページをなおしたい・更新したい</span></label>
+                <label class="cf-choice"><input type="radio" name="category" value="SNS運用・発信のサポート"><span>SNS運用・発信のサポート</span></label>
+                <label class="cf-choice"><input type="radio" name="category" value="まだ決まっていない／相談して決めたい"><span>まだ決まっていない／相談して決めたい</span></label>
+                <label class="cf-choice"><input type="radio" name="category" value="その他"><span>その他</span></label>
+              </div>
+              <p class="cf-error" role="alert"></p>
+            </fieldset>
+
+            <!-- 5. 解決したい「めんどくさい」 -->
+            <div class="cf-field">
+              <label class="cf-label" for="cf-trouble">どんな「めんどくさい」を解決したいですか？ <span class="cf-opt">任意</span></label>
+              <span class="cf-hint">毎月の手作業、計算、更新の手間など。思いつくままで大丈夫です。</span>
+              <textarea id="cf-trouble" name="trouble" placeholder="例：毎月のシフト作りに時間がかかっている／予約の管理を紙でやっていて大変"></textarea>
+              <p class="cf-error" role="alert"></p>
+            </div>
+
+            <!-- 6. ご予算の目安 -->
+            <fieldset class="cf-field">
+              <legend class="cf-label">ご予算の目安 <span class="cf-opt">任意</span></legend>
+              <div class="cf-choices">
+                <label class="cf-choice"><input type="radio" name="budget" value="〜1万円"><span>〜1万円</span></label>
+                <label class="cf-choice"><input type="radio" name="budget" value="1〜3万円"><span>1〜3万円</span></label>
+                <label class="cf-choice"><input type="radio" name="budget" value="3〜5万円"><span>3〜5万円</span></label>
+                <label class="cf-choice"><input type="radio" name="budget" value="5〜10万円"><span>5〜10万円</span></label>
+                <label class="cf-choice"><input type="radio" name="budget" value="10万円以上"><span>10万円以上</span></label>
+                <label class="cf-choice"><input type="radio" name="budget" value="わからない／相談したい"><span>わからない／相談したい</span></label>
+              </div>
+              <p class="cf-error" role="alert"></p>
+            </fieldset>
+
+            <!-- 7. 実績掲載キャンペーン（※選択肢は実フォーム確認待ちの仮文言） -->
+            <fieldset class="cf-field">
+              <legend class="cf-label">実績掲載キャンペーン（特別価格）を希望しますか？ <span class="cf-opt">任意</span></legend>
+              <span class="cf-hint">制作したものを「制作実績」として掲載させていただく代わりに、特別価格でご提供するキャンペーンです。</span>
+              <div class="cf-choices cf-choices--1">
+                <label class="cf-choice"><input type="radio" name="campaign" value="希望する（実績掲載OKで特別価格）"><span>希望する（実績として掲載OKで特別価格）</span></label>
+                <label class="cf-choice"><input type="radio" name="campaign" value="希望しない"><span>希望しない</span></label>
+                <label class="cf-choice"><input type="radio" name="campaign" value="内容を聞いてから決めたい"><span>内容を聞いてから決めたい</span></label>
+              </div>
+              <p class="cf-error" role="alert"></p>
+            </fieldset>
+
+            <!-- 8. ご相談内容・ご要望 -->
+            <div class="cf-field">
+              <label class="cf-label" for="cf-message">ご相談内容・ご要望 <span class="cf-opt">任意</span></label>
+              <textarea id="cf-message" name="message" placeholder="ご相談内容やご要望、気になっていることなど、自由にご記入ください。"></textarea>
+              <p class="cf-error" role="alert"></p>
+            </div>
+
+            <div id="cf-status" class="cf-statusbox" hidden></div>
+            <button type="submit" class="btn btn--primary cf-submit" id="cf-next-btn">入力内容を確認する</button>
+            <p class="cf-privacy">送信をもって <a href="/privacy.html">プライバシーポリシー</a> に同意いただいたものとします。いただいた情報は、ご連絡・お見積りのためだけに使用します。</p>
+
+            <!-- スパム対策（画面には表示されません） -->
+            <div class="cf-hp" aria-hidden="true"><label>会社名（入力不要）<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
           </div>
 
-          <!-- 6. ご予算の目安 -->
-          <fieldset class="cf-field">
-            <legend class="cf-label">ご予算の目安 <span class="cf-opt">任意</span></legend>
-            <div class="cf-choices">
-              <label class="cf-choice"><input type="radio" name="budget" value="〜1万円"><span>〜1万円</span></label>
-              <label class="cf-choice"><input type="radio" name="budget" value="1〜3万円"><span>1〜3万円</span></label>
-              <label class="cf-choice"><input type="radio" name="budget" value="3〜5万円"><span>3〜5万円</span></label>
-              <label class="cf-choice"><input type="radio" name="budget" value="5〜10万円"><span>5〜10万円</span></label>
-              <label class="cf-choice"><input type="radio" name="budget" value="10万円以上"><span>10万円以上</span></label>
-              <label class="cf-choice"><input type="radio" name="budget" value="わからない／相談したい"><span>わからない／相談したい</span></label>
+          <!-- STEP2：内容確認 -->
+          <div id="cf-panel-confirm" class="cf-confirm" hidden>
+            <h2 class="cf-confirm__title" tabindex="-1">お問い合わせ内容の確認</h2>
+            <p class="cf-confirm__lead">入力内容をご確認ください。お間違いがなければ、この内容で送信してください。</p>
+            <dl class="cf-confirm__card" id="cf-confirm-list"></dl>
+            <div id="cf-confirm-status" class="cf-statusbox" hidden></div>
+            <div class="cf-confirm__actions">
+              <button type="submit" class="btn btn--primary cf-submit" id="cf-send-btn">この内容で送信する</button>
+              <button type="button" class="btn btn--outline cf-confirm__back" id="cf-back-btn">入力内容を修正する</button>
             </div>
-            <p class="cf-error" role="alert"></p>
-          </fieldset>
-
-          <!-- 7. 実績掲載キャンペーン（※選択肢は実フォーム確認待ちの仮文言） -->
-          <fieldset class="cf-field">
-            <legend class="cf-label">実績掲載キャンペーン（特別価格）を希望しますか？ <span class="cf-opt">任意</span></legend>
-            <span class="cf-hint">制作したものを「制作実績」として掲載させていただく代わりに、特別価格でご提供するキャンペーンです。</span>
-            <div class="cf-choices cf-choices--1">
-              <label class="cf-choice"><input type="radio" name="campaign" value="希望する（実績掲載OKで特別価格）"><span>希望する（実績として掲載OKで特別価格）</span></label>
-              <label class="cf-choice"><input type="radio" name="campaign" value="希望しない"><span>希望しない</span></label>
-              <label class="cf-choice"><input type="radio" name="campaign" value="内容を聞いてから決めたい"><span>内容を聞いてから決めたい</span></label>
-            </div>
-            <p class="cf-error" role="alert"></p>
-          </fieldset>
-
-          <!-- 8. ご相談内容・ご要望 -->
-          <div class="cf-field">
-            <label class="cf-label" for="cf-message">ご相談内容・ご要望 <span class="cf-opt">任意</span></label>
-            <textarea id="cf-message" name="message" placeholder="ご相談内容やご要望、気になっていることなど、自由にご記入ください。"></textarea>
-            <p class="cf-error" role="alert"></p>
           </div>
-
-          <div id="cf-status" class="cf-statusbox" hidden></div>
-          <button type="submit" class="btn btn--primary cf-submit">相談内容を送信する</button>
-          <p class="cf-privacy">送信をもって <a href="/privacy.html">プライバシーポリシー</a> に同意いただいたものとします。いただいた情報は、ご連絡・お見積りのためだけに使用します。</p>
-
-          <!-- スパム対策（画面には表示されません） -->
-          <div class="cf-hp" aria-hidden="true"><label>会社名（入力不要）<input type="text" name="company" tabindex="-1" autocomplete="off"></label></div>
         </form>
 
         <!-- 送信完了 -->
