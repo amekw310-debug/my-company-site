@@ -14,6 +14,7 @@ thumbnail: /images/room/hero.webp
 thumbnailAlt: パソコンで在庫管理の作業をしているイメージ
 author: 田村
 relatedArticles:
+  - handmade-sales-management
   - business-efficiency-tool
   - custom-tool-app
 status: published
