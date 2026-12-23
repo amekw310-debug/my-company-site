@@ -45,7 +45,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="images/thumb-kseq.webp" type="image/webp">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;500&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="main.css?v=123">
+  <link rel="stylesheet" href="main.css?v=124">
 
   <!-- 構造化データ -->
   <script type="application/ld+json">
@@ -775,6 +775,45 @@
     </div>
   </section>
 
+  <!-- ========== NEWS（お知らせ・抜粋） ========== -->
+  <section class="section" id="news-preview" style="padding-top:64px; padding-bottom:64px;">
+    <div class="container">
+      <div class="section-header reveal">
+        <p class="section-label">NEWS</p>
+        <h2 class="section-title">お知らせ</h2>
+      </div>
+      <div class="news-list" style="margin-top:32px; max-width:720px; margin-left:auto; margin-right:auto;">
+        <article class="news-item">
+          <div class="news-item__meta">
+            <time class="news-item__date" datetime="2026-12-23">2026.12.23</time>
+            <span class="news-item__cat">サイト更新</span>
+            <span class="news-item__tag news-badge-new">NEW</span>
+          </div>
+          <a href="/news/concept-renewal.html" class="news-item__title">ホームページをリニューアルしました</a>
+        </article>
+        <article class="news-item">
+          <div class="news-item__meta">
+            <time class="news-item__date" datetime="2026-12-23">2026.12.23</time>
+            <span class="news-item__cat">料金</span>
+            <span class="news-item__tag news-badge-new">NEW</span>
+          </div>
+          <a href="/news/pricing-update-2026.html" class="news-item__title">サービス内容・料金体系を見直しました</a>
+        </article>
+        <article class="news-item">
+          <div class="news-item__meta">
+            <time class="news-item__date" datetime="2026-12-23">2026.12.23</time>
+            <span class="news-item__cat">無料ツール</span>
+            <span class="news-item__tag news-badge-new">NEW</span>
+          </div>
+          <a href="/news/free-tools.html" class="news-item__title">無料で使える便利ツールを公開しています</a>
+        </article>
+      </div>
+      <div class="section__detail-link">
+        <a href="/news.html" class="cta-primary">お知らせ一覧を見る</a>
+      </div>
+    </div>
+  </section>
+
 </main>
 
 <!-- ========== フッター ========== -->
@@ -847,6 +886,15 @@
   });
   pageTop.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+  });
+
+  // 公開から14日以内の記事のみNEWバッジを表示（日付に応じて自動判定）
+  document.querySelectorAll('.news-item').forEach(item => {
+    const time = item.querySelector('time');
+    const badge = item.querySelector('.news-badge-new');
+    if (!time || !badge) return;
+    const days = (Date.now() - new Date(time.getAttribute('datetime'))) / 86400000;
+    if (days > 14) badge.style.display = 'none';
   });
 
   // スムーズスクロール（アンカーリンク）

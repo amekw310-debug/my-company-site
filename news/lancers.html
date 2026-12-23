@@ -12,7 +12,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;500&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="../main.css?v=110">
+  <link rel="stylesheet" href="../main.css?v=124">
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
@@ -120,7 +120,7 @@
   window.addEventListener('scroll',()=>pt.classList.toggle('visible',window.scrollY>400));
   pt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
   const t=document.querySelector('time'),b=document.querySelector('.news-badge-new');
-  if(t&&b&&(Date.now()-new Date(t.getAttribute('datetime')))/86400000>7)b.style.display='none';
+  if(t&&b&&(Date.now()-new Date(t.getAttribute('datetime')))/86400000>14)b.style.display='none';
 </script>
 </body>
 </html>
