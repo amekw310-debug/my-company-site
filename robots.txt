@@ -2,5 +2,25 @@ User-agent: *
 Allow: /
 Disallow: /index-aweb-works.html
 
+# ===== 生成AI検索・クローラー方針 =====
+# 検索エンジン（Googlebot・bingbot）と、生成AIの「検索・引用・参照」目的のクローラー
+# （OAI-SearchBot・ChatGPT-User・Claude-SearchBot・Claude-User・PerplexityBot 等）は、
+# 上記 "User-agent: *" の Allow により許可されています（個別の追加設定は不要）。
+#
+# 一方、AIモデルの「学習データ収集」のみを目的とするクローラーは、以下で個別に拒否します。
+# （検索・引用用の別クローラーには影響しません。各社は学習用と検索用を別のUser-Agentで提供しています）
+
+# OpenAI：学習データ収集用（検索用の OAI-SearchBot とは別。ChatGPT-User も別で、上記Allowのまま）
+User-agent: GPTBot
+Disallow: /
+
+# Anthropic：学習データ収集用（検索用の Claude-SearchBot／Claude-User とは別で、上記Allowのまま）
+User-agent: ClaudeBot
+Disallow: /
+
+# Meta：AI学習・インデックス用
+User-agent: meta-externalagent
+Disallow: /
+
 Sitemap: https://a-webworks.jp/sitemap.xml
 Sitemap: https://a-webworks.jp/tamura/sitemap.xml
