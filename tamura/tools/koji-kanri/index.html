@@ -3,9 +3,16 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="工事ごとの売上・原価・利益を簡単に管理する業務アプリ">
+  <meta name="description" content="工事ごとの売上・原価・利益を簡単に管理する業務アプリ。一人親方・小さな工務店向け。登録不要・無料で使える自主制作の体験ツールです。">
   <meta name="color-scheme" content="light">
-  <title>かんたん工事管理</title>
+  <title>かんたん工事管理｜田村の部屋</title>
+  <link rel="canonical" href="https://a-webworks.jp/tamura/tools/koji-kanri/">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="かんたん工事管理｜田村の部屋">
+  <meta property="og:description" content="工事ごとの売上・原価・利益をまとめて管理。粗利や原価超過・未入金もひと目で。一人親方・小さな工務店向け。">
+  <meta property="og:url" content="https://a-webworks.jp/tamura/tools/koji-kanri/">
+  <meta property="og:image" content="https://a-webworks.jp/images/usecase/koji.webp">
+  <meta property="og:site_name" content="田村の部屋">
   <meta name="claude:search" content="工事ごとの売上・原価・利益を管理する建設業向けの業務アプリ。工事案件・経費・請求入金・顧客を登録し、粗利益や原価超過・未入金をダッシュボードで確認できる。一人親方や小規模工務店向けの原価管理ツール。データは端末内に保存。">
   <link rel="stylesheet" href="css/style.css">
 </head>
@@ -13,7 +20,7 @@
   <!-- 起動選択オーバーレイ（初回） -->
   <div id="startup-overlay" class="overlay hidden" role="dialog" aria-modal="true" aria-label="はじめ方の選択">
     <div class="startup-card">
-      <h1 class="startup-logo">かんたん工事管理</h1>
+      <p class="startup-logo">かんたん工事管理</p>
       <p class="startup-sub">工事ごとの売上・原価・利益を、もっと簡単に。</p>
       <p class="startup-desc">ご利用方法を選んでください。あとから設定画面でいつでも変更できます。</p>
       <div class="startup-actions">
@@ -94,5 +101,22 @@
   <script src="js/expenses.js"></script>
   <script src="js/payments.js"></script>
   <script src="js/reports.js"></script>
+  <section class="awebworks-tool-cta" aria-label="オリジナル便利ツール制作のご案内">
+    <p class="awebworks-tool-cta__ttl">自分専用のツールが欲しい方へ</p>
+    <p class="awebworks-tool-cta__txt">「このツールを自分の現場のルールに合わせて変更したい」「こんな機能があったら便利なのに」といった、小さなご相談も歓迎しています。A@Web Worksでは、必要な機能に絞ったオリジナル便利ツール制作を承っています。</p>
+    <div class="awebworks-tool-cta__btns">
+      <a href="https://a-webworks.jp/services/tool-development/" class="awebworks-tool-cta__btn awebworks-tool-cta__btn--primary">オリジナル便利ツール制作を見る</a>
+      <a href="https://a-webworks.jp/contact.html" class="awebworks-tool-cta__btn awebworks-tool-cta__btn--outline">こんなツール作れる？と相談する</a>
+    </div>
+  </section>
+  <style>
+  .awebworks-tool-cta{max-width:640px;margin:40px auto 24px;padding:20px 22px;background:#FFE8EF;border-radius:20px;font-family:'Noto Sans JP',system-ui,sans-serif;text-align:center}
+  .awebworks-tool-cta__ttl{margin:0 0 8px;font-size:15px;font-weight:700;color:#2D2A30}
+  .awebworks-tool-cta__txt{margin:0 0 14px;font-size:13px;line-height:1.8;color:#2D2A30}
+  .awebworks-tool-cta__btns{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+  .awebworks-tool-cta__btn{display:inline-block;padding:10px 18px;border-radius:100px;font-size:13px;font-weight:700;text-decoration:none}
+  .awebworks-tool-cta__btn--primary{background:#FF6F8F;color:#fff}
+  .awebworks-tool-cta__btn--outline{background:#fff;color:#E5547A;border:1.5px solid #E5547A}
+  </style>
 </body>
 </html>

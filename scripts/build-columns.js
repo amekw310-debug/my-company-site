@@ -47,6 +47,10 @@ const catByName = (n) => CATEGORIES.find((c) => c.name === n);
 const STATIC_PAGES = [
   { loc: '/tamura/', changefreq: 'weekly', priority: '0.9' },
   { loc: '/tamura/column/', changefreq: 'weekly', priority: '0.8' },
+  { loc: '/tamura/tools/kyuyo-fukuro.html', changefreq: 'monthly', priority: '0.7' },
+  { loc: '/tamura/tools/shift-maker.html', changefreq: 'monthly', priority: '0.7' },
+  { loc: '/tamura/tools/wanko-techo.html', changefreq: 'monthly', priority: '0.7' },
+  { loc: '/tamura/tools/koji-kanri/', changefreq: 'monthly', priority: '0.7' },
 ];
 
 /* ------------------------- ユーティリティ ------------------------- */
