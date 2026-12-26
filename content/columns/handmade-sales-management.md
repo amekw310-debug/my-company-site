@@ -10,8 +10,8 @@ tags:
   - 原価計算
 publishedAt: 2026-12-23
 updatedAt: 2026-12-23
-thumbnail: /images/room/handmade-sales.webp
-thumbnailAlt: 電卓とノートでハンドメイドの売上・材料費を計算するイメージ
+thumbnail: /images/room/cheer.webp
+thumbnailAlt: ハンドメイドの売上管理をラクにしようとやる気を出すイメージ
 author: 田村
 relatedArticles:
   - inventory-management-tool
