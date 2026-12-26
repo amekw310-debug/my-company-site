@@ -101,6 +101,16 @@
   <script src="js/expenses.js"></script>
   <script src="js/payments.js"></script>
   <script src="js/reports.js"></script>
+  <section class="awebworks-tool-info" aria-label="かんたん工事管理について">
+    <h2 class="awebworks-tool-info__ttl">かんたん工事管理について</h2>
+    <p class="awebworks-tool-info__lead">工事ごとの売上・原価・利益をまとめて管理する業務アプリです。一人親方や小さな工務店で、工事ごとの収支を把握したい方に向いています。</p>
+    <dl class="awebworks-tool-info__dl">
+      <div><dt>主な機能</dt><dd>工事案件・経費・請求入金・顧客を登録し、粗利益や原価超過・未入金をダッシュボードで確認できます。</dd></div>
+      <div><dt>使い方</dt><dd>デモデータで試すか、新規データで始めるかを選んでご利用いただけます。</dd></div>
+      <div><dt>データの保存方法</dt><dd>お使いのブラウザ内のデータベース（IndexedDB・端末内）に保存されます。他の端末やブラウザとは共有されません。</dd></div>
+      <div><dt>利用上の注意</dt><dd>無料の体験ツールのサンプルです。正式な会計・原価管理システムの代替を目的としたものではありません。</dd></div>
+    </dl>
+  </section>
   <section class="awebworks-tool-cta" aria-label="オリジナル便利ツール制作のご案内">
     <p class="awebworks-tool-cta__ttl">自分専用のツールが欲しい方へ</p>
     <p class="awebworks-tool-cta__txt">「このツールを自分の現場のルールに合わせて変更したい」「こんな機能があったら便利なのに」といった、小さなご相談も歓迎しています。A@Web Worksでは、必要な機能に絞ったオリジナル便利ツール制作を承っています。</p>
@@ -110,6 +120,14 @@
     </div>
   </section>
   <style>
+  .awebworks-tool-info{max-width:640px;margin:40px auto 0;padding:22px 24px;background:#fff;border:1px solid rgba(74,74,74,.12);border-radius:20px;font-family:'Noto Sans JP',system-ui,sans-serif}
+  .awebworks-tool-info__ttl{margin:0 0 10px;font-size:16px;font-weight:700;color:#2D2A30;text-align:center}
+  .awebworks-tool-info__lead{margin:0 0 16px;font-size:13px;line-height:1.8;color:#2D2A30;text-align:center}
+  .awebworks-tool-info__dl{margin:0;display:grid;gap:12px}
+  .awebworks-tool-info__dl>div{border-top:1px solid rgba(74,74,74,.08);padding-top:12px}
+  .awebworks-tool-info__dl>div:first-child{border-top:0;padding-top:0}
+  .awebworks-tool-info__dl dt{margin:0 0 4px;font-size:12px;font-weight:700;color:#E5547A}
+  .awebworks-tool-info__dl dd{margin:0;font-size:13px;line-height:1.8;color:#2D2A30}
   .awebworks-tool-cta{max-width:640px;margin:40px auto 24px;padding:20px 22px;background:#FFE8EF;border-radius:20px;font-family:'Noto Sans JP',system-ui,sans-serif;text-align:center}
   .awebworks-tool-cta__ttl{margin:0 0 8px;font-size:15px;font-weight:700;color:#2D2A30}
   .awebworks-tool-cta__txt{margin:0 0 14px;font-size:13px;line-height:1.8;color:#2D2A30}
