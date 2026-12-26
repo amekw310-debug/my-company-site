@@ -2220,6 +2220,16 @@ go(routeFromHash(), false);
 setStatus(lsGet() ? "読み込み中…" : "読み込み中…");
 </script>
 
+<section class="awebworks-tool-info" aria-label="給与振り分けツールについて">
+  <h2 class="awebworks-tool-info__ttl">給与振り分けツールについて</h2>
+  <p class="awebworks-tool-info__lead">手取り額を入れるだけで、固定費や項目ごとに自動で振り分ける家計管理ツールです。毎月の家計の振り分け計算が面倒な方や、固定費ごとの使った分・残りを把握したい方に向いています。</p>
+  <dl class="awebworks-tool-info__dl">
+    <div><dt>主な機能</dt><dd>手取り額と分類ごとの金額を入力すると、割合と金額、使った分と残りを自動計算。分類は自由に追加できます。デビット払い分を差し引いた、袋に入れる現金の金額や、ATMでの引き出し額も確認できます。</dd></div>
+    <div><dt>使い方</dt><dd>分類（固定費の項目）と金額を入力するだけです。登録不要で、すぐにお試しいただけます。</dd></div>
+    <div><dt>データの保存方法</dt><dd>お使いのブラウザのlocalStorage（端末内）に保存されます。外部のサーバーには送信されません。他の端末やブラウザを使うと、保存内容は引き継がれません。</dd></div>
+    <div><dt>利用上の注意</dt><dd>無料の体験ツールのサンプルです。ブラウザの履歴・キャッシュを削除すると、保存内容が消える場合があります。</dd></div>
+  </dl>
+</section>
 <section class="awebworks-tool-cta" aria-label="オリジナル便利ツール制作のご案内">
   <p class="awebworks-tool-cta__ttl">自分専用のツールが欲しい方へ</p>
   <p class="awebworks-tool-cta__txt">「このツールを自分の使い方に合わせて変更したい」「こんな機能があったら便利なのに」といった、小さなご相談も歓迎しています。A@Web Worksでは、必要な機能に絞ったオリジナル便利ツール制作を承っています。</p>
@@ -2229,6 +2239,14 @@ setStatus(lsGet() ? "読み込み中…" : "読み込み中…");
   </div>
 </section>
 <style>
+.awebworks-tool-info{max-width:640px;margin:40px auto 0;padding:22px 24px;background:#fff;border:1px solid rgba(74,74,74,.12);border-radius:20px;font-family:'Noto Sans JP',system-ui,sans-serif}
+.awebworks-tool-info__ttl{margin:0 0 10px;font-size:16px;font-weight:700;color:#2D2A30;text-align:center}
+.awebworks-tool-info__lead{margin:0 0 16px;font-size:13px;line-height:1.8;color:#2D2A30;text-align:center}
+.awebworks-tool-info__dl{margin:0;display:grid;gap:12px}
+.awebworks-tool-info__dl>div{border-top:1px solid rgba(74,74,74,.08);padding-top:12px}
+.awebworks-tool-info__dl>div:first-child{border-top:0;padding-top:0}
+.awebworks-tool-info__dl dt{margin:0 0 4px;font-size:12px;font-weight:700;color:#E5547A}
+.awebworks-tool-info__dl dd{margin:0;font-size:13px;line-height:1.8;color:#2D2A30}
 .awebworks-tool-cta{max-width:640px;margin:40px auto 24px;padding:20px 22px;background:#FFE8EF;border-radius:20px;font-family:'Noto Sans JP',system-ui,sans-serif;text-align:center}
 .awebworks-tool-cta__ttl{margin:0 0 8px;font-size:15px;font-weight:700;color:#2D2A30}
 .awebworks-tool-cta__txt{margin:0 0 14px;font-size:13px;line-height:1.8;color:#2D2A30}
