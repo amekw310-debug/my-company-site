@@ -15,7 +15,9 @@
    - 対象：`tamura/index.html`、`tamura/tools/`（体験ツール）、`tamura/column/`（コラム・生成物）。
    - デザイン：**`room.css` + `column.css`**（セージ／ピンクベージュ／アイボリーの親しみブランド）。
 
-- アクセス解析：Google Analytics（G-PWDC3SLBV3）を全ページに設置。
+- アクセス解析：Google Analytics（G-PWDC3SLBV3）を全ページに設置。GA4イベント：`tool_start`・`tool_complete`・`service_click`・`consultation_click`・`form_confirm`・`generate_lead`（2026-12のGA4計測環境整備PRで導入）。
+  - **注意（GA4イベントの読み方）**：お問い合わせフォームは1つの`<form>`でSTEP1「確認する」とSTEP2「送信する」の両方がネイティブなsubmitイベントを発生させるため、GA4拡張計測の `form_submit` は1件の問い合わせにつき**2回**カウントされる。**実際に成立した問い合わせ件数は、Apps Scriptからの成功応答を確認した場合のみ発火する `generate_lead` を基準にすること。** `form_submit` を問い合わせ件数として読まない・報告しない。
+  - 個人情報・入力内容（氏名・金額・ペット情報・工事情報など）はGA4へ送信しない。送信して良いのは固定のID・ページパス・リンク先URLなど非個人情報のみ。
 - 公開：`.github/workflows/deploy.yml` がリポジトリ全体を配信。
 
 ### 最重要方針：本体と「田村の部屋」を混ぜない

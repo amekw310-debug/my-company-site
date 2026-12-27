@@ -14,6 +14,29 @@
   <meta property="og:image" content="https://a-webworks.jp/images/usecase/koji.webp">
   <meta property="og:site_name" content="田村の部屋">
   <meta name="claude:search" content="工事ごとの売上・原価・利益を管理する建設業向けの業務アプリ。工事案件・経費・請求入金・顧客を登録し、粗利益や原価超過・未入金をダッシュボードで確認できる。一人親方や小規模工務店向けの原価管理ツール。データは端末内に保存。">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-PWDC3SLBV3"></script>
+  <script>
+  window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PWDC3SLBV3');
+  (function(){
+    var started=false;
+    function onInteract(e){
+      if(started)return;
+      if(e.target&&e.target.closest&&e.target.closest('.awebworks-tool-info,.awebworks-tool-cta'))return;
+      started=true;
+      gtag('event','tool_start',{tool_id:'koji-kanri'});
+      document.removeEventListener('click',onInteract,true);
+      document.removeEventListener('input',onInteract,true);
+    }
+    document.addEventListener('click',onInteract,true);
+    document.addEventListener('input',onInteract,true);
+    document.addEventListener('click',function(e){
+      var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+      var href=a.getAttribute('href')||'';
+      if(/^(https:\/\/a-webworks\.jp)?\/services\//.test(href)){gtag('event','service_click',{source_page:location.pathname,link_url:href});}
+      else if(/^(https:\/\/a-webworks\.jp)?\/contact\.html/.test(href)){gtag('event','consultation_click',{source_page:location.pathname,link_url:href});}
+    });
+  })();
+  </script>
   <link rel="stylesheet" href="css/style.css">
 </head>
 <body>

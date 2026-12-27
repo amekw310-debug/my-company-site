@@ -210,6 +210,7 @@
     updateStepsUI();
     scrollToSteps();
     focusNoScroll(confirmTitle);
+    if (typeof gtag === 'function') gtag('event', 'form_confirm');
   }
 
   function goToInput() {
@@ -233,7 +234,8 @@
       doneBox.focus();
       doneBox.scrollIntoView({ behavior: 'smooth', block: 'start' });
     }
-    // GA4：問い合わせ完了イベントは現時点で未設置のため発火なし（導入時はここで最終送信成功時のみ発火する）
+    // GA4：Apps Scriptから正常な成功応答（res.ok）を確認した場合のみ、ここで1回だけ発火する
+    if (typeof gtag === 'function') gtag('event', 'generate_lead');
   }
 
   if (backBtn) {

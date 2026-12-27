@@ -104,5 +104,14 @@
 t.addEventListener('click',function(){var o=t.getAttribute('aria-expanded')==='true';t.setAttribute('aria-expanded',String(!o));t.setAttribute('aria-label',o?'メニューを開く':'メニューを閉じる');n.classList.toggle('open',!o);});
 n.querySelectorAll('a').forEach(function(a){a.addEventListener('click',function(){t.setAttribute('aria-expanded','false');t.setAttribute('aria-label','メニューを開く');n.classList.remove('open');});});
 })();
+(function(){
+  if(typeof gtag!=='function')return;
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var href=a.getAttribute('href')||'';
+    if(/^(https:\/\/a-webworks\.jp)?\/services\//.test(href)){gtag('event','service_click',{source_page:location.pathname,link_url:href});}
+    else if(/^(https:\/\/a-webworks\.jp)?\/contact\.html/.test(href)){gtag('event','consultation_click',{source_page:location.pathname,link_url:href});}
+  });
+})();
 </script>
 </body></html>
