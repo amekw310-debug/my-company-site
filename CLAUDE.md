@@ -89,6 +89,7 @@ thumbnail / thumbnailAlt / author / relatedArticles / status / （本文は --- 
 - **本番公開（mainへのマージ）や大規模削除の前には、必ず運営者に確認を取る。**
 - 大きな変更の前には**バックアップブランチ**を作成する（例：`backup/<topic>-<date>`）。Git履歴は破壊しない（単純な過去コミットへの reset 禁止）。
 - デプロイが一時失敗することがある（特に最終 `deploy-pages` ステップのAPI一時エラー）。その場合は Actions の `deploy.yml` を `workflow_dispatch` で再実行する（`rerun` は成果物が重複し失敗するため避ける）。
+- **今後の改善方針（2026-12追加）**：SEO・GEO・AEO・LLMO・E-E-A-T・CROの基盤整備は2026-12時点でいったん完了とし、現状を維持する。今後の追加改善は、根拠のない推測や大幅なデザイン変更の繰り返しではなく、**GA4・Search Consoleの実データ（計測イベント・検索パフォーマンス等）に基づいて**必要な範囲で行う。新しいコラム・サービスページを追加する際は、上記で整備済みのSEO/GEO/AEO/LLMO/E-E-A-T/CRO運用ルール（本ファイル内の各節）を必ず適用する。
 
 詳しいコラム運用手順は `COLUMN_GUIDE.md` を参照。
 
