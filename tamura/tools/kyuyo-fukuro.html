@@ -1,4 +1,28 @@
-<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name="color-scheme" content="light"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>給与振り分けツール（給与の袋分け）｜田村の部屋</title><meta name="description" content="手取り額を入れるだけで、固定費や項目ごとに自動で振り分ける給与振り分けツールです。登録不要・無料で使える自主制作の体験ツール。データは端末内にのみ保存されます。"><link rel="canonical" href="https://a-webworks.jp/tamura/tools/kyuyo-fukuro.html"><meta property="og:type" content="website"><meta property="og:title" content="給与振り分けツール（給与の袋分け）｜田村の部屋"><meta property="og:description" content="手取り額を入れるだけで、固定費や項目ごとに自動で振り分ける給与振り分けツールです。登録不要・無料で使えます。"><meta property="og:url" content="https://a-webworks.jp/tamura/tools/kyuyo-fukuro.html"><meta property="og:image" content="https://a-webworks.jp/images/usecase/fukuro.webp"><meta property="og:site_name" content="田村の部屋"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<!doctype html><html data-theme="light"><head><meta charset=utf8><meta name="color-scheme" content="light"><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><title>給与振り分けツール（給与の袋分け）｜田村の部屋</title><meta name="description" content="手取り額を入れるだけで、固定費や項目ごとに自動で振り分ける給与振り分けツールです。登録不要・無料で使える自主制作の体験ツール。データは端末内にのみ保存されます。"><link rel="canonical" href="https://a-webworks.jp/tamura/tools/kyuyo-fukuro.html"><meta property="og:type" content="website"><meta property="og:title" content="給与振り分けツール（給与の袋分け）｜田村の部屋"><meta property="og:description" content="手取り額を入れるだけで、固定費や項目ごとに自動で振り分ける給与振り分けツールです。登録不要・無料で使えます。"><meta property="og:url" content="https://a-webworks.jp/tamura/tools/kyuyo-fukuro.html"><meta property="og:image" content="https://a-webworks.jp/images/usecase/fukuro.webp"><meta property="og:site_name" content="田村の部屋">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PWDC3SLBV3"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PWDC3SLBV3');
+(function(){
+  var started=false;
+  function onInteract(e){
+    if(started)return;
+    if(e.target&&e.target.closest&&e.target.closest('.awebworks-tool-info,.awebworks-tool-cta'))return;
+    started=true;
+    gtag('event','tool_start',{tool_id:'kyuyo-fukuro'});
+    document.removeEventListener('click',onInteract,true);
+    document.removeEventListener('input',onInteract,true);
+  }
+  document.addEventListener('click',onInteract,true);
+  document.addEventListener('input',onInteract,true);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var href=a.getAttribute('href')||'';
+    if(/^(https:\/\/a-webworks\.jp)?\/services\//.test(href)){gtag('event','service_click',{source_page:location.pathname,link_url:href});}
+    else if(/^(https:\/\/a-webworks\.jp)?\/contact\.html/.test(href)){gtag('event','consultation_click',{source_page:location.pathname,link_url:href});}
+  });
+})();
+</script>
+<style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <meta name="claude:search" content="手取りの給与を固定費の分類ごとに袋分けする家計ツール。分類と金額を入れると、仕分けの内訳に割合と金額、使った分と残りが出ます。分類は自分で自由に追加できます。振り分け前にデビットで払った分を差し引いて袋に入れる現金を計算し、ATMの引き出し額と口座に残る金額も確認できます。手帳風のやわらかい配色の家計簿・予算管理アプリです。">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -1689,6 +1713,7 @@ $("s3Confirm").addEventListener("click", () => {
   delete state.gone.rec[m];
   spEdit[m] = false; persist(); renderSplit(); window.scrollTo({ top: 0 });
   toast(`${monthLabel(m)}の振り分けを確定しました`);
+  if (typeof gtag === "function") gtag("event", "tool_complete", { tool_id: "kyuyo-fukuro" });
 });
 $("scrSplit").addEventListener("click", e => {
   const sm = e.target.closest("[data-sm]"); if (sm) { spM = shiftMonth(spM, Number(sm.dataset.sm)); step = 1; renderSplit(); return; }

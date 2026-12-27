@@ -13,6 +13,29 @@
 <meta property="og:url" content="https://a-webworks.jp/tamura/tools/shift-maker.html">
 <meta property="og:image" content="https://a-webworks.jp/images/usecase/shift.webp">
 <meta property="og:site_name" content="田村の部屋">
+<script async src="https://www.googletagmanager.com/gtag/js?id=G-PWDC3SLBV3"></script>
+<script>
+window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments);}gtag('js',new Date());gtag('config','G-PWDC3SLBV3');
+(function(){
+  var started=false;
+  function onInteract(e){
+    if(started)return;
+    if(e.target&&e.target.closest&&e.target.closest('.awebworks-tool-info,.awebworks-tool-cta'))return;
+    started=true;
+    gtag('event','tool_start',{tool_id:'shift-maker'});
+    document.removeEventListener('click',onInteract,true);
+    document.removeEventListener('input',onInteract,true);
+  }
+  document.addEventListener('click',onInteract,true);
+  document.addEventListener('input',onInteract,true);
+  document.addEventListener('click',function(e){
+    var a=e.target.closest&&e.target.closest('a[href]');if(!a)return;
+    var href=a.getAttribute('href')||'';
+    if(/^(https:\/\/a-webworks\.jp)?\/services\//.test(href)){gtag('event','service_click',{source_page:location.pathname,link_url:href});}
+    else if(/^(https:\/\/a-webworks\.jp)?\/contact\.html/.test(href)){gtag('event','consultation_click',{source_page:location.pathname,link_url:href});}
+  });
+})();
+</script>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=M+PLUS+Rounded+1c:wght@400;500;700;800&family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet">
 <style>
@@ -927,7 +950,7 @@ document.addEventListener('click',ev=>{
  case 'gup':{const list=S.emps.filter(e=>mo.reqs[e.id]).sort((x,y)=>mo.reqs[x.id].at-mo.reqs[y.id].at);const i=list.findIndex(e=>e.id===t.dataset.e);if(i>0){const A=mo.reqs[list[i].id],B=mo.reqs[list[i-1].id];[A.at,B.at]=[B.at,A.at];save();vReq()}break}
  case 'gclr':{if(!t.dataset.sure){t.dataset.sure=1;t.textContent='本当に消す';setTimeout(()=>{t.dataset.sure='';t.textContent='消す'},3000);break}delete mo.reqs[t.dataset.e];save();vReq();break}
  case 'gotoplan':S.tab='plan';save();render();scrollTo(0,0);break;
- case 'auto':{if(!S.emps.length){toast('先に従業員を登録してください');break}snap();autoAssign();sel=null;save();vPlan();const ck=check();toast(ck.shortN?`振り分けました。${ck.shortN}人分が不足しています`:'振り分けました。すべての枠が埋まりました');break}
+ case 'auto':{if(!S.emps.length){toast('先に従業員を登録してください');break}snap();autoAssign();sel=null;save();vPlan();const ck=check();toast(ck.shortN?`振り分けました。${ck.shortN}人分が不足しています`:'振り分けました。すべての枠が埋まりました');if(typeof gtag==='function')gtag('event','tool_complete',{tool_id:'shift-maker'});break}
  case 'reseed':snap();mo.seed=(mo.seed||1)+1;autoAssign();save();vPlan();toast('抽選をやり直しました');break;
  case 'undo':if(hist.length){mo.plan=JSON.parse(hist.pop());sel=null;save();vPlan();toast('元に戻しました')}break;
  case 'view':S.view=t.dataset.v;sel=null;save();vPlan();break;
