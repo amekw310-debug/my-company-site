@@ -33,6 +33,15 @@
 - 復元原本 `index-aweb-works.html`（robotsで noindex・残置）、`main.css`、旧A@Web資産（`values.html`・`reasons.html`・`news*`・`freelance-portfolio/`・`website-practice/`）。
 - 既存キャラクター画像（`images/room/*.webp`）とロゴ（`images/room/logo.webp`）。顔・デザインを変更しない。
 
+## 事業サイトの共通ヘッダー・フッター管理（2026-12追加）
+A@Web Works事業サイト（ルート直下の全ページ）は、以前は各HTMLファイルがヘッダー・フッターを個別にコピーして持っており、単一の管理の仕組みが存在しなかった。これが原因で、TOPページ（`index.html`）のナビゲーションだけが新しいブランド構成に更新され、他の全ページ（`about.html`・`pricing.html`等）は旧ナビゲーションのまま取り残されるという表記の不一致が起きていた（2026-12のヘッダー・フッター統一対応で修正）。
+
+- **唯一の正（single source of truth）は `scripts/build-shared-parts.js`。** ヘッダー・フッターの項目・順番・デザインを変更したいときは、このファイル内の `HEADER_NAV_ITEMS` / `FOOTER_NAV_ITEMS` / `renderHeader()` / `renderFooter()` を編集し、**`node scripts/build-shared-parts.js` を実行してから commit する**こと。各HTMLファイルの `<!-- SHARED_HEADER:START -->`〜`<!-- SHARED_HEADER:END -->` および `<!-- SHARED_FOOTER:START -->`〜`<!-- SHARED_FOOTER:END -->` の間を**直接手で編集しない**（次回のビルドで上書きされる）。
+- **新しい事業サイトのページを追加するとき**は、`scripts/build-shared-parts.js` の `TARGET_FILES` にそのファイルパスを追加してから同スクリプトを実行する。追加を忘れると、`node scripts/build-shared-parts.js --check` およびCI（`.github/workflows/check-shared-parts.yml`）が「要確認」として検知し、通常のpush/PRで気づける。
+- **対象範囲**：`index.html` と、ルート直下・`news/*.html`・`services/*/index.html` の事業サイトページ。
+- **対象外**（このスクリプトで触らない。それぞれ独立したデザイン・役割を持つため）：`tamura/`（田村の部屋・コラム・無料体験ツール）、自主制作サンプルサイト、`website-practice/`、`index-aweb-works.html`（復元原本）、`reasons.html`（旧資産）、`404.html`。
+- **検証**：`node scripts/build-shared-parts.js --check` は、(1) 各対象ページのヘッダー・フッターが正規版と一致しているか、(2) `TARGET_FILES`にも除外リストにも無い新しいHTMLページが無いか、の両方を確認し、問題があれば exit code 1 で失敗する。このチェックは `.github/workflows/check-shared-parts.yml` としてCIにも組み込まれている（既存の `deploy.yml`・`instagram.yml` は変更していない）。
+
 ## コラム（ブログ）の仕組み ＝ `/tamura/column/`
 - 記事ソース：`content/columns/<slug>.md`（Markdown + フロントマター）
 - ビルド：`node scripts/build-columns.js`
@@ -113,7 +122,7 @@ thumbnail / thumbnailAlt / author / relatedArticles / status / （本文は --- 
 - **提供していないサービスを掲載しない**：料金・サービス内容は必ず最新の`pricing.html`・`services.html`と照合する。
 - **生成AIへの掲載・引用を保証する表現をしない**：GEO施策を実施しても、ChatGPT等への掲載・引用は保証できない旨を認識する。構造化データの追加が検索・AI引用を保証するという説明もしない。
 - **AI学習クローラーと引用クローラーを区別する**：`robots.txt`を変更する際は、学習目的（GPTBot/ClaudeBot等）と引用・応答目的（OAI-SearchBot/Claude-SearchBot/PerplexityBot等）のクローラーを混同しない。Google-Extendedなど学習以外の用途（Geminiアプリでの参照等）にも関わる設定は、拒否する前に影響を運営者に確認する。
-- **ヘッダー・フッターの共通管理を維持する**：既存の全ページ共通ヘッダー・フッター構造を変更しない。
+- **ヘッダー・フッターの共通管理を維持する**：事業サイトのヘッダー・フッターは `scripts/build-shared-parts.js` で一元管理する（詳細は上記「事業サイトの共通ヘッダー・フッター管理」節を参照）。既存の全ページ共通ヘッダー・フッター構造を変更しない。
 
 ## コラムの構成バリエーションに関するルール（2026-12追加）
 既存コラム（特に「AI・便利ツール活用」カテゴリー）は構成が似通いがちなため、新規コラムでは検索意図に応じて以下のような構成パターンから適切なものを選び、**同じ見出し構成・確認の型を全記事で繰り返さない**こと。
