@@ -3156,6 +3156,21 @@ a.news-item__title:hover { color: var(--primary); }
   color: var(--text-light);
 }
 
+.footer__tamura {
+  font-size: 13px;
+  color: var(--text-sub);
+  max-width: 520px;
+}
+.footer__tamura a {
+  color: var(--text-sub);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  transition: color .2s;
+}
+.footer__tamura a:hover {
+  color: var(--primary);
+}
+
 /* ページトップボタン */
 .page-top {
   position: fixed;
