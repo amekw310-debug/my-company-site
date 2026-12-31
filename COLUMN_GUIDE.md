@@ -123,9 +123,9 @@ node scripts/build-columns.js
 | point.webp | custom-tool-app（著者プロフィール画像としても使用） |
 | hero.webp | inventory-management-tool |
 | cheer.webp | handmade-sales-management |
+| joy.webp | website-partial-update |
 | hello.webp | 田村の部屋TOPの「はじめまして」で使用（コラムのサムネイルには未使用） |
 | heart.webp | 未使用 |
-| joy.webp | 未使用 |
 
 未使用のキャラクター画像がなくなった場合は、新しいポーズ・表情のイラストを**同じキャラクターデザイン・同じ画風**で用意する必要があります。AI画像生成ツールを使える環境であれば生成を依頼し、できない場合は運営者（ユーザー）に画像の用意を依頼してください。文字入りの画像やイラスト以外のデザイン（グラフ・アイコンだけのカードなど）で代用しないでください。
 
