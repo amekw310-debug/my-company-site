@@ -43,9 +43,9 @@
 
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="preload" as="image" href="images/thumb-kseq.webp?v=20261229" type="image/webp">
+  <link rel="preload" as="image" href="images/thumb-kseq.webp?v=20261229" imagesrcset="images/thumb-kseq-sm.webp?v=20261229 600w, images/thumb-kseq.webp?v=20261229 900w" imagesizes="(max-width: 900px) 300px, 420px" type="image/webp">
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;500&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="main.css?v=126">
+  <link rel="stylesheet" href="main.min.css?v=126" fetchpriority="high">
 
   <!-- 構造化データ -->
   <script type="application/ld+json">
@@ -152,10 +152,6 @@
   .hero__body--diff strong{font-weight:800}
   /* サービスカード：一言サブコピー */
   .svc-card__catch{font-size:13.5px;font-weight:700;color:var(--primary-dark);line-height:1.6;margin:2px 0 6px}
-  /* フッター：田村の部屋への控えめな入口 */
-  .footer__tamura{margin:8px 0 0;text-align:center;font-size:12.5px;color:var(--text-sub);line-height:1.7}
-  .footer__tamura a{color:var(--text-sub);text-decoration:underline;text-underline-offset:3px;font-weight:600}
-  .footer__tamura a:hover{color:var(--primary-dark)}
   </style>
 </head>
 <body>
@@ -186,16 +182,29 @@
 (function(){
   var s=document.getElementById('splash');
   if(!s)return;
-  if(sessionStorage.getItem('splashShown')){s.remove();return;}
-  sessionStorage.setItem('splashShown','1');
-  document.documentElement.style.setProperty('overflow','hidden');
-  setTimeout(function(){
-    s.classList.add('splash--out');
+  function dismissNow(){
+    try{s.remove();}catch(e){}
+    try{document.documentElement.style.removeProperty('overflow');}catch(e){}
+  }
+  // 安全装置：下の処理が想定外の理由で失敗しても、最大2.5秒で必ず通常表示に戻す
+  var safety=setTimeout(dismissNow,2500);
+  try{
+    if(sessionStorage.getItem('splashShown')){clearTimeout(safety);dismissNow();return;}
+    sessionStorage.setItem('splashShown','1');
+    var reduceMotion=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if(reduceMotion){clearTimeout(safety);dismissNow();return;}
+    document.documentElement.style.setProperty('overflow','hidden');
     setTimeout(function(){
-      s.remove();
-      document.documentElement.style.removeProperty('overflow');
-    },800);
-  },2000);
+      s.classList.add('splash--out');
+      setTimeout(function(){
+        clearTimeout(safety);
+        dismissNow();
+      },300);
+    },700);
+  }catch(e){
+    clearTimeout(safety);
+    dismissNow();
+  }
 })();
 </script>
 
@@ -302,12 +311,12 @@
           <span class="hdev__tag hdev__tag--a">実在の制作実績 <b>K.seq</b></span>
           <div class="hdev hdev--laptop">
             <div class="hdev__bar" aria-hidden="true"><i></i><i></i><i></i></div>
-            <picture><source srcset="images/thumb-kseq.webp?v=20261229" type="image/webp"><img src="images/thumb-kseq.jpg?v=20261229" alt="制作実績 K.seq のデスクトップ画面" width="900" height="568" loading="eager" fetchpriority="high"></picture>
+            <picture><source srcset="images/thumb-kseq-sm.webp?v=20261229 600w, images/thumb-kseq.webp?v=20261229 900w" sizes="(max-width: 900px) 300px, 420px" type="image/webp"><img src="images/thumb-kseq.jpg?v=20261229" alt="制作実績 K.seq のデスクトップ画面" width="900" height="568" loading="eager" fetchpriority="high"></picture>
             <div class="hdev__base" aria-hidden="true"></div>
           </div>
           <div class="hdev hdev--phone">
             <div class="hdev__notch" aria-hidden="true"></div>
-            <picture><source srcset="images/naganawa-site.webp" type="image/webp"><img src="images/naganawa-site.jpg" alt="制作実績 長縄工務店 のスマートフォン画面" width="760" height="1162" loading="eager"></picture>
+            <picture><source srcset="images/naganawa-site-sm.webp 420w, images/naganawa-site.webp 760w" sizes="172px" type="image/webp"><img src="images/naganawa-site.jpg" alt="制作実績 長縄工務店 のスマートフォン画面" width="760" height="1162" loading="eager"></picture>
           </div>
           <span class="hdev__tag hdev__tag--b">スマホ最適化 <b>長縄工務店</b></span>
         </div>
@@ -914,17 +923,18 @@
     });
   });
 
-  // スクロール時ヘッダー背景
+  // スクロール時ヘッダー背景・ページトップボタン（requestAnimationFrameで間引き）
   const header = document.querySelector('.header');
-  window.addEventListener('scroll', () => {
-    header.classList.toggle('scrolled', window.scrollY > 60);
-  });
-
-  // ページトップボタン
   const pageTop = document.getElementById('page-top');
-  window.addEventListener('scroll', () => {
+  let scrollTicking = false;
+  function onScrollTick() {
+    header.classList.toggle('scrolled', window.scrollY > 60);
     pageTop.classList.toggle('visible', window.scrollY > 400);
-  });
+    scrollTicking = false;
+  }
+  window.addEventListener('scroll', () => {
+    if (!scrollTicking) { requestAnimationFrame(onScrollTick); scrollTicking = true; }
+  }, { passive: true });
   pageTop.addEventListener('click', () => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
   });
