@@ -34,7 +34,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;500&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/main.css?v=126">
+  <link rel="stylesheet" href="/main.min.css?v=126" fetchpriority="high">
   <script type="application/ld+json">
   {"@context":"https://schema.org","@type":"Service","serviceType":"ホームページ制作・改善","provider":{"@id":"https://a-webworks.jp/#organization","@type":"Organization","name":"A@Web Works","url":"https://a-webworks.jp/"},"areaServed":{"@type":"Country","name":"Japan"},"description":"会社案内・サービス紹介・お問い合わせなど、事業に必要な情報を整理してホームページを制作します。今あるサイトの改善・部分的な修正にも対応します。","offers":{"@type":"Offer","price":"19800","priceCurrency":"JPY","description":"19,800円〜（税込）"},"url":"https://a-webworks.jp/services/website-development/"}
   </script>
@@ -211,7 +211,7 @@
       <p class="wd-sec__label">WORKS</p>
       <h2 class="wd-sec__title">制作実績</h2>
       <div class="wd-work">
-        <picture><source srcset="/images/thumb-kseq.webp?v=20261229" type="image/webp"><img src="/images/thumb-kseq.jpg?v=20261229" alt="K.seq STRUCTURAL ESTIMATION 公開サイトのスクリーンショット"></picture>
+        <picture><source srcset="/images/thumb-kseq.webp?v=20261229" type="image/webp"><img src="/images/thumb-kseq.jpg?v=20261229" alt="K.seq STRUCTURAL ESTIMATION 公開サイトのスクリーンショット" width="900" height="568" loading="lazy" decoding="async"></picture>
         <div class="wd-work__body">
           <h3>K.seq STRUCTURAL ESTIMATION</h3>
           <p>建築積算事業のホームページ制作を担当しました（サイト構成・デザイン・実装・スマートフォン対応・公開）。掲載許可を取得済みの制作案件です。</p>
@@ -310,9 +310,10 @@
   hamburger.addEventListener('click',()=>{const o=hamburger.classList.toggle('open');navMobile.classList.toggle('open');hamburger.setAttribute('aria-expanded',o);hamburger.setAttribute('aria-label',o?'メニューを閉じる':'メニューを開く');});
   navMobile.querySelectorAll('a').forEach(a=>a.addEventListener('click',()=>{hamburger.classList.remove('open');navMobile.classList.remove('open');hamburger.setAttribute('aria-expanded','false');hamburger.setAttribute('aria-label','メニューを開く');}));
   const header=document.querySelector('.header');
-  window.addEventListener('scroll',()=>header.classList.toggle('scrolled',window.scrollY>60));
   const pt=document.getElementById('page-top');
-  window.addEventListener('scroll',()=>pt.classList.toggle('visible',window.scrollY>400));
+  let scrollTicking=false;
+  function onScrollTick(){header.classList.toggle('scrolled',window.scrollY>60);pt.classList.toggle('visible',window.scrollY>400);scrollTicking=false;}
+  window.addEventListener('scroll',()=>{if(!scrollTicking){requestAnimationFrame(onScrollTick);scrollTicking=true;}},{passive:true});
   pt.addEventListener('click',()=>window.scrollTo({top:0,behavior:'smooth'}));
 </script>
 <script type="module">

@@ -42,6 +42,13 @@ A@Web Works事業サイト（ルート直下の全ページ）は、以前は各
 - **対象外**（このスクリプトで触らない。それぞれ独立したデザイン・役割を持つため）：`tamura/`（田村の部屋・コラム・無料体験ツール）、自主制作サンプルサイト、`website-practice/`、`index-aweb-works.html`（復元原本）、`reasons.html`（旧資産）、`404.html`。
 - **検証**：`node scripts/build-shared-parts.js --check` は、(1) 各対象ページのヘッダー・フッターが正規版と一致しているか、(2) `TARGET_FILES`にも除外リストにも無い新しいHTMLページが無いか、の両方を確認し、問題があれば exit code 1 で失敗する。このチェックは `.github/workflows/check-shared-parts.yml` としてCIにも組み込まれている（既存の `deploy.yml`・`instagram.yml` は変更していない）。
 
+## 事業サイトCSSの配信最適化（2027-01追加）
+事業サイト（`main.css` を読み込む全22ページ）は、表示速度対策として **圧縮版 `main.min.css`** を配信用に読み込む。
+- **編集用の正本は引き続き `main.css`。** 普段の編集はこれまで通り `main.css` を直接編集する。
+- **`main.css` を編集したら必ず `node scripts/minify-css.js` を実行**して `main.min.css` を再生成してから commit すること（コメント・空白の除去のみを行う安全なミニファイで、外部npmパッケージは使用しない）。
+- 各HTMLページの `<link rel="stylesheet" href="...main.min.css?v=NNN">` は `scripts/build-shared-parts.js` の管理対象外（ページ本体の `<head>` にあるため）。バージョン（`?v=`）を上げる際は対象22ページすべてで揃える。
+- `main.min.css` を生成せずに `main.css` だけ更新すると、本番には古い `main.min.css` が配信され続けるため注意。
+
 ## コラム（ブログ）の仕組み ＝ `/tamura/column/`
 - 記事ソース：`content/columns/<slug>.md`（Markdown + フロントマター）
 - ビルド：`node scripts/build-columns.js`
