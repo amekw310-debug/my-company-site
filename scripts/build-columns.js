@@ -17,6 +17,8 @@
 const fs = require('fs');
 const path = require('path');
 
+const { getImageSize } = require('./lib/image-size.js');
+
 const ROOT = path.resolve(__dirname, '..');
 const CONTENT_DIR = path.join(ROOT, 'content', 'columns');
 const COLUMN_DIR = path.join(ROOT, 'tamura', 'column');
@@ -246,8 +248,16 @@ function splitRow(line) {
 }
 
 /* ------------------------- 共通レイアウト ------------------------- */
-function head({ title, description, canonical, ogImage, ogType, jsonld }) {
+function head({ title, description, canonical, ogImage, ogImageAlt, ogType, jsonld }) {
   const img = ogImage ? (ogImage.startsWith('http') ? ogImage : SITE + ogImage) : SITE + OG_DEFAULT;
+  const imgLocalPath = ogImage
+    ? path.join(ROOT, ogImage.startsWith('http') ? '' : ogImage.replace(/^\//, ''))
+    : path.join(ROOT, OG_DEFAULT.replace(/^\//, ''));
+  let imgMeta = { width: 420, height: 207, type: 'image/webp' };
+  if (!ogImage || !ogImage.startsWith('http')) {
+    try { imgMeta = getImageSize(imgLocalPath); } catch (e) { /* 画像が読めない場合は既定値のまま */ }
+  }
+  const imgAlt = ogImageAlt || title;
   const ld = (jsonld || []).map((o) => `<script type="application/ld+json">${JSON.stringify(o)}</script>`).join('\n');
   return `<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>${esc(title)}</title>
@@ -258,11 +268,17 @@ function head({ title, description, canonical, ogImage, ogType, jsonld }) {
 <meta property="og:type" content="${ogType || 'website'}">
 <meta property="og:url" content="${attr(canonical)}">
 <meta property="og:image" content="${attr(img)}">
+<meta property="og:image:width" content="${imgMeta.width}">
+<meta property="og:image:height" content="${imgMeta.height}">
+<meta property="og:image:type" content="${imgMeta.type}">
+<meta property="og:image:alt" content="${attr(imgAlt)}">
 <meta property="og:site_name" content="${esc(SITE_NAME)}">
+<meta property="og:locale" content="ja_JP">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="${attr(title)}">
 <meta name="twitter:description" content="${attr(description)}">
 <meta name="twitter:image" content="${attr(img)}">
+<meta name="twitter:image:alt" content="${attr(imgAlt)}">
 <link rel="stylesheet" href="/room.css">
 <link rel="stylesheet" href="/column.css">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -416,6 +432,7 @@ function articlePage(a, all) {
     description: a.description,
     canonical: a.canonical,
     ogImage: a.thumbnail,
+    ogImageAlt: a.thumbnailAlt || a.title,
     ogType: 'article',
     jsonld: ld,
   }) + `
