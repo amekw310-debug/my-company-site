@@ -26,7 +26,7 @@
 
 ## 絶対に壊さないもの
 - `CNAME` / `.github/`（`deploy.yml`・`instagram.yml`）/ `robots.txt`
-- **Instagram「最新4投稿」自動取得の仕組み一式**：`js/ig-feed.js`・`data/`・`scripts/fetch_instagram.py`・`.github/workflows/instagram.yml`・各ページの `data-ig-gallery`・取得失敗時の**固定fallback4枚**（`images/ms-01〜04`）。※Meta認証前は fallback 表示のままで正常。
+- **Instagram「最新4投稿」自動取得の仕組み一式**：`js/ig-feed.js`・`data/`・`scripts/fetch_instagram.py`・`.github/workflows/instagram.yml`・各ページの `data-ig-gallery`・取得失敗時の**固定fallback4枚**（`images/ms-01〜04`）。※Meta認証前は `js/ig-feed.js` の `IG_ENABLED=false` により `data/instagram.json` への fetch 自体を実行せず fallback 表示のままで正常（2027-01のPageSpeed Insights改善で、未実装起因の404エラー解消のため追加。有効化手順は本ファイル内「Instagram連携の有効化手順」節を参照）。
 - **実績（K.seq・長縄工務店・エムズ）** の内容。架空の数字・成果・お客様の声を足さない。自主制作は「自主制作／想定課題のサンプル」表記を維持。
 - **事業サイトの料金の数字・内容**（`pricing.html`・`index.html` 内の料金記載）。勝手に変更しない。
 - 既存の問い合わせ機能（`contact.html` ほかのGoogleフォーム導線）。
@@ -48,6 +48,23 @@ A@Web Works事業サイト（ルート直下の全ページ）は、以前は各
 - **`main.css` を編集したら必ず `node scripts/minify-css.js` を実行**して `main.min.css` を再生成してから commit すること（コメント・空白の除去のみを行う安全なミニファイで、外部npmパッケージは使用しない）。
 - 各HTMLページの `<link rel="stylesheet" href="...main.min.css?v=NNN">` は `scripts/build-shared-parts.js` の管理対象外（ページ本体の `<head>` にあるため）。バージョン（`?v=`）を上げる際は対象22ページすべてで揃える。
 - `main.min.css` を生成せずに `main.css` だけ更新すると、本番には古い `main.min.css` が配信され続けるため注意。
+
+## Google Fonts自己ホスティングについて（2027-01追加）
+事業サイト（`main.css` を読み込む全22ページ、`index-aweb-works.html`・`tamura/`配下は対象外）は、以前は `<link href="https://fonts.googleapis.com/css2?...">` で Google のCDNから直接フォント（Inter・Noto Sans JP・Playfair Display）を読み込んでいたが、これがレンダリングブロック要因の一つだったため、`/fonts.css` 経由の自己ホスティングに切り替えた（2027-01のPageSpeed Insights改善PRで対応。実施前にGoogle CDN版との実測比較を行い、改善を確認した上で採用）。
+
+- **フォント本体**：`/fonts/*.woff2`（135ファイル、合計約5.9MB）。Google Fonts の css2 API がそのまま返す `unicode-range` 分割済みのサブセットを再ホストしたもので、独自の再サブセットは行っていない。ブラウザは実際に使う文字を含むチャンクだけを遅延取得するため、ページ単位の転送量はGoogle CDN利用時と同等。
+- **CSS本体**：`/fonts.css`（各HTMLの`<head>`から絶対パスで読み込み）。`font-display: swap` を維持。ウェイトは既存どおり Inter(400/600)・Noto Sans JP(400/500)・Playfair Display(400/700) のみ。
+- **ライセンス**：3書体とも SIL Open Font License 1.1（自己ホスティング・再配布可）。`fonts/LICENSE.txt` に詳細を記載。
+- **今後フォントを追加・変更する場合**：`https://fonts.googleapis.com/css2?family=...&display=swap` にブラウザUAでアクセスして取得したCSSの `url(https://fonts.gstatic.com/...)` を `/fonts/` 配下にダウンロードし、CSS側のURLを `/fonts/<ファイル名>` に書き換えて `fonts.css` に反映する（Google側の`unicode-range`分割をそのまま使うことで、独自サブセットによる文字欠けを避ける）。
+- **今後の新規コラム・ページで使う日本語文字**：Noto Sans JPは元のGoogle Fonts配信と同じ全`unicode-range`チャンクをそのまま自己ホストしているため、カバーされる文字範囲は変更していない。
+- 注意：ローカルの簡易サーバー（`python -m http.server` 等、gzip/brotli圧縮なし）で検証すると `fonts.css`（非圧縮時約226KB）の転送が遅く見えるが、本番のGitHub Pages（Fastly CDN）はテキストアセットを自動でgzip/brotli圧縮するため、実際の本番環境はより高速になる。
+
+## Instagram連携の有効化手順（2027-01追加）
+Meta認証が完了していない間、`data/instagram.json` は存在しない。以前は `js/ig-feed.js` が無条件に `fetch('data/instagram.json')` を実行しており、毎回404エラーがコンソールに記録されていた（PageSpeed Insightsの「おすすめの方法」スコアに影響。2027-01のPageSpeed Insights改善PRで対応）。
+
+- 現在 `js/ig-feed.js` 冒頭の **`IG_ENABLED = false`** により、fetch 自体を実行しない（404も発生しない）。固定4枚（`images/ms-01〜04`）がそのまま表示される。
+- **Meta認証が完了し、GitHub Secretsに `IG_ACCESS_TOKEN` を登録して `.github/workflows/instagram.yml` による `data/instagram.json` の自動生成を開始する際は、`js/ig-feed.js` の `IG_ENABLED` を `true` に変更してから commit すること。** これ以外のファイル（`apply()`・`valid()`・workflow・`fetch_instagram.py`・`data/instagram.sample.json`）は変更不要で、既存の自動取得の仕組みがそのまま動く。
+- `IG_ENABLED=true` にした後、TOP（`index.html`）・`works.html` の両方で実際に最新4投稿が反映されること、取得失敗時に固定4枚へ正しくフォールバックすることを確認する。
 
 ## コラム（ブログ）の仕組み ＝ `/tamura/column/`
 - 記事ソース：`content/columns/<slug>.md`（Markdown + フロントマター）
