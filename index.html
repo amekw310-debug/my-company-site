@@ -44,10 +44,8 @@
   <meta name="twitter:image" content="https://a-webworks.jp/images/ogp-home-v1.png">
   <meta name="twitter:image:alt" content="A@Web Works｜小さな「欲しい」を、気軽に形に。">
 
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="preload" as="image" href="images/thumb-kseq.webp?v=20261229" imagesrcset="images/thumb-kseq-sm.webp?v=20261229 600w, images/thumb-kseq.webp?v=20261229 900w" imagesizes="(max-width: 900px) 300px, 420px" type="image/webp">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Noto+Sans+JP:wght@400;500&family=Playfair+Display:wght@400;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/fonts.css">
   <link rel="stylesheet" href="main.min.css?v=126" fetchpriority="high">
 
   <!-- 構造化データ -->
@@ -114,35 +112,35 @@
   .services-grid--4{display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
   .svc-card__price{font-weight:800;font-size:19px;color:var(--primary-dark);margin:10px 0 2px}
   .svc-card__price small{font-size:12px;font-weight:600;color:var(--text-sub)}
-  .svc-card__link{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--primary-dark);border-bottom:2px solid var(--primary-light);padding-bottom:1px}
-  .svc-card__link:hover{border-color:var(--primary)}
+  .svc-card__link{display:inline-block;margin-top:10px;font-size:13px;font-weight:700;color:var(--primary-accessible);border-bottom:2px solid var(--primary-light);padding-bottom:1px}
+  .svc-card__link:hover{border-color:var(--primary-accessible)}
   /* お困りごと */
   .pains-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:8px}
   .pain-box{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);padding:24px 26px;box-shadow:var(--shadow-sm)}
   .pain-box__h{font-weight:800;font-size:16px;color:var(--text);margin:0 0 12px;display:flex;align-items:center;gap:8px}
-  .pain-box__h .tag{font-size:11px;font-weight:800;color:#fff;background:var(--primary);padding:3px 11px;border-radius:50px}
+  .pain-box__h .tag{font-size:11px;font-weight:800;color:#fff;background:var(--primary-accessible);padding:3px 11px;border-radius:50px}
   .pain-box ul{list-style:none;margin:0;padding:0;display:grid;gap:9px}
   .pain-box li{position:relative;padding-left:22px;font-size:14px;line-height:1.7;color:var(--text)}
   .pain-box li::before{content:"";position:absolute;left:3px;top:.62em;width:8px;height:8px;border-radius:50%;background:var(--sub)}
-  .pain-box li a{color:var(--primary-dark);font-weight:700;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
+  .pain-box li a{color:var(--primary-accessible);font-weight:700;font-size:12.5px;text-decoration:underline;text-underline-offset:3px;white-space:nowrap}
   /* 無料ツール */
   .ftools-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;margin-top:8px}
   .ftool{background:var(--white);border:1px solid var(--border);border-radius:var(--radius);overflow:hidden;box-shadow:var(--shadow-sm);display:flex;flex-direction:column}
   .ftool__ph{aspect-ratio:16/10;overflow:hidden;background:var(--primary-light)}
   .ftool__ph img{width:100%;height:100%;object-fit:cover}
   .ftool__b{padding:18px 20px 20px;display:flex;flex-direction:column;flex:1}
-  .ftool__badge{align-self:flex-start;font-size:11px;font-weight:800;color:var(--primary-dark);background:var(--primary-light);padding:3px 10px;border-radius:50px;margin-bottom:8px}
+  .ftool__badge{align-self:flex-start;font-size:11px;font-weight:800;color:var(--primary-accessible);background:#fff;border:1px solid var(--primary-light);padding:2px 9px;border-radius:50px;margin-bottom:8px}
   .ftool__b h3{font-size:18px;font-weight:800;margin:0 0 4px;color:var(--text)}
   .ftool__solve{font-size:12.5px;font-weight:700;color:var(--primary-dark);margin:0 0 6px}
   .ftool__b p{font-size:13px;line-height:1.7;color:var(--text-sub);margin:0 0 14px}
   .ftool__acts{margin-top:auto;display:flex;flex-wrap:wrap;gap:8px}
   .ftool__acts a{font-size:13px;font-weight:700;padding:9px 16px;border-radius:50px;transition:.2s}
-  .ftool__acts .p{background:var(--primary);color:#fff}
-  .ftool__acts .p:hover{background:var(--primary-dark)}
-  .ftool__acts .g{background:#fff;border:1.5px solid var(--primary);color:var(--primary-dark)}
-  .ftool__acts .g:hover{background:var(--primary-light)}
+  .ftool__acts .p{background:var(--primary-accessible);color:#fff}
+  .ftool__acts .p:hover{background:var(--primary-accessible-dark)}
+  .ftool__acts .g{background:#fff;border:1.5px solid var(--primary-accessible);color:var(--primary-accessible)}
+  .ftool__acts .g:hover{background:var(--primary-accessible);border-color:var(--primary-accessible);color:#fff}
   .ftools-note{font-size:13px;color:var(--text-sub);margin:18px 0 0}
-  .ftools-note a{color:var(--primary-dark);text-decoration:underline;text-underline-offset:3px}
+  .ftools-note a{color:var(--primary-accessible-dark);text-decoration:underline;text-underline-offset:3px}
   /* 実績の分類ラベル */
   .works-pin{display:inline-block;font-size:11px;font-weight:800;color:#fff;background:var(--primary);padding:3px 11px;border-radius:50px;margin-right:8px}
   .works-pin--sample{background:var(--text-sub)}
@@ -151,10 +149,10 @@
   @media(max-width:860px){.services-grid--4{grid-template-columns:1fr 1fr}.ftools-grid{grid-template-columns:1fr 1fr}#reasons{grid-template-columns:1fr 1fr!important}}
   @media(max-width:600px){.services-grid--4{grid-template-columns:1fr}.pains-grid{grid-template-columns:1fr}.ftools-grid{grid-template-columns:1fr}#reasons{grid-template-columns:1fr!important}}
   /* HERO：差別化コピー（会社に頼むほどじゃない…） */
-  .hero__body--diff{font-size:clamp(16px,2.4vw,20px);color:var(--primary-dark);line-height:1.7}
+  .hero__body--diff{font-size:clamp(16px,2.4vw,20px);color:var(--primary-accessible-dark);line-height:1.7}
   .hero__body--diff strong{font-weight:800}
   /* サービスカード：一言サブコピー */
-  .svc-card__catch{font-size:13.5px;font-weight:700;color:var(--primary-dark);line-height:1.6;margin:2px 0 6px}
+  .svc-card__catch{font-size:13.5px;font-weight:700;color:var(--primary-accessible);line-height:1.6;margin:2px 0 6px}
   </style>
 </head>
 <body>
@@ -551,7 +549,7 @@
       <div class="ftools-grid">
         <!-- TOOLS:FREE:START -->
         <article class="ftool">
-          <div class="ftool__ph"><img src="images/usecase/fukuro.webp" alt="封筒で袋分けして家計を管理するイメージ" loading="lazy"></div>
+          <div class="ftool__ph"><img src="images/usecase/fukuro.webp" alt="封筒で袋分けして家計を管理するイメージ" width="860" height="484" loading="lazy"></div>
           <div class="ftool__b">
             <span class="ftool__badge">自主制作ツール</span>
             <h3>給与振り分けツール</h3>
@@ -561,7 +559,7 @@
           </div>
         </article>
         <article class="ftool">
-          <div class="ftool__ph"><img src="images/usecase/inu.webp" alt="愛犬とカレンダーで予定を管理するイメージ" loading="lazy"></div>
+          <div class="ftool__ph"><img src="images/usecase/inu.webp" alt="愛犬とカレンダーで予定を管理するイメージ" width="860" height="484" loading="lazy"></div>
           <div class="ftool__b">
             <span class="ftool__badge">自主制作ツール</span>
             <h3>愛犬の管理ツール</h3>
@@ -571,7 +569,7 @@
           </div>
         </article>
         <article class="ftool">
-          <div class="ftool__ph"><img src="images/usecase/shift.webp" alt="タブレットでシフト表を確認するイメージ" loading="lazy"></div>
+          <div class="ftool__ph"><img src="images/usecase/shift.webp" alt="タブレットでシフト表を確認するイメージ" width="640" height="360" loading="lazy"></div>
           <div class="ftool__b">
             <span class="ftool__badge">自主制作ツール</span>
             <h3>シフト自動作成ツール</h3>
@@ -581,7 +579,7 @@
           </div>
         </article>
         <article class="ftool">
-          <div class="ftool__ph"><img src="images/usecase/koji.webp" alt="工事ごとの売上・原価・利益を管理するイメージ" loading="lazy"></div>
+          <div class="ftool__ph"><img src="images/usecase/koji.webp" alt="工事ごとの売上・原価・利益を管理するイメージ" width="820" height="461" loading="lazy"></div>
           <div class="ftool__b">
             <span class="ftool__badge">自主制作ツール</span>
             <h3>かんたん工事管理</h3>

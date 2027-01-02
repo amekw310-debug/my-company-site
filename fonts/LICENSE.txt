@@ -1,0 +1,18 @@
+このディレクトリの フォントファイル（*.woff2）は、Google Fonts で配布されている以下の3書体を
+そのまま自己ホスト用に再配置したものです。内容（グリフ・unicode-range によるサブセット分割）は
+Google Fonts が配信する css2 API のレスポンスをそのまま利用しており、独自の再サブセットは行っていません。
+
+- Inter (weights: 400, 600)
+- Noto Sans JP (weights: 400, 500)
+- Playfair Display (weights: 400, 700)
+
+これら3書体はいずれも SIL Open Font License, Version 1.1 (OFL-1.1) の下で配布されています。
+OFL-1.1 は、フォントファイルのバンドル・再配布・自己ホスティングを無償・商用利用問わず許可するライセンスです。
+正式なライセンス全文は下記の公式配布元（Google Fonts / 各フォントの GitHub リポジトリ）で確認できます。
+
+- Inter: https://github.com/rsms/inter (OFL-1.1)
+- Noto Sans JP: https://github.com/notofonts/noto-cjk (OFL-1.1)
+- Playfair Display: https://github.com/clauseggers/Playfair-Display (OFL-1.1)
+
+2027-01 PageSpeed Insights改善の一環で、/fonts.css 経由の自己ホスティングに切り替え。
+取得元・経緯は CLAUDE.md の「Google Fonts自己ホスティングについて」節を参照。

@@ -16,9 +16,14 @@
 (function () {
   "use strict";
 
+  // Meta認証・data/instagram.json運用開始までは無効にする（false のままでは fetch 自体を実行しない）。
+  // 有効化手順は CLAUDE.md「Instagram連携の有効化手順」を参照。
+  var IG_ENABLED = false;
+
   var JSON_URL = "data/instagram.json";
 
   if (typeof window === "undefined" || !window.fetch) return; // 古い環境では固定4枚のまま
+  if (!IG_ENABLED) return; // 未対応時はfetchすら実行しない（固定4枚のまま・404を発生させない）
 
   function ready(fn) {
     if (document.readyState !== "loading") fn();
