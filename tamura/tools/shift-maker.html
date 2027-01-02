@@ -225,7 +225,7 @@ details summary{cursor:pointer;font-weight:700;padding:6px 0}
 #toast.on{opacity:1}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media(max-width:600px){.stack thead{display:none}.stack tr{display:grid;padding-block:10px;border-bottom:1px solid var(--line)}.stack td{display:flow-root;border:0;padding:3px 0;padding-inline-start:7.5em;text-align:start}.stack td::before{content:attr(data-l);float:inline-start;width:7em;margin-inline-start:-7.5em;white-space:normal;font-size:13px;color:var(--mut)}.stack td:empty{display:none}}
-@media print{@page{size:A4 landscape;margin:8mm}header,nav.steps,.toolbar,.banner,.legend,.noprint,.stat,.selbar,#v-plan>.grid2,#v-plan>.hint{display:none!important}body{background:#fff}main{padding:0;max-width:none}.kinWrap{border:0;padding:0;overflow:visible}.kin{font-size:9px}}
+@media print{@page{size:A4 landscape;margin:8mm}header,nav.steps,.toolbar,.banner,.legend,.noprint,.stat,.selbar,#v-plan>.grid2,#v-plan>.hint,.awebworks-tool-info,.awebworks-tool-cta,#toast{display:none!important}body{background:#fff}main{padding:0;max-width:none}.kinWrap{border:0;padding:0;overflow:visible}.kin{font-size:9px}.kin tr{break-inside:avoid;page-break-inside:avoid}.kin thead{display:table-header-group}}
 .kinWrap{background:#fff;color:#111;color-scheme:light;border:1px solid var(--line);border-radius:12px;padding:14px;overflow-x:auto}
 .kinHead{display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;margin-bottom:8px}
 .kinHead b{font-size:18px}.kinHead span{font-size:13px}
@@ -370,7 +370,7 @@ html.simple .methods label:has(input:checked){border-color:var(--pri);background
 <script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
 </head>
 <body>
-<a href="/tamura/" style="display:inline-flex;align-items:center;gap:6px;margin:10px 16px 2px;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700;font-size:14px;color:#7a6f8f;text-decoration:none">← 田村の部屋へもどる</a>
+<a href="/tamura/" class="noprint" style="display:inline-flex;align-items:center;gap:6px;margin:10px 16px 2px;font-family:'M PLUS Rounded 1c',sans-serif;font-weight:700;font-size:14px;color:#7a6f8f;text-decoration:none">← 田村の部屋へもどる</a>
 <header>
   <h1><svg class="mascot" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="9" width="38" height="34" rx="9" fill="#fff" stroke="#2e2540" stroke-width="2.5"/><path d="M5 18a9 9 0 0 1 9-9h20a9 9 0 0 1 9 9v2H5z" fill="#ff5c8a" stroke="#2e2540" stroke-width="2.5"/><rect x="14" y="4" width="4" height="10" rx="2" fill="#2e2540"/><rect x="30" y="4" width="4" height="10" rx="2" fill="#2e2540"/><circle cx="18" cy="29" r="2.6" fill="#2e2540"/><circle cx="30" cy="29" r="2.6" fill="#2e2540"/><path d="M19.5 34.5q4.5 4 9 0" fill="none" stroke="#2e2540" stroke-width="2.4" stroke-linecap="round"/><circle cx="13" cy="34" r="2.8" fill="#ffb3c7"/><circle cx="35" cy="34" r="2.8" fill="#ffb3c7"/></svg>シフト自動作成</h1>
   <div class="mon"><button data-act="mprev" aria-label="前の月">◀</button><b id="monLbl" class="num">----年--月</b><button data-act="mnext" aria-label="次の月">▶</button></div>
@@ -804,7 +804,23 @@ function vPlan(){
   <button class="btn" data-act="undo" ${hist.length?'':'disabled'}>↶ 元に戻す</button>
   <span class="sp"></span>
   <div class="seg" role="group" aria-label="表示"><button data-act="view" data-v="cal" aria-pressed="${S.view==='cal'}">カレンダー</button><button data-act="view" data-v="sheet" aria-pressed="${S.view==='sheet'}">勤務表</button></div>
-  <button class="btn" data-act="copy">Excel用にコピー</button><button class="btn" data-act="xls">Excelで保存</button><button class="btn" data-act="csv" id="csvBtn">CSV</button></div>
+  <button class="btn" data-act="xls">Excelで保存</button><button class="btn" data-act="pdf">PDF保存・印刷</button>${isMobileUA()?'<button class="btn" data-act="share">共有</button>':''}</div>
+ <details class="noprint" style="margin:4px 0 0"><summary style="font-size:14px;font-weight:500">その他の保存方法（CSV・コピー・Googleスプレッドシート）</summary>
+  <div class="row" style="margin-top:8px">
+   <button class="btn s" data-act="csv" id="csvBtn">CSVで保存</button>
+   <button class="btn s" data-act="copy">Excel用にコピー</button>
+   <button class="btn s" data-act="gsheet">Googleスプレッドシートで使う</button>
+  </div>
+  <div id="gsheetGuide" class="hint" hidden style="margin-top:8px;max-width:560px">
+   <b>Googleスプレッドシートで編集する方法（目安）</b><br>
+   「Excelで保存」で保存したファイルは、以下のような方法でGoogleスプレッドシートに取り込めます。端末・アプリのバージョンによって手順や表示が異なる場合があります。
+   <ol style="margin:6px 0 0;padding-left:1.2em">
+    <li>Googleドライブアプリをお使いの場合：ドライブにアップロードし、ファイルを開いて「Googleスプレッドシートで開く」を選ぶ</li>
+    <li>Googleスプレッドシートアプリの「＋」→「インポート」→「ファイル」から選ぶ方法もあります</li>
+   </ol>
+   詳しくは<a href="https://support.google.com/docs/answer/40608" target="_blank" rel="noopener">Googleヘルプ（データのインポート）</a>もご確認ください（パソコン向けの説明が中心です）。
+  </div>
+ </details>
  <p class="hint noprint" style="margin-top:-4px">方式：<b>${esc(m?.t)}</b>（<a href="#" data-act="tab" data-v="set">設定で変更</a>）・希望提出 ${nReq}/${S.emps.length}人${mo.ran?` ・ 最終実行 ${new Date(mo.ran).toLocaleString('ja-JP',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})}`:''}</p>
  ${has?`<div class="stat"><span class="${ck.shortN?'bad':'good'}"><b>${ck.shortN}</b>人分 不足</span><span><b>${filled}</b>/ ${tot} 枠うまり</span><span class="${ck.out.filter(x=>!x.i).length?'bad':'good'}"><b>${ck.out.filter(x=>!x.i).length}</b>件 要確認</span></div>`:''}
  <div class="selbar" id="selbar"></div>
@@ -863,7 +879,7 @@ function sheetHTML(ck){const sc=SC(),D=days(),r=kinRows(ck,false);
  return `<div class="kinWrap"><div class="kinHead"><b>${esc(sheetTitle())}</b><span>${esc(sc.legend)}</span></div><table class="kin"><thead>${r.slice(0,2).join('')}</thead><tbody>${r.slice(2).join('')}</tbody></table></div>
  <div class="card noprint" style="margin-top:12px"><h2 style="font-size:16px">勤務表の使い方</h2><p class="hint" style="margin-bottom:0">従業員のマスをクリックすると ${shiftsSorted().map(sh=>esc(cellMark(sh))).join(' → ')} → 空欄 の順に切り替わります。${sc.rows.length?`メモ行（${sc.rows.map(r=>esc(r.name)).join('・')}）のマスはクリックして直接文字を入力できます。何日かにまたがる予定は下の「期間メモ」で帯にできます。`:''}タイトル・メモ行・色・記号・区切り線は「1 設定」の「勤務表の見た目」で変えられます。</p>
  ${sc.rows.length?`<div class="rform"><b>期間メモを追加</b><select id="rRow" aria-label="行">${sc.rows.map(r=>`<option value="${r.id}">${esc(r.name)}</option>`).join('')}</select><input id="rFrom" type="number" min="1" max="${D.length}" placeholder="開始" style="width:4.6em" aria-label="開始日">日〜<input id="rTo" type="number" min="1" max="${D.length}" placeholder="終了" style="width:4.6em" aria-label="終了日">日<input id="rText" type="text" placeholder="例：めじるしチャーム" style="width:12em" aria-label="文字"><input id="rColor" type="color" value="#ffe55c" aria-label="帯の色" style="width:44px;height:40px;padding:0;border:0;background:none"><button class="btn p s" data-act="radd">追加</button></div>`:''}
- <p class="hint" style="margin-bottom:0">印刷は「Excelで保存」したファイルから行うと、色と罫線つきでA4横1枚に収まります。</p></div>`}
+ <p class="hint" style="margin-bottom:0">印刷・PDF保存は「PDF保存・印刷」ボタンからどうぞ。色と罫線つきでA4横向けに出力されます（従業員が多い月は複数ページになります）。</p></div>`}
 function evSetHTML(){const sc=SC();return `<div class="card"><h2>毎月の予定（会議など）</h2><p class="hint">毎月決まった日にある予定を登録しておくと、カレンダーと勤務表に表示され、LINEで「会議の日のみ9:45〜13:15」のように日付なしで書かれても、その日を探して反映します。単発の予定は勤務表のメモ行に書いても同じように探せます。</p>
  ${(S.events||[]).map(ev=>`<div class="row" style="margin-bottom:8px"><input type="text" value="${esc(ev.name)}" data-ev="${ev.id}" data-f="name" placeholder="例：月例会議" style="width:9em" aria-label="予定の名前">
   <select data-ev="${ev.id}" data-f="kind" aria-label="決まり方"><option value="nth" ${ev.kind!=='day'?'selected':''}>第◯◯曜日</option><option value="day" ${ev.kind==='day'?'selected':''}>毎月◯日</option></select>
@@ -966,6 +982,9 @@ document.addEventListener('click',ev=>{
  case 'view':S.view=t.dataset.v;sel=null;save();vPlan();break;
  case 'copy':copyTSV();break;
  case 'csv':saveCSV();break;
+ case 'pdf':window.print();break;
+ case 'share':shareXLS();break;
+ case 'gsheet':{const el=document.getElementById('gsheetGuide');if(el)el.hidden=!el.hidden;break}
  case 'sc':{const eid=t.dataset.e,p=(mo.plan[d]||={});snap();const ss=shiftsSorted();let ci=ss.findIndex(sh=>(p[sh.id]||[]).includes(eid));if(ci>=0){p[ss[ci].id]=p[ss[ci].id].filter(x=>x!==eid)}const nx=ss[ci+1];if(nx)(p[nx.id]||=[]).push(eid);save();keepX(vPlan);break}
  case 'radd':{const row=$('#rRow').value,f=+$('#rFrom').value,to=+$('#rTo').value||f,tx=$('#rText').value.trim();if(!row||!f||!tx){toast('行・日付・文字を入れてください');break}(mo.ranges||=[]).push({id:uid(),row,from:Math.min(f,to),to:Math.max(f,to),text:tx,color:$('#rColor').value});save();keepX(vPlan);toast('期間メモを追加しました');break}
  case 'rdel':mo.ranges=(mo.ranges||[]).filter(x=>x.id!==t.dataset.id);save();keepX(vPlan);break;
@@ -1156,18 +1175,13 @@ function xlsxRows(){
  return rows}
 /* ---------- 書き出し：保存・コピー ---------- */
 const isMobileUA=()=>/iPhone|iPad|iPod|Android/i.test(navigator.userAgent||'');
-// 対応環境（主にスマートフォン）ではWeb Share APIでの共有を優先し、それ以外はBlob+<a download>で直接ダウンロードする。
-// どちらも「ファイルが実際に保存された」ことをJSから確認する手段が無いため、共有成功（Promise解決）以外は「保存完了」と断定せず「開始しました」と表示する。
-async function downloadFile(filename,blob,label){
- if(isMobileUA()){
-  try{
-   const file=new File([blob],filename,{type:blob.type});
-   if(navigator.canShare&&navigator.canShare({files:[file]})){
-    await navigator.share({files:[file],title:filename});
-    toast(`${label}を共有しました`);return'shared'
-   }
-  }catch(e){if(e&&e.name==='AbortError')return'cancelled'}
- }
+// ダウンロードと共有は別の操作として分離する（PC・スマートフォン共通。ダウンロードが常に基本の保存方法）。
+// 共有はWeb Share APIの files のみを渡し、title/textは渡さない
+// （iOS Safariでfilesと同時にtitleを渡すと、ファイルとは別にタイトル文字列だけのテキストが
+//   共有・保存されてしまう既知の不具合の報告があるため：https://developer.apple.com/forums/thread/665812 ）。
+// どちらも「ファイルが実際に保存された」ことをJSから確認する手段が無いため、
+// 共有成功（Promise解決）以外は「保存完了」と断定せず「開始しました」と表示する。
+async function downloadBlob(filename,blob,label){
  try{
   const url=URL.createObjectURL(blob);
   const a=document.createElement('a');
@@ -1177,6 +1191,13 @@ async function downloadFile(filename,blob,label){
   toast(`${label}のダウンロードを開始しました`);
   return'downloaded'
  }catch(e){return'failed'}}
+async function shareFile(filename,blob,label){
+ try{
+  const file=new File([blob],filename,{type:blob.type});
+  if(!navigator.canShare||!navigator.canShare({files:[file]})){toast('この端末では共有機能が使えません。保存をご利用ください');return'unsupported'}
+  await navigator.share({files:[file]});
+  toast(`${label}を共有しました`);return'shared'
+ }catch(e){if(e&&e.name==='AbortError')return'cancelled';toast('共有できませんでした');return'failed'}}
 // CSV出力時の数式インジェクション対策：=+-@で始まる値は先頭に'を付けて無害化（Excel/Sheetsでの自動数式実行を防ぐ定番の対策。見た目に'が残る場合があります）
 const csvSafe=v=>{const s=String(v??'');return/^[=+\-@\t\r]/.test(s)?"'"+s:s};
 function table(){const mo=M(),D=days();const rows=[[sheetTitle()],['',...D.map(d=>`${d}(${WD[wdOf(d)]})`),'出勤日数']];
@@ -1186,16 +1207,19 @@ function table(){const mo=M(),D=days();const rows=[[sheetTitle()],['',...D.map(d
 async function copyTSV(){const txt=table().map(r=>r.map(csvSafe).join('\t')).join('\n');try{await navigator.clipboard.writeText(txt);toast('コピーしました。Excelやスプレッドシートに貼り付けてください')}catch(e){toast('コピーできませんでした')}}
 async function saveCSV(){const[y,m]=ymParts();
  const csv='\ufeff'+table().map(r=>r.map(c=>`"${csvSafe(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
- const r=await downloadFile(`シフト表_${y}年${m}月.csv`,new Blob([csv],{type:'text/csv'}),'CSV');
+ const r=await downloadBlob(`シフト表_${y}年${m}月.csv`,new Blob([csv],{type:'text/csv'}),'CSV');
  if(r==='failed'){try{await navigator.clipboard.writeText(csv.slice(1));toast('この画面では保存できないため、CSVの内容をコピーしました')}catch(_){toast('保存できませんでした')}}}
 
-async function saveXLS(){const[y,m]=ymParts();
+function buildXlsxBlob(){
  const rows=xlsxRows();
  const colCount=Math.max(...rows.map(r=>r.reduce((a,c)=>a+(c.merge?.colspan||1),0)));
  const bytes=buildXlsxSheet(rows,{sheetName:sheetTitle(),colWidths:[14,...Array(colCount-2).fill(5),8]});
- const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
- const r=await downloadFile(`勤務表_${y}年${m}月.xlsx`,blob,'Excelファイル');
+ return new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'})}
+async function saveXLS(){const[y,m]=ymParts();
+ const r=await downloadBlob(`勤務表_${y}年${m}月.xlsx`,buildXlsxBlob(),'Excelファイル');
  if(r==='failed')copyTSV()}
+async function shareXLS(){const[y,m]=ymParts();
+ await shareFile(`勤務表_${y}年${m}月.xlsx`,buildXlsxBlob(),'Excelファイル')}
 
 /* ---------- サンプル ---------- */
 const SAMPLE=`田中
