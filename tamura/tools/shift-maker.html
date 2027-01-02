@@ -1026,22 +1026,176 @@ document.addEventListener('drop',ev=>{if(!sel)return;const c=ev.target.closest?.
  if(c){const me={d:+c.dataset.d,sh:c.dataset.sh,e:c.dataset.e};if(me.e===sel.e&&me.d===sel.d&&me.sh===sel.sh){sel=null;vPlanKeep()}else swap(sel,me)}else if(s)move(sel,+s.dataset.d,s.dataset.sh)});
 document.addEventListener('dragend',()=>{document.querySelectorAll('.tgt').forEach(x=>x.classList.remove('tgt'))});
 
-/* ---------- 書き出し ---------- */
+/* ---------- 書き出し：xlsx生成（外部ライブラリ不使用・Uint8Arrayのみ） ---------- */
+const CRC_TABLE=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=(c&1)?(0xedb88320^(c>>>1)):(c>>>1);t[n]=c>>>0}return t})();
+function crc32(bytes){let c=0xffffffff;for(let i=0;i<bytes.length;i++)c=CRC_TABLE[(c^bytes[i])&0xff]^(c>>>8);return(c^0xffffffff)>>>0}
+const utf8=str=>new TextEncoder().encode(str);
+function concatBytes(chunks){let len=0;for(const c of chunks)len+=c.length;const out=new Uint8Array(len);let o=0;for(const c of chunks){out.set(c,o);o+=c.length}return out}
+const u16=n=>new Uint8Array([n&0xff,(n>>>8)&0xff]);
+const u32=n=>new Uint8Array([n&0xff,(n>>>8)&0xff,(n>>>16)&0xff,(n>>>24)&0xff]);
+function dosDateTime(d){const time=((d.getHours()&0x1f)<<11)|((d.getMinutes()&0x3f)<<5)|((d.getSeconds()>>1)&0x1f);const date=(((d.getFullYear()-1980)&0x7f)<<9)|(((d.getMonth()+1)&0xf)<<5)|(d.getDate()&0x1f);return{time,date}}
+function buildZip(files){// ZIPはSTORED（無圧縮）：圧縮ライブラリ不要かつ小容量シートでは十分
+ const{time:DOS_TIME,date:DOS_DATE}=dosDateTime(new Date());const localParts=[],centralParts=[];let offset=0;
+ for(const f of files){const nameBytes=utf8(f.name),data=f.data,crc=crc32(data),size=data.length;
+  const localHeader=concatBytes([u32(0x04034b50),u16(20),u16(0x0800),u16(0),u16(DOS_TIME),u16(DOS_DATE),u32(crc),u32(size),u32(size),u16(nameBytes.length),u16(0)]);
+  localParts.push(localHeader,nameBytes,data);
+  const centralHeader=concatBytes([u32(0x02014b50),u16(20),u16(20),u16(0x0800),u16(0),u16(DOS_TIME),u16(DOS_DATE),u32(crc),u32(size),u32(size),u16(nameBytes.length),u16(0),u16(0),u16(0),u16(0),u32(0),u32(offset)]);
+  centralParts.push(centralHeader,nameBytes);
+  offset+=localHeader.length+nameBytes.length+data.length}
+ const centralStart=offset,central=concatBytes(centralParts),centralSize=central.length;
+ const eocd=concatBytes([u32(0x06054b50),u16(0),u16(0),u16(files.length),u16(files.length),u32(centralSize),u32(centralStart),u16(0)]);
+ return concatBytes([...localParts,central,eocd])}
+const xesc=s=>String(s??'').replace(/[&<>]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;'}[c]));
+const xescAttr=s=>xesc(s).replace(/"/g,'&quot;');
+function colLetter(n){let s='';n+=1;while(n>0){const r=(n-1)%26;s=String.fromCharCode(65+r)+s;n=Math.floor((n-1)/26)}return s}
+const cellRef=(row,col)=>colLetter(col)+(row+1);
+const sheetNameSafe=name=>{const s=String(name||'Sheet1').replace(/[:\\/?*[\]]/g,' ').trim();return(s||'Sheet1').slice(0,31)};
+function normHex(hex){if(!hex)return null;let h=String(hex).replace('#','').toUpperCase();if(h.length===3)h=h.split('').map(c=>c+c).join('');return/^[0-9A-F]{6}$/.test(h)?h:null}
+class StyleRegistry{
+ constructor(){this.fonts=['<font><sz val="10"/><name val="Yu Gothic"/></font>'];this.fills=['<fill><patternFill patternType="none"/></fill>','<fill><patternFill patternType="gray125"/></fill>'];this.borders=['<border><left/><right/><top/><bottom/><diagonal/></border>'];this.xfs=['<xf numFmtId="0" fontId="0" fillId="0" borderId="0" xfId="0"/>'];this._cache=new Map()}
+ _fontId(bold,color){const c=normHex(color);const xml=`<font><sz val="10"/><name val="Yu Gothic"/>${bold?'<b/>':''}${c?`<color rgb="FF${c}"/>`:''}</font>`;let idx=this.fonts.indexOf(xml);if(idx===-1){idx=this.fonts.length;this.fonts.push(xml)}return idx}
+ _fillId(bg){const c=normHex(bg);if(!c)return 0;const xml=`<fill><patternFill patternType="solid"><fgColor rgb="FF${c}"/><bgColor rgb="FF${c}"/></patternFill></fill>`;let idx=this.fills.indexOf(xml);if(idx===-1){idx=this.fills.length;this.fills.push(xml)}return idx}
+ _borderId(border){if(!border)return 0;const side='<color rgb="FF444444"/>';const edge=tag=>`<${tag} style="thin">${side}</${tag}>`;const xml=`<border>${edge('left')}${edge('right')}${edge('top')}${edge('bottom')}<diagonal/></border>`;let idx=this.borders.indexOf(xml);if(idx===-1){idx=this.borders.length;this.borders.push(xml)}return idx}
+ getXf({bold=false,color=null,bg=null,border=false,align=null}={}){
+  const key=JSON.stringify([bold,color,bg,border,align]);if(this._cache.has(key))return this._cache.get(key);
+  const fontId=this._fontId(bold,color),fillId=this._fillId(bg),borderId=this._borderId(border);
+  const alignXml=align?`<alignment horizontal="${align}" vertical="center" wrapText="1"/>`:'<alignment vertical="center" wrapText="1"/>';
+  const xml=`<xf numFmtId="0" fontId="${fontId}" fillId="${fillId}" borderId="${borderId}" xfId="0" applyFont="1" applyFill="${fillId?1:0}" applyBorder="${borderId?1:0}" applyAlignment="1">${alignXml}</xf>`;
+  let idx=this.xfs.indexOf(xml);if(idx===-1){idx=this.xfs.length;this.xfs.push(xml)}this._cache.set(key,idx);return idx}
+ toXml(){return`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<styleSheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">`+
+  `<fonts count="${this.fonts.length}">${this.fonts.join('')}</fonts>`+
+  `<fills count="${this.fills.length}">${this.fills.join('')}</fills>`+
+  `<borders count="${this.borders.length}">${this.borders.join('')}</borders>`+
+  `<cellStyleXfs count="1"><xf numFmtId="0" fontId="0" fillId="0" borderId="0"/></cellStyleXfs>`+
+  `<cellXfs count="${this.xfs.length}">${this.xfs.join('')}</cellXfs>`+
+  `<cellStyles count="1"><cellStyle name="Normal" xfId="0" builtinId="0"/></cellStyles></styleSheet>`}}
+// rows: Array<Array<{v, bold?, color?, bg?, border?, align?, merge?:{colspan,rowspan}}>>（merge対象は左上セルのみ指定）
+function buildXlsxSheet(rows,{sheetName='Sheet1',colWidths=[]}={}){
+ const styles=new StyleRegistry(),merges=[],occupied=new Map();
+ const rowXmls=[];
+ for(let r=0;r<rows.length;r++){
+  const row=rows[r];let c=0;const cellXmls=[];
+  for(const cell of row){
+   while(occupied.has(r+','+c))c++;
+   const rspan=cell.merge?.rowspan||1,cspan=cell.merge?.colspan||1;
+   if(rspan>1||cspan>1){merges.push(`${cellRef(r,c)}:${cellRef(r+rspan-1,c+cspan-1)}`);
+    for(let dr=0;dr<rspan;dr++)for(let dc=0;dc<cspan;dc++){if(dr===0&&dc===0)continue;occupied.set((r+dr)+','+(c+dc),true)}}
+   const sIdx=styles.getXf({bold:cell.bold,color:cell.color,bg:cell.bg,border:cell.border,align:cell.align}),ref=cellRef(r,c);
+   if(cell.v===''||cell.v==null)cellXmls.push(`<c r="${ref}" s="${sIdx}"/>`);
+   else if(typeof cell.v==='number'&&Number.isFinite(cell.v))cellXmls.push(`<c r="${ref}" s="${sIdx}"><v>${cell.v}</v></c>`);
+   else cellXmls.push(`<c r="${ref}" s="${sIdx}" t="inlineStr"><is><t xml:space="preserve">${xesc(cell.v)}</t></is></c>`);
+   c+=cspan}
+  rowXmls.push(`<row r="${r+1}">${cellXmls.join('')}</row>`)}
+ const colsXml=colWidths.length?`<cols>${colWidths.map((w,i)=>`<col min="${i+1}" max="${i+1}" width="${w}" customWidth="1"/>`).join('')}</cols>`:'';
+ const mergeXml=merges.length?`<mergeCells count="${merges.length}">${merges.map(m=>`<mergeCell ref="${m}"/>`).join('')}</mergeCells>`:'';
+ const sheetXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<worksheet xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main">${colsXml}<sheetData>${rowXmls.join('')}</sheetData>${mergeXml}</worksheet>`;
+ const contentTypes=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Default Extension="xml" ContentType="application/xml"/><Override PartName="/xl/workbook.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.sheet.main+xml"/><Override PartName="/xl/worksheets/sheet1.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.worksheet+xml"/><Override PartName="/xl/styles.xml" ContentType="application/vnd.openxmlformats-officedocument.spreadsheetml.styles+xml"/></Types>`;
+ const rootRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="xl/workbook.xml"/></Relationships>`;
+ const workbookXml=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<workbook xmlns="http://schemas.openxmlformats.org/spreadsheetml/2006/main" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><sheets><sheet name="${xescAttr(sheetNameSafe(sheetName))}" sheetId="1" r:id="rId1"/></sheets></workbook>`;
+ const workbookRels=`<?xml version="1.0" encoding="UTF-8" standalone="yes"?>\n<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/worksheet" Target="worksheets/sheet1.xml"/><Relationship Id="rId2" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/styles" Target="styles.xml"/></Relationships>`;
+ const files=[{name:'[Content_Types].xml',data:utf8(contentTypes)},{name:'_rels/.rels',data:utf8(rootRels)},{name:'xl/workbook.xml',data:utf8(workbookXml)},{name:'xl/_rels/workbook.xml.rels',data:utf8(workbookRels)},{name:'xl/styles.xml',data:utf8(styles.toXml())},{name:'xl/worksheets/sheet1.xml',data:utf8(sheetXml)}];
+ return buildZip(files)}
+// 画面の勤務表と同じデータ・見た目（色分け・罫線・太字・結合セル）でxlsx用の行モデルを作る（kinRowsのforXls相当をセル/書式オブジェクトとして再構築）
+function xlsxRows(){
+ const mo=M(),D=days(),sc=SC(),[,m]=ymParts();
+ const bg=d=>{const c=dayBg(d);return c?c:null};
+ const rows=[];
+ const r1=[{v:`${m}月`,bold:true,border:true,align:'center',merge:{rowspan:2}}];
+ D.forEach(d=>r1.push({v:d,border:true,align:'center',bg:bg(d)}));
+ r1.push({v:'出勤日数',bold:true,border:true,align:'center',merge:{rowspan:2}});
+ rows.push(r1);
+ const r2=[];
+ D.forEach(d=>r2.push({v:WD[wdOf(d)],border:true,align:'center',bg:bg(d),color:wdColor(d)}));
+ rows.push(r2);
+ sc.rows.forEach(r=>{
+  const L=lanes(r.id);
+  const memoRow=[{v:r.name,bold:true,border:true,align:'left',merge:L.length?{rowspan:L.length+1}:undefined}];
+  D.forEach(d=>memoRow.push({v:mo.memo?.[r.id]?.[d]||'',border:true,align:'center',bg:bg(d)}));
+  memoRow.push({v:'',border:true});
+  rows.push(memoRow);
+  L.forEach(l=>{
+   const laneRow=[];let d=1;const nd=D.length;
+   while(d<=nd){
+    const rg=l.find(x=>Math.max(1,x.from)===d);
+    if(rg){const to=Math.min(rg.to,nd);laneRow.push({v:rg.text,border:true,align:'center',bg:rg.color,merge:{colspan:to-d+1}});d=to+1}
+    else{laneRow.push({v:'',border:true,bg:bg(d)});d++}
+   }
+   laneRow.push({v:'',border:true});
+   rows.push(laneRow);
+  });
+ });
+ S.emps.forEach(e=>{
+  let n=0;
+  const empRow=[{v:e.name,border:true,align:'left'}];
+  D.forEach(d=>{
+   const sh=S.shifts.find(s=>(mo.plan[d]?.[s.id]||[]).includes(e.id));
+   const s=st(e,d);
+   let text='',bold=true,color=null;
+   if(sh){
+    n++;
+    const et=effT(e,d,sh);
+    text=sc.mark==='time'?`${hm(et.s)}-${hm(et.e)}`:cellMark(sh);
+    if(sc.showIrr&&et.irr&&sc.mark!=='time')text+=`\n${hm(et.s)}-${hm(et.e)}`;
+   } else if(s==='o'&&sc.showOff){text='休';bold=false;color='C81E28'}
+   empRow.push({v:text,border:true,align:'center',bg:bg(d),bold,color});
+  });
+  empRow.push({v:n,bold:true,border:true,align:'center'});
+  rows.push(empRow);
+ });
+ const totRow=[{v:'出勤人数',bold:true,border:true,align:'center'}];
+ let grand=0;
+ D.forEach(d=>{
+  const c=dayCount(d);
+  const nd=S.shifts.reduce((a,sh)=>a+need(d,sh),0);
+  grand+=c;
+  const lack=c<nd;
+  totRow.push({v:c||(isClosed(d)?'':0),border:true,align:'center',bg:bg(d),bold:lack,color:lack?'C81E28':null});
+ });
+ totRow.push({v:grand,border:true,align:'center'});
+ rows.push(totRow);
+ return rows}
+/* ---------- 書き出し：保存・コピー ---------- */
+const isMobileUA=()=>/iPhone|iPad|iPod|Android/i.test(navigator.userAgent||'');
+// 対応環境（主にスマートフォン）ではWeb Share APIでの共有を優先し、それ以外はBlob+<a download>で直接ダウンロードする。
+// どちらも「ファイルが実際に保存された」ことをJSから確認する手段が無いため、共有成功（Promise解決）以外は「保存完了」と断定せず「開始しました」と表示する。
+async function downloadFile(filename,blob,label){
+ if(isMobileUA()){
+  try{
+   const file=new File([blob],filename,{type:blob.type});
+   if(navigator.canShare&&navigator.canShare({files:[file]})){
+    await navigator.share({files:[file],title:filename});
+    toast(`${label}を共有しました`);return'shared'
+   }
+  }catch(e){if(e&&e.name==='AbortError')return'cancelled'}
+ }
+ try{
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url;a.download=filename;a.style.display='none';
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(()=>URL.revokeObjectURL(url),4000);
+  toast(`${label}のダウンロードを開始しました`);
+  return'downloaded'
+ }catch(e){return'failed'}}
+// CSV出力時の数式インジェクション対策：=+-@で始まる値は先頭に'を付けて無害化（Excel/Sheetsでの自動数式実行を防ぐ定番の対策。見た目に'が残る場合があります）
+const csvSafe=v=>{const s=String(v??'');return/^[=+\-@\t\r]/.test(s)?"'"+s:s};
 function table(){const mo=M(),D=days();const rows=[[sheetTitle()],['',...D.map(d=>`${d}(${WD[wdOf(d)]})`),'出勤日数']];
  for(const r of S.sheet.rows)rows.push([r.name,...D.map(d=>{const t=mo.memo?.[r.id]?.[d]||'';const rg=(mo.ranges||[]).filter(x=>x.row===r.id&&d>=x.from&&d<=x.to).map(x=>x.text);return [t,...rg].filter(Boolean).join(' ')}),'']);
  for(const e of S.emps){let n=0;rows.push([e.name,...D.map(d=>{const sh=S.shifts.find(s=>(mo.plan[d]?.[s.id]||[]).includes(e.id));if(sh){n++;return cellMark(sh)}return isClosed(d)?'休業':st(e,d)==='o'?'休':''}),String(n)])}
  rows.push(['出勤人数',...D.map(d=>String(dayCount(d))),'']);return rows}
-async function copyTSV(){const txt=table().map(r=>r.join('\t')).join('\n');try{await navigator.clipboard.writeText(txt);toast('コピーしました。Excelやスプレッドシートに貼り付けてください')}catch(e){toast('コピーできませんでした')}}
-async function saveCSV(){const csv='\ufeff'+table().map(r=>r.map(c=>`"${String(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
- try{const dl=await window.claude?.use?.('downloads');if(!dl)throw 0;const[y,m]=ymParts();await dl.save({filename:`シフト表_${y}年${m}月.csv`,data:new Blob([csv],{type:'text/csv'})});toast('CSVを保存しました')}
- catch(e){try{await navigator.clipboard.writeText(csv.slice(1));toast('この画面では保存できないため、CSVの内容をコピーしました')}catch(_){toast('保存できませんでした')}}}
+async function copyTSV(){const txt=table().map(r=>r.map(csvSafe).join('\t')).join('\n');try{await navigator.clipboard.writeText(txt);toast('コピーしました。Excelやスプレッドシートに貼り付けてください')}catch(e){toast('コピーできませんでした')}}
+async function saveCSV(){const[y,m]=ymParts();
+ const csv='\ufeff'+table().map(r=>r.map(c=>`"${csvSafe(c).replace(/"/g,'""')}"`).join(',')).join('\r\n');
+ const r=await downloadFile(`シフト表_${y}年${m}月.csv`,new Blob([csv],{type:'text/csv'}),'CSV');
+ if(r==='failed'){try{await navigator.clipboard.writeText(csv.slice(1));toast('この画面では保存できないため、CSVの内容をコピーしました')}catch(_){toast('保存できませんでした')}}}
 
-async function saveXLS(){const[y,m]=ymParts(),ck=check(),D=days(),sc=SC();
- const head='<html xmlns:o="urn:schemas-microsoft-com:office:office" xmlns:x="urn:schemas-microsoft-com:office:excel"><head><meta charset="utf-8"><!-'+'-[if gte mso 9]><xml><x:ExcelWorkbook><x:ExcelWorksheets><x:ExcelWorksheet><x:Name>'+m+'月</x:Name><x:WorksheetOptions><x:Print><x:ValidPrinterInfo/><x:PaperSizeIndex>9</x:PaperSizeIndex><x:FitWidth>1</x:FitWidth><x:FitHeight>1</x:FitHeight></x:Print><x:FitToPage/><x:PageSetup><x:Layout x:Orientation="Landscape"/></x:PageSetup></x:WorksheetOptions></x:ExcelWorksheet></x:ExcelWorksheets></x:ExcelWorkbook></xml><![endif]-'+'-><style>table{border-collapse:collapse}td,th{font-family:"Yu Gothic","Meiryo",sans-serif;font-size:10pt;mso-number-format:"\\@";white-space:normal}th{font-weight:normal}</style></head><body>';
- const top=`<table><tr><td colspan="${Math.ceil((D.length+2)/2)}" style="font-size:14pt;font-weight:bold">${esc(sheetTitle())}</td><td colspan="${Math.floor((D.length+2)/2)}" style="font-size:9pt">${esc(sc.legend)}</td></tr><tr><td></td></tr>`;
- const html=head+top+kinRows(ck,true).join('')+'</table></body></html>';
- try{const dl=await window.claude?.use?.('downloads');if(!dl)throw 0;await dl.save({filename:`勤務表_${y}年${m}月.xls`,data:new Blob(['\ufeff'+html],{type:'application/vnd.ms-excel'})});toast('Excelファイルを保存しました')}
- catch(e){copyTSV()}}
+async function saveXLS(){const[y,m]=ymParts();
+ const rows=xlsxRows();
+ const colCount=Math.max(...rows.map(r=>r.reduce((a,c)=>a+(c.merge?.colspan||1),0)));
+ const bytes=buildXlsxSheet(rows,{sheetName:sheetTitle(),colWidths:[14,...Array(colCount-2).fill(5),8]});
+ const blob=new Blob([bytes],{type:'application/vnd.openxmlformats-officedocument.spreadsheetml.sheet'});
+ const r=await downloadFile(`勤務表_${y}年${m}月.xlsx`,blob,'Excelファイル');
+ if(r==='failed')copyTSV()}
 
 /* ---------- サンプル ---------- */
 const SAMPLE=`田中
